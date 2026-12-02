@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e90ff">
+<title>لوحة التحكم — HM_ZONE 16</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1e90ff;--bd:#0a5bd8;--ink:#0b1b33;--mute:#5d6f8c;--bg:#fff;--soft:#f2f7ff;--line:#dbe7fb;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--ink:#eaf2ff;--mute:#9db0cf;--bg:#0a1220;--soft:#111c30;--line:#1f3050}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin:4px 0 8px}
+input[type=checkbox]{width:auto;margin:0 0 0 8px}input[type=color]{width:46px;height:42px;padding:2px;flex:none}input[type=file]{padding:8px}
+textarea{resize:vertical;min-height:70px}
+h3{font-size:17px;font-weight:800;margin:20px 0 8px}h4{font-size:14px;margin:16px 0 6px;color:var(--bd)}
+.mu{color:var(--mute)}.ok{color:#14a44d;font-weight:700}.no{color:#d33;font-weight:700}
+.lg{max-width:380px;margin:12vh auto;padding:24px;text-align:center}.lg img{width:110px;border-radius:50%}
+#lerr{color:#d33;min-height:22px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.top img{width:36px;border-radius:50%}.top b{flex:1}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);scrollbar-width:none}
+#tabs button{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:700;font-size:14px}
+#tabs button.on{background:var(--b);color:#fff}
+#main{padding:12px 14px 60px;max-width:900px;margin:auto}
+.bt{background:var(--b);color:#fff;font-weight:700;padding:12px 20px;border-radius:14px;margin:6px 0}.bt:hover{background:var(--bd)}.bt.s{padding:7px 14px;font-size:13px;border-radius:10px}.bt.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.bt[disabled]{opacity:.5}
+.pb{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;background:var(--soft);padding:10px;border-radius:14px;margin-bottom:12px;font-size:13px}.pb label{flex:1;min-width:120px}.pb input{margin-bottom:0}
+.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.kp{background:var(--soft);border-radius:16px;padding:12px}.kp small{display:block;color:var(--mute)}.kp b{font-size:19px}.kp.pos b{color:#14a44d}.kp.neg b,.neg b{color:#d33}.pos b{color:#14a44d}
+.tb>div{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}.tb .t{font-weight:800;font-size:16px}
+.warn{background:#fff6e0;color:#7a5200;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.sx{overflow-x:auto}.lgd{display:flex;gap:14px;font-size:12px;color:var(--mute)}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{padding:6px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:700}.chips button.on{background:var(--b);border-color:var(--b);color:#fff}.chips button[disabled]{opacity:.45}
+.oc{background:var(--soft);border-radius:16px;padding:12px;margin:8px 0;cursor:pointer;font-size:14px}.r1{display:flex;gap:8px;justify-content:space-between;align-items:center}.fx{flex:1;min-width:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--line)}
+.s-new{background:#dbeafe;color:#1d4ed8}.s-confirming{background:#fef3c7;color:#92400e}.s-preparing{background:#ede9fe;color:#5b21b6}.s-shipped{background:#cffafe;color:#0e7490}.s-delivered{background:#dcfce7;color:#166534}.s-cancelled{background:#fee2e2;color:#991b1b}.s-returned{background:#ffedd5;color:#9a3412}
+.pr{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px;margin:8px 0}.pr.off{opacity:.6}.pr .th{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:26px;flex:none}.pr .th img{width:100%;height:100%;object-fit:cover}.ac{display:flex;flex-direction:column;gap:4px}
+table.mt{border-collapse:collapse;font-size:13px}table.mt.full{width:100%}.mt th,.mt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}.mt td input{width:70px;margin:0;padding:6px}.mt tr.lowr{background:#fff3f3}
+.ns{width:84px!important;margin:0!important;padding:6px!important}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fl{display:block;font-size:13px;color:var(--mute)}.ck{display:flex;align-items:center;font-size:14px;margin:6px 0}
+.ir{display:flex;gap:6px;align-items:center;margin:6px 0}.ir img{width:56px;height:56px;object-fit:cover;border-radius:10px}.ir select{margin:0}
+.ov{position:fixed;inset:0;background:rgba(5,12,25,.55);opacity:0;pointer-events:none;transition:.25s;z-index:40}.ov.on{opacity:1;pointer-events:auto}
+.md{position:fixed;z-index:50;inset-inline:0;bottom:0;margin:auto;width:100%;max-width:640px;max-height:94vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:16px 16px 40px;transform:translateY(105%);transition:transform .35s}.md.on{transform:none}
+.x{float:inline-end;width:36px;height:36px;border-radius:50%;background:var(--soft)}
+.toast{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:max-content;max-width:92%;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;z-index:60;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="login" class="lg" hidden>
+<img src="logo.png" alt=""><h2 style="margin:12px 0">لوحة التحكم</h2>
+<input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username" dir="ltr">
+<input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password" dir="ltr" onkeydown="if(event.key=='Enter')doLogin()">
+<p id="lerr"></p><button class="bt" style="width:100%" onclick="doLogin()">دخول</button>
+</div>
+<div id="app" hidden>
+<div class="top"><img src="logo.png" alt=""><b>HM_ZONE 16 — الإدارة</b><a class="bt s g" href="index.html" target="_blank" style="text-decoration:none">المتجر</a><button class="bt s g" onclick="logout()">خروج</button></div>
+<nav id="tabs"></nav><main id="main"></main>
+</div>
+<div class="ov" id="ov" onclick="closeM()"></div><div class="md" id="md"></div><div class="toast" id="ts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
