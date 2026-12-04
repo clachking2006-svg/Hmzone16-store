@@ -30,6 +30,7 @@ async function doLogin(){
 async function enter(){
  const u=(await sb.auth.getUser()).data.user;
  const r=await sb.from("admins").select("user_id").eq("user_id",u.id);
+ if(r.error){await sb.auth.signOut();return showLogin("خطأ في قاعدة البيانات: "+r.error.message)}
  if(!r.data||!r.data.length){await sb.auth.signOut();return showLogin("هذا الحساب ليس حساب إدارة")}
  await baseData();$("login").hidden=true;$("app").hidden=false;buildTabs();go("dash")}
 async function logout(){await sb.auth.signOut();showLogin()}
