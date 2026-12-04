@@ -77,16 +77,63 @@ R.dash=async()=>{
  <h3>المبيعات وصافي الربح يوميًا</h3>${bars(days.map(d=>d.slice(8)),[{n:"المبيعات",c:"#1e90ff",v:dS},{n:"صافي الربح",c:"#14a44d",v:dN}],days.length>45?14:22,8)}
  <h3>مقارنة مع ${P.mo?"الشهر السابق":"الفترة السابقة"}</h3>${bars(["المبيعات","الربح الإجمالي","المصاريف","صافي الربح"],[{n:"الحالي",c:"#1e90ff",v:[c.sales,c.gross,c.exp,c.net]},{n:"السابق",c:"#9db0cf",v:[p.sales,p.gross,p.exp,p.net]}],80,24)}`)};
 
+/* ---------- Shipping (Ecotrack via Edge Function) ---------- */
+const FN_NAME="rapid-action"; // اسم الـ Edge Function في Supabase
+const SHS={sending:"⏳ جارٍ الإرسال",sent:"🚚 أُرسل للشركة",failed:"❌ فشل الإرسال",uncertain:"⚠️ نتيجة غير مؤكدة"};
+const ECS={prete_a_expedier:"جاهز للشحن",en_ramassage:"قيد الاستلام",en_preparation_stock:"تحضير من المخزن",vers_hub:"نحو مركز الفرز",en_hub:"في مركز الفرز",vers_wilaya:"نحو الولاية",en_preparation:"قيد التحضير",en_livraison:"قيد التوصيل",suspendu:"معلّق",livre_non_encaisse:"سُلّم (لم يُحصَّل)",encaisse_non_paye:"حُصّل (لم يُدفع لك)",paiements_prets:"الدفع جاهز",paye_et_archive:"مدفوع ومؤرشف",retour_chez_livreur:"مرتجع عند الموصّل",retour_transit_entrepot:"مرتجع في الطريق",retour_en_traitement:"مرتجع قيد المعالجة",retour_recu:"مرتجع مُستلم",retour_archive:"مرتجع مؤرشف",annule:"ملغى",
+ order_information_received_by_carrier:"سُجّل عند الشركة",notification_on_order:"ملاحظة جديدة",picked:"استُلم من عندك",accepted_by_carrier:"في مركز الفرز",dispatched_to_driver:"عند الموصّل",attempt_delivery:"محاولة توصيل",return_asked:"طُلب الإرجاع",return_in_transit:"المرتجع في الطريق",Return_received:"استلمت المرتجع",livred:"تم التوصيل ✅",encaissed:"تم التحصيل",payed:"تم الدفع لك 💰"};
+const ecs=k=>ECS[k]||k||"";
+async function ECO(action,body={}){const{data,error}=await sb.functions.invoke(FN_NAME,{body:{action,...body}});
+ if(error){let m=error.message||"تعذّر الاتصال بـ Edge Function";try{const j=await error.context.json();if(j&&j.message)m=j.message}catch(e){}
+  if(/Failed to send|non-2xx|404/i.test(m)&&!/[\u0600-\u06FF]/.test(m))m="Edge Function «"+FN_NAME+"» غير منشورة بعد أو غير متاحة";throw new Error(m)}
+ return data||{}}
+const shipPill=o=>o.tracking_number&&o.ship_state=="sent"?`<span class="pill s-shipped">🚚 ${esc(ecs(o.carrier_status)||"أُرسل")}</span>`:o.ship_state&&o.ship_state!="sent"?`<span class="pill s-cancelled">${SHS[o.ship_state]||""}</span>`:"";
+let SP=null;
+function shipH(o){
+ const fin=["cancelled","returned"].includes(o.status);
+ if(o.tracking_number&&o.ship_state=="sent")return`<div class="tb"><div><span>رقم التتبع</span><b dir="ltr">${esc(o.tracking_number)}</b></div><div><span>حالة الشحنة</span><b>${esc(ecs(o.carrier_status)||"—")}</b></div><div><span>أُرسل في</span><b>${o.shipped_to_carrier_at?new Date(o.shipped_to_carrier_at).toLocaleString("fr-FR"):"—"}</b></div><div><span>المصادقة عند الشركة</span><b>${o.carrier_validated_at?"✅ "+new Date(o.carrier_validated_at).toLocaleDateString("fr-FR"):"لا"}</b></div></div>
+  <div class="r1" style="flex-wrap:wrap;justify-content:flex-start;margin-top:6px"><button class="bt s" onclick="shipHist(${o.id})">🔄 تحديث / سجل التتبع</button>${o.carrier_validated_at?"":`<button class="bt s g" onclick="shipVal(${o.id})">✔️ مصادقة الطرد عند الشركة</button>`}<button class="bt s g" onclick="shipLogs(${o.id})">📜 سجل الإرسال</button></div><div id="shx"></div>`;
+ if(o.tracking_number&&!o.ship_state)return`<p class="mu" style="font-size:13px">هذا الطلب عنده رقم تتبع مكتوب يدويًا، لذلك لا يُرسل مرة أخرى.</p>`;
+ if(fin)return`<p class="mu" style="font-size:13px">الطلب ملغى/مرتجع — لا يُرسل للشحن.</p>`;
+ return`${o.ship_state?`<div class="warn">${SHS[o.ship_state]||""}${o.ship_error?": "+esc(o.ship_error):""}</div>`:""}<div id="shf"><button class="bt" style="width:100%" onclick="shipPrep(${o.id})">🚚 ${o.ship_state=="failed"?"إعادة المحاولة":"إرسال للشحن"}</button></div><div class="r1" style="justify-content:flex-start"><button class="bt s g" onclick="shipLogs(${o.id})">📜 سجل الإرسال</button></div><div id="shx"></div>`}
+const shipPrep=guard(async id=>{const o=ORD.find(x=>x.id==id);$("shf").innerHTML='<p class="mu">جارٍ جلب بلديات شركة التوصيل…</p>';
+ let r;try{r=await ECO("prepare",{order_id:id})}catch(e){$("shf").innerHTML=`<div class="warn">${esc(e.message)}</div><button class="bt" onclick="shipPrep(${id})">إعادة</button>`;return}
+ if(!r.ok){$("shf").innerHTML=`<div class="warn">${esc(r.message)}</div>`;return}
+ SP={id,communes:r.communes};const d=r.defaults,unc=o.ship_state=="uncertain"||o.ship_state=="sending";
+ $("shf").innerHTML=`<div class="fb"><label class="fl">البلدية كما هي عند شركة التوصيل ${r.suggested?'<small class="ok">(اختيار تلقائي)</small>':'<small class="no">(اخترها يدويًا — زبونك كتب: '+esc(o.commune)+')</small>'}<select id="sc"><option value="">— اختر —</option>${r.communes.map(c=>`<option value="${esc(c.nom)}" ${c.nom==r.suggested?"selected":""}>${esc(c.nom)}${c.has_stop_desk?" 🏢":""}</option>`).join("")}</select></label>
+ <label class="ck"><input type="checkbox" id="sd" ${d.stop_desk?"checked":""}> توصيل للمكتب (Stop Desk) — البلديات 🏢 فيها مكتب</label>
+ <label class="fl">المبلغ الذي يحصّله الموصّل (دج)<input id="sm" type="number" inputmode="numeric" value="${esc(d.montant)}"></label>
+ <label class="fl">المنتجات<input id="sp" value="${esc(d.produit)}" maxlength="250"></label>
+ <label class="fl">ملاحظة للموصّل<input id="sr" value="${esc(d.remarque)}" maxlength="250"></label>
+ ${unc?'<label class="ck warn"><input type="checkbox" id="sf"> تأكدت من لوحة شركة التوصيل أن هذا الطلب غير موجود عندهم</label>':""}
+ <button class="bt" id="sbn" style="width:100%" onclick="shipSend(${id})">✅ تأكيد الإرسال لشركة التوصيل</button></div>`});
+const shipSend=async id=>{const c=$("sc").value;if(!c)return toast("اختر البلدية");const b=$("sbn");if(b.disabled)return;
+ if($("sf")&&!$("sf").checked)return toast("أكّد أولًا أن الطلب غير موجود عند الشركة");
+ b.disabled=true;b.textContent="⏳ جارٍ الإرسال…";
+ let r;try{r=await ECO("send",{order_id:id,commune:c,montant:+$("sm").value,produit:$("sp").value,remarque:$("sr").value,stop_desk:$("sd").checked,force:!!($("sf")&&$("sf").checked)})}catch(e){r={ok:false,message:e.message}}
+ toast(r.message||(r.ok?"تم":"فشل"));
+ if(r.ok){closeM();await R.orders();ordM(id)}else{const{data}=await sb.from("orders").select("*,order_items(*)").eq("id",id).single();if(data){const i=ORD.findIndex(x=>x.id==id);ORD[i]=data}ordM(id);$("shx").innerHTML=`<div class="warn">❌ ${esc(r.message)}</div>`}};
+const shipVal=guard(async id=>{const ask=confirm("بعد المصادقة لا يمكن تعديل الطرد عند الشركة.\n\nاضغط «موافق» للمصادقة وطلب الاستلام من عندك، أو «إلغاء» للتراجع.");if(!ask)return;
+ const r=await ECO("validate",{order_id:id,ask_collection:true});toast(r.message);if(r.ok){closeM();await R.orders();ordM(id)}});
+const shipHist=guard(async id=>{$("shx").innerHTML='<p class="mu">جارٍ التحميل…</p>';const r=await ECO("history",{order_id:id});
+ if(!r.ok){$("shx").innerHTML=`<div class="warn">${esc(r.message)}</div>`;return}
+ $("shx").innerHTML=`<h4>سجل التتبع${r.station?" — "+esc(r.station):""}</h4><div class="tb">${(r.activity||[]).slice().reverse().map(a=>`<div><span>${esc(ecs(a.status))}${a.station?" · "+esc(a.station):""}</span><b dir="ltr" style="font-weight:400;font-size:12px">${esc(a.date||"")} ${esc(a.time||"")}</b></div>`).join("")||'<div class="mu">لا توجد أحداث بعد</div>'}</div>`;
+ const o=ORD.find(x=>x.id==id),l=(r.activity||[]).slice(-1)[0];if(o&&l)o.carrier_status=l.status;ordList()});
+const shipLogs=guard(async id=>{const{data,error}=await sb.from("shipment_logs").select("*").eq("order_id",id).order("created_at",{ascending:false}).limit(20);if(error)throw new Error(error.message.includes("shipment_logs")?"شغّل ملف SQL الخاص بالشحن أولًا":error.message);
+ $("shx").innerHTML=`<h4>سجل الإرسال</h4><div class="tb">${data.map(l=>`<div><span>${l.ok?"✅":"❌"} ${esc({send:"إرسال",validate:"مصادقة"}[l.action]||l.action)}${l.message?" — "+esc(l.message):""}</span><b dir="ltr" style="font-weight:400;font-size:12px">${new Date(l.created_at).toLocaleString("fr-FR")}</b></div>`).join("")||'<div class="mu">لا توجد عمليات</div>'}</div>`});
+const shipRefresh=guard(async()=>{toast("جارٍ تحديث حالات الشحن…");const r=await ECO("refresh",{});toast(r.message||"تم");if(TAB=="orders")R.orders()});
+const shipCheck=guard(async()=>{$("ecs").innerHTML='<span class="mu">جارٍ الفحص…</span>';let r;try{r=await ECO("check")}catch(e){r={ok:false,message:e.message}}$("ecs").innerHTML=`<b class="${r.ok?"ok":"no"}">${esc(r.message)}</b>${r.base?` <small class="mu" dir="ltr">${esc(r.base)}</small>`:""}`});
+
 /* ---------- Orders ---------- */
 let ORD=[],OF={s:"all",q:""};
-const oCard=o=>`<div class="oc" onclick="ordM(${o.id})"><div class="r1"><b>#${o.order_number}</b><span class="pill s-${o.status}">${ST[o.status]}</span></div><div>${esc(o.customer_name)} · <span dir="ltr">${esc(o.phone)}</span></div><div class="mu">${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"} · ${new Date(o.created_at).toLocaleDateString("fr-FR")}</div><div class="r1"><span class="mu">${o.order_items.map(i=>esc(i.product_name)+" "+esc(i.size)+"×"+i.quantity).join("، ")}</span><b>${DA(o.total)}</b></div></div>`;
+const oCard=o=>`<div class="oc" onclick="ordM(${o.id})"><div class="r1"><b>#${o.order_number}</b><span>${shipPill(o)} <span class="pill s-${o.status}">${ST[o.status]}</span></span></div><div>${esc(o.customer_name)} · <span dir="ltr">${esc(o.phone)}</span></div><div class="mu">${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"} · ${new Date(o.created_at).toLocaleDateString("fr-FR")}</div><div class="r1"><span class="mu">${o.order_items.map(i=>esc(i.product_name)+" "+esc(i.size)+"×"+i.quantity).join("، ")}</span><b>${DA(o.total)}</b></div></div>`;
 function ordList(){
  const q=OF.q.trim().toLowerCase(),l=ORD.filter(o=>(OF.s=="all"||o.status==OF.s)&&(!q||(o.customer_name+o.phone+o.order_number+o.commune).toLowerCase().includes(q)));
  $("ol").innerHTML=l.length?l.map(oCard).join(""):'<p class="mu" style="padding:24px;text-align:center">لا توجد طلبات</p>'}
 R.orders=async()=>{
  const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(400);if(error)throw error;ORD=data;
  const c=s=>ORD.filter(o=>o.status==s).length;
- main(`<div class="chips"><button class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders()">الكل (${ORD.length})</button>${Object.keys(ST).map(s=>`<button class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders()">${ST[s]} (${c(s)})</button>`).join("")}</div><input placeholder="بحث: اسم، هاتف، رقم طلب…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"><div id="ol"></div>`);ordList()};
+ main(`<button class="bt s g" onclick="shipRefresh()">🔄 تحديث حالات الشحن من الشركة</button><div class="chips"><button class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders()">الكل (${ORD.length})</button>${Object.keys(ST).map(s=>`<button class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders()">${ST[s]} (${c(s)})</button>`).join("")}</div><input placeholder="بحث: اسم، هاتف، رقم طلب…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"><div id="ol"></div>`);ordList()};
 function ordM(id){
  const o=ORD.find(x=>x.id==id),w=WM[o.wilaya_code]||{},final=["cancelled","returned"].includes(o.status),ph=o.phone.replace(/\D/g,"").replace(/^0/,"213");
  openM(`<h3>طلب #${o.order_number} <span class="pill s-${o.status}">${ST[o.status]}</span></h3>
@@ -94,7 +141,8 @@ function ordM(id){
  ${o.customer_note?`<div class="warn">📝 ملاحظة الزبون: ${esc(o.customer_note)}</div>`:""}
  <h4>المنتجات</h4><div class="tb">${o.order_items.map(i=>`<div><span>${esc(i.product_name)} · ${esc(i.color_name)} · ${esc(i.size)} × ${i.quantity}</span><b>${DA(i.unit_price*i.quantity)}</b></div>`).join("")}<div><span>سعر التوصيل (للزبون)</span><b>${DA(o.delivery_price)}</b></div><div class="t"><span>المجموع</span><b>${DA(o.total)}</b></div><div><span>تكلفة المنتجات</span><b>${DA(o.products_cost)}</b></div><div><span>تكلفة التوصيل (للشركة)</span><b>${DA(o.delivery_cost)}</b></div></div>
  <h4>الحالة</h4><div class="chips">${Object.keys(ST).map(s=>`<button class="${o.status==s?"on":""}" ${final||o.status==s?"disabled":""} onclick="setSt(${o.id},'${s}')">${ST[s]}</button>`).join("")}</div>${final?'<p class="mu" style="font-size:12px">الحالة نهائية (المخزون أُعيد تلقائيًا).</p>':""}
- <label class="fl">رقم التتبع<input id="tn" value="${esc(o.tracking_number)}"></label><label class="fl">ملاحظاتي الداخلية<textarea id="on">${esc(o.notes)}</textarea></label>
+ <h4>🚚 الشحن — شركة التوصيل</h4><div id="shp">${shipH(o)}</div>
+ <label class="fl">رقم التتبع${o.ship_state=="sent"?" (من شركة التوصيل)":""}<input id="tn" value="${esc(o.tracking_number)}" ${o.ship_state=="sent"?"readonly":""}></label><label class="fl">ملاحظاتي الداخلية<textarea id="on">${esc(o.notes)}</textarea></label>
  <button class="bt" onclick="saveOrd(${o.id})">حفظ</button>`)}
 const setSt=guard(async(id,s)=>{
  if(["cancelled","returned"].includes(s)&&!confirm("سيعود المخزون تلقائيًا ولن يُحتسب كبيع. هذه الحالة نهائية. متأكد؟"))return;
@@ -205,7 +253,7 @@ const WD=new Set();
 R.delivery=async()=>{
  await baseData();WD.clear();
  const n=(c,k,v)=>`<input class="ns" type="number" inputmode="numeric" value="${v??0}" oninput="wch(${c},'${k}',+this.value||0)">`;
- main(`<p class="mu" style="font-size:12px">«للزبون»: ما يدفعه الزبون. «للشركة»: ما تدفعه أنت. غيّر ثم اضغط حفظ.</p><button class="bt" onclick="saveW()">حفظ تغييرات التوصيل</button>
+ main(`<div class="fb"><h4 style="margin-top:0">🔌 الربط مع شركة التوصيل (Ecotrack)</h4><div class="r1" style="justify-content:flex-start;flex-wrap:wrap"><button class="bt s" onclick="shipCheck()">اختبار الاتصال</button><button class="bt s g" onclick="shipRefresh()">🔄 تحديث حالات الشحن</button></div><div id="ecs" style="margin-top:6px;font-size:14px"></div></div><p class="mu" style="font-size:12px">«للزبون»: ما يدفعه الزبون. «للشركة»: ما تدفعه أنت. غيّر ثم اضغط حفظ.</p><button class="bt" onclick="saveW()">حفظ تغييرات التوصيل</button>
  <div class="sx"><table class="mt full"><tr><th>#</th><th>الولاية</th><th>منزل للزبون</th><th>مكتب للزبون</th><th>منزل للشركة</th><th>مكتب للشركة</th><th>إرجاع</th><th>مدة</th><th>مكتب؟</th><th>مفعّلة</th></tr>${WIL.map(w=>`<tr><td>${w.code}</td><td>${esc(w.name_ar)}</td><td>${n(w.code,"home_price",w.home_price)}</td><td>${n(w.code,"desk_price",w.desk_price)}</td><td>${n(w.code,"carrier_cost",w.carrier_cost)}</td><td>${n(w.code,"carrier_desk_cost",w.carrier_desk_cost)}</td><td>${n(w.code,"return_cost",w.return_cost)}</td><td><input class="ns" value="${esc(w.delay)}" oninput="wch(${w.code},'delay',this.value)"></td><td><input type="checkbox" ${w.has_desk?"checked":""} onchange="wch(${w.code},'has_desk',this.checked)"></td><td><input type="checkbox" ${w.is_active?"checked":""} onchange="wch(${w.code},'is_active',this.checked)"></td></tr>`).join("")}</table></div>
  <h3>بلديات المكاتب</h3><p class="mu" style="font-size:12px">اختر الولاية، ثم الصق قائمة البلديات (كل سطر: <b dir="ltr">Name_FR | الاسم بالعربية | 1</b> حيث 1 = يوجد مكتب، 0 = لا). تكفي النسخة الفرنسية والعربية معًا أو إحداهما مكررة.</p>
  <select id="cw" onchange="loadCom()"><option value="">اختر الولاية</option>${WIL.map(w=>`<option value="${w.code}">${w.code} - ${esc(w.name_ar)}</option>`).join("")}</select><div id="cm"></div>`)};
