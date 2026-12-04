@@ -14,7 +14,7 @@ fr:{h1:"Streetwear\n*fait en Algérie*",hp:"Des pièces audacieuses, livraison d
  trT:"Suivre ma commande",trN:"Numéro de commande",trP:"Téléphone utilisé pour la commande",trB:"Suivre",trNo:"Aucune commande trouvée avec ce numéro et ce téléphone",trErr:"Le suivi n'est pas disponible pour le moment",trk:"N° de suivi",ordOn:"le",
  s_new:"Commande reçue",s_confirming:"En confirmation",s_preparing:"En préparation",s_shipped:"Expédiée",s_delivered:"Livrée",s_cancelled:"Annulée",s_returned:"Retournée",
  ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)"}};
-let L=localStorage.getItem("hm_lang")||"ar",cat="all",D={cats:[],prods:[],wil:[],set:{},txt:{}},cart=[],fav=[],cur=null,sel={col:null,s:null,i:0},step=0,ck={w:"",t:"home"},fv={},COM={},busy=false,done=null,tileLang=null,loaded=false,gsMode=null,trk={n:"",p:"",r:null,busy:false};
+let L=localStorage.getItem("hm_lang")||"ar",cat="all",D={cats:[],prods:[],wil:[],set:{},txt:{},hero:[]},cart=[],fav=[],cur=null,sel={col:null,s:null,i:0},step=0,ck={w:"",t:"home"},fv={},COM={},busy=false,done=null,tileLang=null,loaded=false,gsMode=null,trk={n:"",p:"",r:null,busy:false};
 try{cart=JSON.parse(localStorage.getItem("hm_cart")||"[]")}catch(e){cart=[]}
 try{fav=JSON.parse(localStorage.getItem("hm_fav")||"[]")}catch(e){fav=[]}
 const tx=k=>(D.txt[k]&&D.txt[k][L])||T[L][k]||"";
@@ -69,16 +69,19 @@ function op(id){PANELS.forEach(x=>$(x).classList.toggle("on",x==id));$("ov").cla
 /* ---------- load ---------- */
 async function load(){
  try{
-  const [c,p,w,s,x]=await Promise.all([
+  const [c,p,w,s,x,hi]=await Promise.all([
    sb.from("categories").select("*").eq("is_active",true).order("position"),
    sb.from("products").select("*,product_variants(*),product_images(*)").eq("is_active",true).order("created_at",{ascending:false}),
    sb.from("wilayas").select("*").eq("is_active",true).order("code"),
    sb.from("settings").select("*"),
-   sb.from("site_content").select("*")]);
+   sb.from("site_content").select("*"),
+   sb.from("hero_images").select("*").eq("is_active",true).order("position").order("id")]);
   if(c.error||p.error||w.error)throw (c.error||p.error||w.error);
   D.cats=c.data||[];D.prods=p.data||[];D.wil=w.data||[];
   (s.data||[]).forEach(r=>D.set[r.key]=r.value);
   (x.data||[]).forEach(r=>D.txt[r.key]=r);
+  D.hero=hi&&!hi.error?(hi.data||[]):[];
+  welcomeSync();
   cart=cart.filter(i=>{const q=prod(i.pid);return q&&q.product_variants.some(v=>v.id==i.v)});save();
   loaded=true;
  }catch(e){console.error(e);$("grid").innerHTML=`<p class="empty">${t("err")}</p>`;return}
@@ -103,8 +106,8 @@ function paint(){
  drawNav();
  $("soc").innerHTML=`<a href="tel:${esc(ph)}" aria-label="phone">${I.phone}</a><a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>${ig?`<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>`:""}`;
  drawFeat();
- const tiles=[{id:"all",n:t("all"),img:null,slug:"all",c:D.prods.length}].concat(D.cats.map(c=>({id:String(c.id),n:L=="ar"?c.name_ar:c.name_fr,img:c.image_url,slug:c.slug,c:D.prods.filter(p=>p.category_id==c.id).length})));
- if(tileLang!=L+D.cats.length+"|"+D.prods.length){tileLang=L+D.cats.length+"|"+D.prods.length;
+ const tiles=[{id:"all",n:t("all"),img:D.set.all_cat_image||null,slug:"all",c:D.prods.length}].concat(D.cats.map(c=>({id:String(c.id),n:L=="ar"?c.name_ar:c.name_fr,img:c.image_url,slug:c.slug,c:D.prods.filter(p=>p.category_id==c.id).length})));
+ if(tileLang!=L+D.cats.length+"|"+D.prods.length+"|"+(D.set.all_cat_image||"")){tileLang=L+D.cats.length+"|"+D.prods.length+"|"+(D.set.all_cat_image||"");
   $("cats").innerHTML=tiles.map(k=>`<button class="ctile" data-k="${k.id}" onclick="pickCat('${k.id}')"><div class="im">${k.img?`<img src="${esc(k.img)}" alt="" loading="lazy">`:ico(k.slug,KC[k.slug]||"#1e90ff")}</div><b>${esc(k.n)}</b><small>${k.c} ${t("prod")}</small></button>`).join("")}
  document.querySelectorAll(".ctile").forEach(e=>e.classList.toggle("on",e.dataset.k==cat));
  const list=D.prods.filter(p=>cat=="all"||String(p.category_id)==cat);
@@ -126,8 +129,11 @@ function navGo(k){
  if(k=="cart"){done=null;step=0;draw();return}
  openG(k)}
 
-/* featured: products marked «مميز» in admin; otherwise the latest products with photos */
+/* hero: floating transparent images chosen in admin («الواجهة»); otherwise featured products */
 function drawFeat(){
+ if(D.hero.length){const h=D.hero.slice(0,6);$("feat").className="feat fl2 n"+h.length;
+  $("feat").innerHTML=h.map((x,i)=>{const p=x.product_id&&prod(x.product_id);return`<div class="hi" style="animation-delay:${.15+i*.12}s,${i*.8}s;animation-duration:.9s,${5.5+i%3}s" ${p?`onclick="show(${p.id})" role="button"`:""}><img src="${esc(x.image_url)}" alt="${p?esc(p.name):""}" ${i<3?'fetchpriority="high"':'loading="lazy"'}>${p?`<span class="hl">${esc(p.name)} · ${m(p.sale_price)}</span>`:""}</div>`}).join("");return}
+ $("feat").className="feat";
  let f=D.prods.filter(p=>p.is_featured).sort((a,b)=>(a.featured_position||0)-(b.featured_position||0));
  if(!f.length)f=D.prods.filter(p=>p.product_images.length);
  f=f.filter(p=>p.product_images.length).slice(0,6);
@@ -259,6 +265,12 @@ async function send(){
  busy=false;
  if(error){toast(error.message||t("err"));b.disabled=false;b.textContent=t("send");await load();return}
  trk.p=ph;done=data;cart=[];save();step=0;paint();draw()}
+
+/* ---------- welcome screen: remember the admin settings for the next visit ---------- */
+function welcomeSync(){const s=D.set,c={on:s.welcome_on??"1",text:s.welcome_text??"",sub:s.welcome_sub??"",secs:s.welcome_secs??"3"};
+ try{localStorage.setItem("hm_wl",JSON.stringify(c))}catch(e){}
+ const w=$("wl");if(!w||w.hidden)return;if(c.on==="0"){window.hmWlHide&&hmWlHide();return}
+ if(c.text)$("wlt").innerHTML=hmSaw(c.text);$("wls").textContent=c.sub;if(D.set.logo_url)$("wlo").src=D.set.logo_url}
 
 /* ---------- events ---------- */
 $("ov").onclick=()=>op();

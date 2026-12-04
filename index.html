@@ -8,7 +8,8 @@
 <title>HM_ZONE 16</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&text=%EF%B7%BA" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--b:#1e90ff;--bd:#0a5bd8;--bl:#5fb4ff;--ink:#0b1b33;--mute:#5d6f8c;--bg:#fff;--soft:#f2f7ff;--line:#dbe7fb;--card:#fff;--dk:#0b0f17;--dk2:#141a26;--r:18px;--sh:0 10px 30px -14px rgba(11,27,51,.28);--hh:64px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eaf2ff;--mute:#9db0cf;--bg:#0a1220;--soft:#111c30;--line:#1f3050;--card:#0f1a2c;--sh:0 10px 30px -14px rgba(0,0,0,.6)}}
@@ -95,6 +96,39 @@ header.hd.sc{box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .fi:hover .fl{transform:none;opacity:1}
 .fi .fl b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fi .fl span{color:var(--bl);font-weight:800}
+/* floating transparent hero images */
+.feat.fl2{gap:4px;align-items:center}
+.hi{position:relative;cursor:default;opacity:0;animation:fin .9s cubic-bezier(.2,.9,.3,1.1) forwards,flt2 6s ease-in-out infinite}
+.hi[role=button]{cursor:pointer}
+.hi::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:10%;border-radius:50%;background:radial-gradient(rgba(30,144,255,.55),transparent 70%);filter:blur(6px);z-index:-1;animation:shd 6s ease-in-out infinite;animation-delay:inherit}
+.hi img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(30,144,255,.18));transition:transform .5s,filter .5s}
+.hi:hover img{transform:scale(1.07) rotate(-2deg);filter:drop-shadow(0 26px 26px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(30,144,255,.45))}
+.hi:nth-child(3n+2){margin-top:34px}.hi:nth-child(2n) img{transform:rotate(3deg)}.hi:nth-child(3n) img{transform:rotate(-3deg)}
+.hi:nth-child(2n):hover img{transform:scale(1.07) rotate(5deg)}
+.hi .hl{position:absolute;inset:auto 0 -4px;text-align:center;font-size:12px;font-weight:800;color:#cfe3ff;opacity:0;transform:translateY(6px);transition:.3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi:hover .hl{opacity:1;transform:none}
+.feat.n1{grid-template-columns:minmax(0,320px);justify-content:center}.feat.n2{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center}
+@keyframes flt2{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:1.2deg}}
+@keyframes shd{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.8);opacity:.55}}
+
+/* ---------- welcome screen ---------- */
+.wl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 40%,#12305e 0%,#0b0f17 70%);color:#fff;text-align:center;padding:24px;cursor:pointer;transition:opacity .7s,transform .7s,filter .7s}
+.wl[hidden]{display:none}
+.wl.out{opacity:0;transform:scale(1.06);filter:blur(6px);pointer-events:none}
+.wl::before,.wl::after{content:"";position:absolute;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(rgba(30,144,255,.28),transparent 65%);top:-12vmax;left:-12vmax;animation:orb 7s ease-in-out infinite}
+.wl::after{top:auto;left:auto;bottom:-16vmax;right:-14vmax;animation-delay:-3s}
+@keyframes orb{50%{transform:translate(4vmax,3vmax) scale(1.1)}}
+.wlc{position:relative;animation:wfl 4s ease-in-out infinite}
+.wlc img{width:92px;height:92px;border-radius:50%;margin:0 auto 18px;background:#fff;box-shadow:0 0 0 3px rgba(30,144,255,.55),0 18px 50px -10px #1e90ff;animation:wup .9s cubic-bezier(.2,.9,.3,1.2) both}
+.wlc h2{font-family:"Aref Ruqaa",Tajawal,"Segoe UI",system-ui,sans-serif;font-size:clamp(34px,9vw,62px);line-height:1.35;font-weight:700;background:linear-gradient(180deg,#fff 30%,#9fd0ff 70%,#1e90ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(30,144,255,.55)) drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:wtx 1.2s .25s cubic-bezier(.2,.9,.3,1) both}
+.wlc .ln{display:block;height:4px;width:min(70%,320px);margin:6px auto 12px;border-radius:4px;background:linear-gradient(90deg,transparent,#1e90ff,#fff,#1e90ff,transparent);transform-origin:center;animation:wln 1s .9s cubic-bezier(.2,.9,.3,1) both}
+.wlc p{font-size:15px;color:#b9cde9;letter-spacing:.5px;animation:wup .8s 1.2s both}
+.wlc .saw{font-family:Amiri,"Aref Ruqaa",serif;font-size:.8em;margin-inline-start:.15em}
+@keyframes wup{from{opacity:0;transform:translateY(18px)}}
+@keyframes wtx{from{opacity:0;transform:translateY(24px) scale(.92);filter:blur(10px)}}
+@keyframes wln{from{transform:scaleX(0);opacity:0}}
+@keyframes wfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
 @keyframes fin{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes flt{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @media(min-width:700px){.feat{gap:18px;max-width:640px}}
@@ -236,10 +270,19 @@ mark{background:color-mix(in srgb,var(--b) 25%,transparent);color:inherit;border
 .toast{position:fixed;bottom:calc(80px + var(--sab));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;z-index:60;opacity:0;transform:translateY(20px);transition:.35s;pointer-events:none;font-weight:700}
 .toast.on{opacity:1;transform:none}
 button[disabled]{opacity:.5}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.card,.rv,.fi{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.card,.rv,.fi,.hi{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="wl" id="wl" hidden><div class="wlc"><img id="wlo" src="logo.png" alt=""><h2 id="wlt">صلي على رسول الله <span class="saw">ﷺ</span></h2><span class="ln"></span><p id="wls">هذا بفضل الله</p></div></div>
+<script>
+function hmSaw(t){return String(t).replace(/[&<>"]/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]}).replace(/ﷺ/g,'<span class="saw">ﷺ</span>')}
+(function(){try{var c=JSON.parse(localStorage.getItem("hm_wl")||"{}");if(c.on==="0"||sessionStorage.getItem("hm_wl_seen"))return;
+ var w=document.getElementById("wl");if(c.text)document.getElementById("wlt").innerHTML=hmSaw(c.text);if(c.sub!=null)document.getElementById("wls").textContent=c.sub;
+ w.hidden=false;document.documentElement.style.overflow="hidden";sessionStorage.setItem("hm_wl_seen","1");
+ var done=false;window.hmWlHide=function(){if(done)return;done=true;w.classList.add("out");document.documentElement.style.overflow="";setTimeout(function(){w.hidden=true},750)};
+ w.onclick=window.hmWlHide;setTimeout(window.hmWlHide,Math.min(10,Math.max(1,parseFloat(c.secs)||3))*1000+600)}catch(e){}})();
+</script>
 <canvas id="bg"></canvas>
 <div class="ann" id="ann"><div class="tr" id="annt"></div></div>
 <header class="hd" id="hd">

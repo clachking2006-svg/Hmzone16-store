@@ -37,7 +37,7 @@ async function logout(){await sb.auth.signOut();showLogin()}
 async function baseData(){
  const[w,c]=await Promise.all([sb.from("wilayas").select("*").order("code"),sb.from("categories").select("*").order("position")]);
  WIL=w.data||[];WM={};WIL.forEach(x=>WM[x.code]=x);CATS=c.data||[]}
-const TABS=[["dash","📊 المالية"],["orders","📦 الطلبات"],["products","👕 المنتجات"],["stock","🏷️ المخزون"],["expenses","💸 المصاريف"],["delivery","🚚 التوصيل"],["cats","🗂️ التصنيفات"],["content","✏️ النصوص"],["reports","📑 التقارير"]];
+const TABS=[["dash","📊 المالية"],["orders","📦 الطلبات"],["products","👕 المنتجات"],["hero","🖼️ الواجهة"],["stock","🏷️ المخزون"],["expenses","💸 المصاريف"],["delivery","🚚 التوصيل"],["cats","🗂️ التصنيفات"],["content","✏️ النصوص"],["reports","📑 التقارير"]];
 function buildTabs(){$("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
 async function go(t){TAB=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));loading();try{await R[t]()}catch(e){console.error(e);main(`<p class="no" style="padding:20px">تعذّر التحميل: ${esc(e.message)}</p>`)}}
 const pbar=()=>`<div class="pb"><label>الشهر <input type="month" value="${P.mo||""}" onchange="this.value&&setMonth(this.value);go(TAB)"></label><label>من <input type="date" id="pf" value="${ds(P.a)}"></label><label>إلى <input type="date" id="pt" value="${ds(new Date(P.b-864e5))}"></label><button class="bt s" onclick="setRange($('pf').value,$('pt').value);go(TAB)">تطبيق</button></div>`;
@@ -150,12 +150,12 @@ const setSt=guard(async(id,s)=>{
 const saveOrd=guard(async id=>{const{error}=await sb.from("orders").update({tracking_number:$("tn").value||null,notes:$("on").value||null}).eq("id",id);if(error)throw error;toast("تم الحفظ");closeM();R.orders()});
 
 /* ---------- Images ---------- */
-async function compress(file){
+async function compress(file,alpha){
  const bmp=await createImageBitmap(file),k=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
- const wp=c.toDataURL("image/webp").startsWith("data:image/webp"),type=wp?"image/webp":"image/jpeg";
- return{blob:await new Promise(r=>c.toBlob(r,type,.82)),ext:wp?"webp":"jpg",type}}
-async function upload(file,folder){
- const{blob,ext,type}=await compress(file),path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+ const wp=c.toDataURL("image/webp").startsWith("data:image/webp"),type=wp?"image/webp":alpha?"image/png":"image/jpeg";
+ return{blob:await new Promise(r=>c.toBlob(r,type,.82)),ext:wp?"webp":alpha?"png":"jpg",type}}
+async function upload(file,folder,alpha){
+ const{blob,ext,type}=await compress(file,alpha),path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
  const{error}=await sb.storage.from("products").upload(path,blob,{contentType:type,cacheControl:"31536000"});if(error)throw error;
  return sb.storage.from("products").getPublicUrl(path).data.publicUrl}
 
@@ -267,6 +267,24 @@ const addCom=guard(async c=>{const rows=$("cl").value.split("\n").map(l=>l.split
 const togCom=guard(async(id,v)=>{const{error}=await sb.from("communes").update({has_desk:v}).eq("id",id);if(error)throw error});
 const delCom=guard(async(id,c)=>{const{error}=await sb.from("communes").delete().eq("id",id);if(error)throw error;loadCom()});
 
+/* ---------- Hero floating images ---------- */
+let HERO=[],HPRODS=[];
+R.hero=async()=>{
+ const[h,p]=await Promise.all([sb.from("hero_images").select("*").order("position").order("id"),sb.from("products").select("id,name").order("name")]);
+ if(h.error)throw new Error(h.error.message.includes("hero_images")?"شغّل ملف SQL «hmzone16_hero.sql» أولًا":h.error.message);
+ HERO=h.data||[];HPRODS=p.data||[];
+ main(`<h3 style="margin-top:6px">🖼️ الصور الطائرة في الواجهة</h3><p class="mu" style="font-size:13px">هذه الصور تطفو تحت العنوان الرئيسي في المتجر. الأفضل صور <b>PNG بدون خلفية</b> (شفافة). يظهر حتى 6 صور بهذا الترتيب. إذا لم تضف أي صورة، تظهر المنتجات المميزة ⭐.</p>
+ <label class="bt" style="display:inline-block;cursor:pointer">+ إضافة صور<input type="file" accept="image/png,image/webp,image/*" multiple hidden onchange="heroUp(this)"></label>
+ <div id="hl">${HERO.length?HERO.map((x,i)=>`<div class="pr ${x.is_active?"":"off"}"><div class="ac"><button class="bt s g" ${i?"":"disabled"} onclick="mvH(${x.id},-1)">↑</button><button class="bt s g" ${i<HERO.length-1?"":"disabled"} onclick="mvH(${x.id},1)">↓</button></div><div class="th chk"><img src="${esc(x.image_url)}" alt="" style="object-fit:contain"></div><div class="fx"><label class="fl">عند الضغط يفتح المنتج<select onchange="heroSet(${x.id},{product_id:this.value?+this.value:null})"><option value="">— بدون —</option>${HPRODS.map(p=>`<option value="${p.id}" ${x.product_id==p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label><label class="ck"><input type="checkbox" ${x.is_active?"checked":""} onchange="heroSet(${x.id},{is_active:this.checked})"> ظاهرة</label></div><div class="ac"><button class="bt s g" onclick="heroDel(${x.id})">حذف</button></div></div>`).join(""):'<p class="mu" style="padding:20px;text-align:center">لا توجد صور بعد</p>'}</div>
+ <p class="mu" style="font-size:12px">💡 لإزالة خلفية صورة منتج مجانًا: استعمل موقع remove.bg أو أداة «إزالة الخلفية» في هاتفك، ثم ارفع الصورة هنا.</p>`)};
+const heroUp=guard(async inp=>{const fs=[...inp.files];if(!fs.length)return;toast("جارٍ رفع الصور…");let pos=Math.max(0,...HERO.map(x=>x.position))+1;
+ for(const f of fs){const u=await upload(f,"hero",true);const{error}=await sb.from("hero_images").insert({image_url:u,position:pos++});if(error)throw error}
+ toast("تمت الإضافة ✅");R.hero()});
+const heroSet=guard(async(id,v)=>{const{error}=await sb.from("hero_images").update(v).eq("id",id);if(error)throw error;toast("تم الحفظ");R.hero()});
+const heroDel=guard(async id=>{if(!confirm("حذف هذه الصورة من الواجهة؟"))return;const{error}=await sb.from("hero_images").delete().eq("id",id);if(error)throw error;R.hero()});
+const mvH=guard(async(id,d)=>{const l=HERO.slice(),i=l.findIndex(x=>x.id==id),j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];
+ for(let k=0;k<l.length;k++){if(l[k].position!==k+1){const{error}=await sb.from("hero_images").update({position:k+1}).eq("id",l[k].id);if(error)throw error}}R.hero()});
+
 /* ---------- Categories ---------- */
 const mvCat=guard(async(id,d)=>{const l=CATS.slice().sort((a,b)=>a.position-b.position||a.id-b.id),i=l.findIndex(c=>c.id==id),j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];
  for(let k=0;k<l.length;k++){if(l[k].position!==k+1){const{error}=await sb.from("categories").update({position:k+1}).eq("id",l[k].id);if(error)throw error}}toast("تم تغيير الترتيب ✅");R.cats()});
@@ -286,13 +304,22 @@ R.content=async()=>{
  const[a,b]=await Promise.all([sb.from("site_content").select("*"),sb.from("settings").select("*")]);if(a.error)throw a.error;
  TX={};SET={};a.data.forEach(r=>TX[r.key]=r);b.data.forEach(r=>SET[r.key]=r.value);
  main(`<h3>الإعدادات العامة</h3>${SK.map(([k,l])=>`<label class="fl">${l}<input value="${esc(SET[k])}" oninput="SET['${k}']=this.value"></label>`).join("")}<label class="fl">اللوغو (اتركه فارغًا للوغو الحالي)<input type="file" accept="image/*" onchange="logoUp(this)"></label>${SET.logo_url?`<img src="${esc(SET.logo_url)}" alt="" style="width:70px;border-radius:50%">`:""}
+ <h3>🗂️ صورة «الكل» في التصنيفات</h3><div class="r1" style="justify-content:flex-start"><div class="th chk" style="width:70px;height:70px;border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center">${SET.all_cat_image?`<img src="${esc(SET.all_cat_image)}" alt="" style="width:100%;height:100%;object-fit:cover">`:"👕"}</div><label class="bt s" style="cursor:pointer">تغيير الصورة<input type="file" accept="image/*" hidden onchange="allUp(this)"></label>${SET.all_cat_image?'<button class="bt s g" onclick="SET.all_cat_image=\'\';saveContent().then(()=>R.content())">رجوع للصورة الأصلية</button>':""}</div>
+ <h3>✨ شاشة الترحيب</h3><p class="mu" style="font-size:12px">تظهر لبضع ثوانٍ عند أول دخول للزائر (مرة واحدة في كل زيارة)، ويمكن للزائر الضغط لتخطيها.</p>
+ <label class="ck"><input type="checkbox" ${SET.welcome_on!=="0"?"checked":""} onchange="SET.welcome_on=this.checked?'1':'0'"> تفعيل شاشة الترحيب</label>
+ <label class="fl">النص الرئيسي<input value="${esc(SET.welcome_text??"صلي على رسول الله ﷺ")}" oninput="SET.welcome_text=this.value"></label>
+ <label class="fl">النص الصغير تحته<input value="${esc(SET.welcome_sub??"هذا بفضل الله")}" oninput="SET.welcome_sub=this.value"></label>
+ <label class="fl">المدة (ثوانٍ)<input type="number" min="1" max="10" inputmode="numeric" value="${esc(SET.welcome_secs||3)}" oninput="SET.welcome_secs=this.value"></label>
  <h3>نصوص الصفحة الرئيسية</h3>${TK.map(([k,l])=>`<div class="fl"><b>${l}</b><textarea rows="2" placeholder="العربية" oninput="txc('${k}','ar',this.value)">${esc((TX[k]||{}).ar)}</textarea><textarea rows="2" dir="ltr" placeholder="Français" oninput="txc('${k}','fr',this.value)">${esc((TX[k]||{}).fr)}</textarea></div>`).join("")}
  <button class="bt" onclick="saveContent()">حفظ كل التغييرات</button><p class="mu" style="font-size:12px">أسماء التصنيفات وصورها من تبويب «التصنيفات».</p>`)};
 const txc=(k,l,v)=>{(TX[k]=TX[k]||{key:k})[l]=v};
+const allUp=guard(async inp=>{if(!inp.files[0])return;toast("جارٍ الرفع…");SET.all_cat_image=await upload(inp.files[0],"cats",true);await saveContent();R.content()});
 const logoUp=guard(async inp=>{if(!inp.files[0])return;SET.logo_url=await upload(inp.files[0],"brand");toast("تم رفع اللوغو، اضغط حفظ");R.content.keep=1});
 const saveContent=guard(async()=>{
  const t=Object.values(TX).map(r=>({key:r.key,ar:r.ar||null,fr:r.fr||null}));let e=(await sb.from("site_content").upsert(t)).error;if(e)throw e;
- e=(await sb.from("settings").upsert(["store_name","whatsapp","instagram","logo_url"].map(k=>({key:k,value:SET[k]||""})))).error;if(e)throw e;toast("تم الحفظ ✅ (أعد تحميل المتجر لرؤيته)")});
+ e=(await sb.from("settings").upsert(["store_name","whatsapp","instagram","logo_url"].map(k=>({key:k,value:SET[k]||""})))).error;if(e)throw e;
+ SET.welcome_on=SET.welcome_on??"1";SET.welcome_text=SET.welcome_text??"صلي على رسول الله ﷺ";SET.welcome_sub=SET.welcome_sub??"هذا بفضل الله";SET.welcome_secs=String(Math.min(10,Math.max(1,parseInt(SET.welcome_secs)||3)));
+ e=(await sb.from("settings").upsert(["all_cat_image","welcome_on","welcome_text","welcome_sub","welcome_secs"].map(k=>({key:k,value:SET[k]??""})))).error;if(e)throw e;toast("تم الحفظ ✅ (أعد تحميل المتجر لرؤيته)")});
 
 /* ---------- Reports ---------- */
 async function repData(){
