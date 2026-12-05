@@ -178,11 +178,11 @@ R.products=async()=>{
  main(`<button class="bt" onclick="prodM()">+ إضافة منتج جديد</button>${featBox()}<div id="pl">${data.length?data.map(p=>{const img=p.product_images.sort((a,b)=>a.position-b.position)[0],st=p.product_variants.reduce((a,v)=>a+v.stock,0);return`<div class="pr ${p.is_active?"":"off"}"><div class="th">${img?`<img src="${esc(img.url)}" alt="">`:"👕"}</div><div class="fx"><b>${esc(p.name)}</b><div class="mu">${DA(p.sale_price)}${p.old_price>p.sale_price?` <s>${DA(p.old_price)}</s>`:""} · شراء ${DA(p.cost_price)}</div><div class="mu">المخزون: ${p.track_stock?`<b class="${st<1?"no":""}">${st}</b>`:'<b title="غير محدود">∞ غير محدود</b>'} · ${p.is_active?"ظاهر":"مخفي"}</div></div><div class="ac"><button class="bt s" onclick="prodM(${p.id})">تعديل</button><button class="bt s g" onclick="togP(${p.id},${!p.is_active})">${p.is_active?"إخفاء":"إظهار"}</button><button class="bt s ${p.is_featured?"":"g"}" title="مميز في الرئيسية" onclick="togF(${p.id},${!p.is_featured})">${p.is_featured?"★ مميز":"☆ مميز"}</button></div></div>`}).join(""):'<p class="mu" style="padding:24px;text-align:center">لا توجد منتجات بعد</p>'}</div>`)};
 const togP=guard(async(id,v)=>{const{error}=await sb.from("products").update({is_active:v}).eq("id",id);if(error)throw error;R.products()});
 let F=null;
-const newF=()=>({id:null,name:"",description:"",category_id:"",sale_price:"",old_price:"",cost_price:"",is_active:true,trk:false,feat:false,fpos:0,fdh:false,fdd:false,low:3,colors:[{name:"أسود",hex:"#14161c"}],sizes:["S","M","L","XL"],stock:{},images:[],rm:[]});
+const newF=()=>({id:null,name:"",description:"",category_id:"",sale_price:"",old_price:"",cost_price:"",is_active:true,trk:false,feat:false,fpos:0,gsty:"",fdh:false,fdd:false,low:3,colors:[{name:"أسود",hex:"#14161c"}],sizes:["S","M","L","XL"],stock:{},images:[],rm:[]});
 const prodM=guard(async id=>{
  F=newF();
  if(id){const{data:p,error}=await sb.from("products").select("*,product_variants(*),product_images(*)").eq("id",id).single();if(error)throw error;
-  Object.assign(F,{id:p.id,name:p.name,description:p.description||"",category_id:p.category_id||"",sale_price:p.sale_price,old_price:p.old_price||"",cost_price:p.cost_price,is_active:p.is_active,trk:!!p.track_stock,feat:!!p.is_featured,fpos:p.featured_position||0,fdh:p.free_delivery_home,fdd:p.free_delivery_desk});
+  Object.assign(F,{id:p.id,name:p.name,description:p.description||"",category_id:p.category_id||"",sale_price:p.sale_price,old_price:p.old_price||"",cost_price:p.cost_price,is_active:p.is_active,trk:!!p.track_stock,feat:!!p.is_featured,gsty:p.gallery_style||"",fpos:p.featured_position||0,fdh:p.free_delivery_home,fdd:p.free_delivery_desk});
   const cs=[],ss=[];p.product_variants.forEach(v=>{let i=cs.findIndex(c=>c.name==v.color_name);if(i<0){cs.push({name:v.color_name,hex:v.color_hex,orig:v.color_name});i=cs.length-1}if(!ss.includes(v.size))ss.push(v.size);F.stock[i+"|"+v.size]=v.stock;F.low=v.low_stock_alert});
   if(cs.length){F.colors=cs;F.sizes=ss.sort((a,b)=>so(a)-so(b))}
   F.images=p.product_images.sort((a,b)=>a.position-b.position).map(i=>({id:i.id,url:i.url,color_name:i.color_name||""}))}
@@ -196,6 +196,7 @@ function pform(){
  <div class="g3"><label class="fl">سعر البيع (دج)<input type="number" inputmode="numeric" value="${esc(f.sale_price)}" oninput="F.sale_price=this.value"></label><label class="fl">السعر القديم (تخفيض)<input type="number" inputmode="numeric" value="${esc(f.old_price)}" oninput="F.old_price=this.value"></label><label class="fl">سعر الشراء/التكلفة<input type="number" inputmode="numeric" value="${esc(f.cost_price)}" oninput="F.cost_price=this.value"></label></div>
  <label class="ck"><input type="checkbox" ${f.is_active?"checked":""} onchange="F.is_active=this.checked"> ظاهر في المتجر</label>
  <label class="ck"><input type="checkbox" ${f.feat?"checked":""} onchange="F.feat=this.checked"> ⭐ مميز في الصفحة الرئيسية</label>
+ <label class="fl">شكل عرض الصور لهذا المنتج<select onchange="F.gsty=this.value"><option value="">— الشكل العام للمتجر —</option>${GSOPT.map(([k,e,n])=>`<option value="${k}" ${f.gsty==k?"selected":""}>${e} ${n}</option>`).join("")}</select></label>
  <label class="ck"><input type="checkbox" ${f.fdd?"checked":""} onchange="F.fdd=this.checked"> توصيل مجاني للمكتب</label>
  <label class="ck"><input type="checkbox" ${f.fdh?"checked":""} onchange="F.fdh=this.checked"> توصيل مجاني للمنزل</label>
  <h4>الألوان</h4>${f.colors.map((c,i)=>`<div class="r1"><input type="color" value="${esc(c.hex)}" oninput="F.colors[${i}].hex=this.value"><input class="fx" value="${esc(c.name)}" oninput="F.colors[${i}].name=this.value"><button class="bt s g" onclick="rmC(${i})">حذف</button></div>`).join("")}<button class="bt s g" onclick="F.colors.push({name:'',hex:'#1e90ff'});pform()">+ لون</button>
@@ -218,7 +219,7 @@ const saveProd=guard(async()=>{
  if(!f.colors.length||f.colors.some(c=>!c.name.trim()))return toast("أضف لونًا واحدًا على الأقل بأسماء صحيحة");if(!f.sizes.length)return toast("أضف مقاسًا واحدًا على الأقل");
  if(new Set(f.colors.map(c=>c.name.trim())).size<f.colors.length)return toast("أسماء الألوان مكررة");
  $("svp").disabled=true;
- const row={name:f.name.trim(),description:f.description||null,category_id:f.category_id||null,sale_price:+f.sale_price,old_price:+f.old_price||null,cost_price:+f.cost_price||0,is_active:f.is_active,track_stock:f.trk,is_featured:f.feat,featured_position:f.feat?(f.fpos||Math.max(0,...PRODS.filter(p=>p.is_featured&&p.id!=f.id).map(p=>p.featured_position||0))+1):0,free_delivery_home:f.fdh,free_delivery_desk:f.fdd};
+ const row={name:f.name.trim(),description:f.description||null,category_id:f.category_id||null,sale_price:+f.sale_price,old_price:+f.old_price||null,cost_price:+f.cost_price||0,is_active:f.is_active,track_stock:f.trk,...(f.gsty||f.id?{gallery_style:f.gsty||null}:{}),is_featured:f.feat,featured_position:f.feat?(f.fpos||Math.max(0,...PRODS.filter(p=>p.is_featured&&p.id!=f.id).map(p=>p.featured_position||0))+1):0,free_delivery_home:f.fdh,free_delivery_desk:f.fdd};
  let id=f.id;
  if(id){const{error}=await sb.from("products").update(row).eq("id",id);if(error)throw error}
  else{row.slug=(f.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"p")+"-"+Math.random().toString(36).slice(2,6);const{data,error}=await sb.from("products").insert(row).select("id").single();if(error)throw error;id=data.id}
@@ -319,9 +320,17 @@ R.content=async()=>{
  <label class="fl">النص الرئيسي<input value="${esc(SET.welcome_text??"صلي على رسول الله ﷺ")}" oninput="SET.welcome_text=this.value"></label>
  <label class="fl">النص الصغير تحته<input value="${esc(SET.welcome_sub??"هذا بفضل الله")}" oninput="SET.welcome_sub=this.value"></label>
  <label class="fl">المدة (ثوانٍ)<input type="number" min="1" max="10" inputmode="numeric" value="${esc(SET.welcome_secs||3)}" oninput="SET.welcome_secs=this.value"></label>
+ <h3>🖼️ عرض صور المنتج</h3><p class="mu" style="font-size:12px">الشكل الذي تظهر به الصور عندما يفتح الزبون منتجًا. يمكنك أيضًا اختيار شكل خاص لمنتج معيّن من استمارة المنتج.</p>
+ <div class="gst">${GSOPT.map(([k,e,n,d])=>`<button class="${(SET.pv_style||"coverflow")==k?"on":""}" onclick="SET.pv_style='${k}';document.querySelectorAll('.gst button').forEach(b=>b.classList.toggle('on',b==this))"><span class="ge ge-${k}">${e}</span><b>${n}</b><small>${d}</small></button>`).join("")}</div>
+ <div class="g3"><label class="fl">شكل الإطار<select onchange="SET.pv_frame=this.value">${[["portrait","عمودي 4:5"],["tall","طويل 3:4"],["square","مربع 1:1"]].map(([k,n])=>`<option value="${k}" ${(SET.pv_frame||"portrait")==k?"selected":""}>${n}</option>`).join("")}</select></label>
+ <label class="fl">خلفية الصفحة<select onchange="SET.pv_bg=this.value"><option value="dark" ${SET.pv_bg!="light"?"selected":""}>داكنة بلون المنتج</option><option value="light" ${SET.pv_bg=="light"?"selected":""}>فاتحة نظيفة</option></select></label></div>
+ <label class="ck"><input type="checkbox" ${SET.pv_autoplay!=="0"?"checked":""} onchange="SET.pv_autoplay=this.checked?'1':'0'"> تحريك الصور تلقائيًا كل 4 ثوانٍ</label>
+ <label class="ck"><input type="checkbox" ${SET.pv_zoom!=="0"?"checked":""} onchange="SET.pv_zoom=this.checked?'1':'0'"> تكبير الصورة عند الضغط عليها</label>
+ <p class="mu" style="font-size:12px">اضغط «حفظ كل التغييرات» في الأسفل، ثم افتح أي منتج في المتجر لترى النتيجة.</p>
  <h3>🔔 إشعارات تيليغرام</h3><div class="fb" id="tgb"><p class="mu">جارٍ التحميل…</p></div>
  <h3>نصوص الصفحة الرئيسية</h3>${TK.map(([k,l])=>`<div class="fl"><b>${l}</b><textarea rows="2" placeholder="العربية" oninput="txc('${k}','ar',this.value)">${esc((TX[k]||{}).ar)}</textarea><textarea rows="2" dir="ltr" placeholder="Français" oninput="txc('${k}','fr',this.value)">${esc((TX[k]||{}).fr)}</textarea></div>`).join("")}
  <button class="bt" onclick="saveContent()">حفظ كل التغييرات</button><p class="mu" style="font-size:12px">أسماء التصنيفات وصورها من تبويب «التصنيفات».</p>`);tgLoad()};
+const GSOPT=[["coverflow","🎠","دوّارة 3D","الصور تدور بعمق، الوسطى كبيرة والجانبيات مائلة"],["slider","🖼️","سلايدر","صورة كبيرة تتحرك بانسيابية مع تأثير عمق"],["stack","🃏","كروت مكدّسة","الزبون يسحب الكرت فيظهر الذي تحته"],["float","🎈","طائرة","صور بدون خلفية تطفو بلطف (PNG)"],["grid","🧩","شبكة","كل الصور معًا كالمجلة، تظهر واحدة تلو الأخرى"],["stories","📜","عمودي","الصور تحت بعض وتكبر عند التمرير"]];
 /* ---------- Telegram notifications ---------- */
 async function tgLoad(){const b=$("tgb");if(!b)return;const{data,error}=await sb.rpc("admin_tg_status");
  if(error){b.innerHTML=`<p class="no" style="font-size:13px">${/admin_tg_status|function/i.test(error.message)?"شغّل ملف SQL «hmzone16_telegram.sql» أولًا":esc(error.message)}</p>`;return}
@@ -350,7 +359,8 @@ const saveContent=guard(async()=>{
  const t=Object.values(TX).map(r=>({key:r.key,ar:r.ar||null,fr:r.fr||null}));let e=(await sb.from("site_content").upsert(t)).error;if(e)throw e;
  e=(await sb.from("settings").upsert(["store_name","whatsapp","instagram","logo_url"].map(k=>({key:k,value:SET[k]||""})))).error;if(e)throw e;
  SET.welcome_on=SET.welcome_on??"1";SET.welcome_text=SET.welcome_text??"صلي على رسول الله ﷺ";SET.welcome_sub=SET.welcome_sub??"هذا بفضل الله";SET.welcome_secs=String(Math.min(10,Math.max(1,parseInt(SET.welcome_secs)||3)));
- e=(await sb.from("settings").upsert(["all_cat_image","welcome_on","welcome_text","welcome_sub","welcome_secs"].map(k=>({key:k,value:SET[k]??""})))).error;if(e)throw e;toast("تم الحفظ ✅ (أعد تحميل المتجر لرؤيته)")});
+ e=(await sb.from("settings").upsert(["all_cat_image","welcome_on","welcome_text","welcome_sub","welcome_secs"].map(k=>({key:k,value:SET[k]??""})))).error;if(e)throw e;
+ const pvk=["pv_style","pv_frame","pv_zoom","pv_bg","pv_autoplay"].filter(k=>SET[k]!=null);if(pvk.length){e=(await sb.from("settings").upsert(pvk.map(k=>({key:k,value:String(SET[k])})))).error;if(e)throw e}toast("تم الحفظ ✅ (أعد تحميل المتجر لرؤيته)")});
 
 /* ---------- Reports ---------- */
 async function repData(){

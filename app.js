@@ -8,12 +8,12 @@ ar:{h1:"ملابس *Streetwear*\nصنعناها في الجزائر",hp:"تصا�
  m_home:"الرئيسية",m_shop:"المتجر",m_fav:"المفضلة",m_track:"تتبع طلبك",m_contact:"تواصل معنا",srch:"ابحث عن منتجات…",cth:"تسوّق حسب التصنيف",noRes:"لا توجد نتائج",favE:"لم تضف أي منتج إلى المفضلة بعد",favA:"أضيف إلى المفضلة ❤️",favR:"أزيل من المفضلة",details:"التفاصيل",addS:"أضف",added:"أضيف إلى السلة ✅",
  trT:"تتبع طلبك",trN:"رقم الطلب",trP:"رقم الهاتف المستعمل في الطلب",trB:"تتبّع",trNo:"لم نجد طلبًا بهذا الرقم وهذا الهاتف",trErr:"خدمة التتبع غير متاحة حاليًا",trk:"رقم الشحنة",ordOn:"بتاريخ",
  s_new:"تم استلام الطلب",s_confirming:"قيد التأكيد",s_preparing:"قيد التحضير",s_shipped:"تم تأكيد طلبك ✅",s_store_cancelled:"ملغى",s_delivered:"تم التسليم",s_cancelled:"ملغى",s_returned:"مرتجع",
- ctT:"تواصل معنا",ctPh:"اتصل بنا",ctWa:"راسلنا على واتساب",ctIg:"تابعنا على انستغرام",ctS:"نرد عليك في أقرب وقت",pickCs:"ابحث عن البلدية…",badC:"اختر البلدية من القائمة",results:"نتيجة",zoomH:"اضغط على الصورة لتكبيرها",save:"وفّر",sizeG:"دليل المقاسات",buyNow:"اطلب الآن",trust2:"توصيل 58 ولاية",trust3:"توصيل سريع",descT:"تفاصيل المنتج",orderT:"اطلب الآن — الدفع عند الاستلام",orderS:"املأ معلوماتك وسنتصل بك لتأكيد الطلب",relT:"قد يعجبك أيضًا",again:"طلب آخر"},
+ ctT:"تواصل معنا",ctPh:"اتصل بنا",ctWa:"راسلنا على واتساب",ctIg:"تابعنا على انستغرام",ctS:"نرد عليك في أقرب وقت",pickCs:"ابحث عن البلدية…",badC:"اختر البلدية من القائمة",results:"نتيجة",swipeH:"اسحب الصورة لتشاهد التالية",zoomH:"اضغط على الصورة لتكبيرها",save:"وفّر",sizeG:"دليل المقاسات",buyNow:"اطلب الآن",trust2:"توصيل 58 ولاية",trust3:"توصيل سريع",descT:"تفاصيل المنتج",orderT:"اطلب الآن — الدفع عند الاستلام",orderS:"املأ معلوماتك وسنتصل بك لتأكيد الطلب",relT:"قد يعجبك أيضًا",again:"طلب آخر"},
 fr:{h1:"Streetwear\n*fait en Algérie*",hp:"Des pièces audacieuses, livraison dans 58 wilayas",cta:"Acheter",u1:"Paiement à la livraison",u2:"Livraison partout",u3:"Fabrication locale",h2:"Nouveautés",ft:"HM_ZONE 16 — Streetwear fait en Algérie",all:"Tout",prod:"produits",col:"Couleur",size:"Taille",add:"Ajouter au panier",inS:"En stock",out:"Rupture de stock",pick:"Choisir la taille",left:"Derniers",sold:"Épuisé",cart:"Panier",empty:"Panier vide",order:"Commander",name:"Nom complet",ph:"Téléphone",ph2:"Téléphone 2 (optionnel)",wil:"Wilaya",com:"Commune",addr:"Adresse complète",ig:"Compte Instagram (optionnel)",note:"Note pour la commande (optionnel)",home:"À domicile",desk:"Stop desk",sub:"Articles",dl:"Livraison",tot:"Total",free:"Gratuite",send:"Confirmer (paiement à la livraison)",sending:"Envoi…",back:"Retour",pickW:"Choisir la wilaya",pickC:"Choisir la commune",hasD:"Bureau dispo",cur:"DA",fd:"Livraison gratuite au bureau",fh:"Livraison gratuite à domicile",req:"Remplissez tous les champs obligatoires",badph:"Numéro de téléphone invalide",okT:"Commande reçue ✅",okP:"Numéro de commande",okS:"Nous vous appellerons bientôt pour confirmer. Paiement à la livraison.",wa:"Contacter sur WhatsApp",nodesk:"Aucun bureau de livraison dans cette wilaya pour le moment",err:"Impossible de charger la boutique, réessayez plus tard",none:"Aucun produit dans cette catégorie",loading:"Chargement…",close:"Fermer",
  m_home:"Accueil",m_shop:"Boutique",m_fav:"Favoris",m_track:"Suivre ma commande",m_contact:"Contact",srch:"Rechercher des produits…",cth:"Acheter par catégorie",noRes:"Aucun résultat",favE:"Aucun produit en favori pour l'instant",favA:"Ajouté aux favoris ❤️",favR:"Retiré des favoris",details:"Détails",addS:"Ajouter",added:"Ajouté au panier ✅",
  trT:"Suivre ma commande",trN:"Numéro de commande",trP:"Téléphone utilisé pour la commande",trB:"Suivre",trNo:"Aucune commande trouvée avec ce numéro et ce téléphone",trErr:"Le suivi n'est pas disponible pour le moment",trk:"N° de suivi",ordOn:"le",
  s_new:"Commande reçue",s_confirming:"En confirmation",s_preparing:"En préparation",s_shipped:"Commande confirmée ✅",s_store_cancelled:"Annulée",s_delivered:"Livrée",s_cancelled:"Annulée",s_returned:"Retournée",
- ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)",zoomH:"Touchez l'image pour zoomer",save:"Économisez",sizeG:"Guide des tailles",buyNow:"Commander",trust2:"Livraison 58 wilayas",trust3:"Livraison rapide",descT:"Détails du produit",orderT:"Commander — paiement à la livraison",orderS:"Remplissez vos infos, nous vous appellerons pour confirmer",relT:"Vous aimerez aussi",again:"Nouvelle commande"}};
+ ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)",swipeH:"Glissez pour voir la suivante",zoomH:"Touchez l'image pour zoomer",save:"Économisez",sizeG:"Guide des tailles",buyNow:"Commander",trust2:"Livraison 58 wilayas",trust3:"Livraison rapide",descT:"Détails du produit",orderT:"Commander — paiement à la livraison",orderS:"Remplissez vos infos, nous vous appellerons pour confirmer",relT:"Vous aimerez aussi",again:"Nouvelle commande"}};
 let L=localStorage.getItem("hm_lang")||"ar",cat="all",D={cats:[],prods:[],wil:[],set:{},txt:{},hero:[]},cart=[],fav=[],cur=null,sel={col:null,s:null,i:0},step=0,ck={w:"",t:"home"},fv={},COM={},busy=false,done=null,tileLang=null,loaded=false,gsMode=null,trk={n:"",p:"",r:null,busy:false};
 try{cart=JSON.parse(localStorage.getItem("hm_cart")||"[]")}catch(e){cart=[]}
 try{fav=JSON.parse(localStorage.getItem("hm_fav")||"[]")}catch(e){fav=[]}
@@ -176,7 +176,7 @@ function addV(v,openCart,n){n=n||1;const p=prod(v.product_id)||cur;
 /* ---------- product page (#p/<id>) ---------- */
 let NQ=1,PDONE=null,tiltOn=false;
 function show(id){if(!location.hash.startsWith("#p/"))PV_FROM_LIST=true;if(location.hash!="#p/"+id)location.hash="#p/"+id;else route()}
-function closePV(){if(history.length>1&&PV_FROM_LIST)history.back();else location.hash=""}
+function closePV(){clearInterval(GT);if(history.length>1&&PV_FROM_LIST)history.back();else location.hash=""}
 let PV_FROM_LIST=false;
 function route(){const m_=location.hash.match(/^#p\/(\d+)/);
  if(m_&&loaded){const p=prod(+m_[1]);if(p){openPV(p);return}}
@@ -187,7 +187,7 @@ function openPV(p){
   const fc=colors(p).find(c=>p.product_variants.some(v=>v.color_name==c[0]&&inSt(p,v)))||colors(p)[0]||[null];
   sel={col:fc[0],s:null,i:0};NQ=1;PDONE=null;
   const av=sizes(p).filter(z=>inSt(p,vOf(p,sel.col,z)));if(av.length==1)sel.s=av[0]}
- cur=p;op();CKM="page";$("cs").innerHTML="";
+ cur=p;op();CKM="page";$("cs").innerHTML="";$("pv").classList.toggle("lt",D.set.pv_bg=="light");
  document.body.classList.add("pvm");$("pv").hidden=false;pvDraw(fresh);if(fresh)scrollTo(0,0)}
 function pvDraw(fresh){
  const p=cur;if(!p)return;const a=imgs(p,sel.col),old=p.old_price>p.sale_price,cn=catName(p.category_id),c=D.cats.find(x=>x.id==p.category_id)||{};
@@ -198,12 +198,7 @@ function pvDraw(fresh){
  <div class="pvw ${fresh?"in":""}">
   <div class="pvt"><button class="pvb" onclick="closePV()">${I.back} ${t("back")}</button>${cn?`<button class="pvc" onclick="location.hash='';setTimeout(()=>pickCat('${p.category_id}'),60)">${esc(cn)}</button>`:""}</div>
   <div class="pvg">
-   <div class="gal"><div class="tilt" id="tilt"><div class="sl" id="sl" onscroll="slScroll()">${a.length?a.map((x,i)=>`<div class="sd"><img src="${esc(x.url)}" alt="${esc(p.name)}" ${i?'loading="lazy"':'fetchpriority="high"'} onclick="lbOpen(${i})"></div>`).join(""):`<div class="sd ph">${tee((colors(p).find(x=>x[0]==sel.col)||[0,"#1e90ff"])[1])}</div>`}</div><i class="shine"></i>
-    ${old?`<span class="tag big">-${Math.round((1-p.sale_price/p.old_price)*100)}%</span>`:""}${so_?`<span class="tag gr big">${t("sold")}</span>`:""}
-    <button class="hrt ${isFav(p.id)?"on":""}" onclick="togFav(${p.id},this)" aria-label="favorite">${I.heart}</button>
-    ${a.length>1?`<button class="gnav pr" onclick="slGo(${Math.max(0,sel.i-1)})" aria-label="prev">${I.down}</button><button class="gnav nx" onclick="slGo(${Math.min(a.length-1,sel.i+1)})" aria-label="next">${I.down}</button>`:""}</div>
-    ${a.length>1?`<div class="gdots">${a.map((x,i)=>`<i class="${i==sel.i?"on":""}"></i>`).join("")}</div><div class="gth">${a.map((x,i)=>`<button class="${i==sel.i?"on":""}" onclick="slGo(${i})"><img src="${esc(x.url)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
-    <p class="ghint">${t("zoomH")}</p></div>
+   ${galH(p,a,old,so_)}
    <div class="pvi">
     <h1 class="r1_">${esc(p.name)}</h1>
     <div class="pvp r2_"><b>${m(p.sale_price)}</b>${old?`<s>${m(p.old_price)}</s><span class="sv">${t("save")} ${m(p.old_price-p.sale_price)}</span>`:""}</div>
@@ -223,16 +218,72 @@ function pvDraw(fresh){
   ${rel.length?`<section class="rel"><h2>${t("relT")}</h2><div class="rl">${rel.map(x=>`<button class="rc" onclick="show(${x.id})"><div class="ti">${pic(x,null)}</div><b>${esc(x.name)}</b><span class="price">${m(x.sale_price)}</span></button>`).join("")}</div></section>`:""}
  </div>
  <div class="pbar"><div><small>${esc(p.name)}</small><b>${m(p.sale_price*NQ)}</b></div><button class="btn glow" ${so_?"disabled":""} onclick="pvBuy()">⚡ ${t("buyNow")}</button></div>`;
- rck();tiltInit();
- if(sel.i){const s=$("sl");s.scrollLeft=sel.i*s.clientWidth*(document.dir=="rtl"?-1:1)}}
-function pvCol(c){if(c==cur&&0)return;sel.col=c;sel.i=0;const av=sizes(cur).filter(z=>inSt(cur,vOf(cur,c,z)));sel.s=sel.s&&av.includes(sel.s)?sel.s:av.length==1?av[0]:null;pvDraw();const g=document.querySelector(".tilt");g&&g.classList.add("sw_")}
+ rck();
+ galInit()}
+function pvCol(c){if(c==cur&&0)return;sel.col=c;sel.i=0;const av=sizes(cur).filter(z=>inSt(cur,vOf(cur,c,z)));sel.s=sel.s&&av.includes(sel.s)?sel.s:av.length==1?av[0]:null;pvDraw();const g=document.querySelector(".gal");g&&g.classList.add("sw_")}
 function pvQ(d){const v=sel.s?vOf(cur,sel.col,sel.s):null,mx=v?maxQ(cur,v):50;NQ=Math.max(1,Math.min(mx,NQ+d));if(NQ==mx&&d>0)toast(t("out"));pvDraw()}
 function needSize(){if(sel.s)return false;toast(t("pick"));const e=$("szl");e&&e.scrollIntoView({behavior:"smooth",block:"center"});document.querySelectorAll(".pvi .sz").forEach(b=>{b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")});return true}
 function pvAdd(){if(needSize())return;const v=vOf(cur,sel.col,sel.s);if(!inSt(cur,v))return;addV(v,false,NQ)}
 function pvBuy(){if(needSize())return;$("pos").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const e=document.querySelector("#po input");e&&!e.value&&e.focus({preventScroll:true})},600)}
-/* slider */
-function slScroll(){const s=$("sl");if(!s)return;const i=Math.round(Math.abs(s.scrollLeft)/s.clientWidth);if(i!=sel.i){sel.i=i;document.querySelectorAll(".gdots i").forEach((d,k)=>d.classList.toggle("on",k==i));document.querySelectorAll(".gth button").forEach((d,k)=>d.classList.toggle("on",k==i));const a=imgs(cur,sel.col);if(a[i])document.querySelector(".pvbg").style.backgroundImage=`url('${a[i].url}')`}}
-function slGo(i){const s=$("sl");if(!s)return;s.scrollTo({left:i*s.clientWidth*(document.dir=="rtl"?-1:1),behavior:"smooth"})}
+/* ---------- product gallery: style chosen in admin (or per product) ---------- */
+const GSTY=["coverflow","slider","grid","stories","stack","float"];
+const gStyle=()=>{const s=(cur&&cur.gallery_style)||D.set.pv_style||"coverflow";return GSTY.includes(s)?s:"coverflow"};
+const gAR=()=>({square:"1/1",tall:"3/4",portrait:"4/5"}[D.set.pv_frame]||"4/5");
+const gZoom=()=>D.set.pv_zoom!=="0";
+let GT=null,GRAF=0,GPAUSE=0;
+function galH(p,a,old,so_){
+ const st=gStyle(),n=a.length,ph=`<div class="sd ph">${tee((colors(p).find(x=>x[0]==sel.col)||[0,"#1e90ff"])[1])}</div>`;
+ const badges=`${old?`<span class="tag big">-${Math.round((1-p.sale_price/p.old_price)*100)}%</span>`:""}${so_?`<span class="tag gr big">${t("sold")}</span>`:""}<button class="hrt ${isFav(p.id)?"on":""}" onclick="togFav(${p.id},this)" aria-label="favorite">${I.heart}</button>`;
+ const im=(x,i)=>`<img src="${esc(x.url)}" alt="${esc(p.name)}" ${i?'loading="lazy"':'fetchpriority="high"'} onclick="lbOpen(${i})" draggable="false">`;
+ const nav=n>1?`<button class="gnav pr" onclick="gGo(sel.i-1)" aria-label="prev">${I.down}</button><button class="gnav nx" onclick="gGo(sel.i+1)" aria-label="next">${I.down}</button>`:"";
+ const dots=n>1?`<div class="gdots">${a.map((x,i)=>`<i class="${i==sel.i?"on":""}" onclick="gGo(${i})"></i>`).join("")}</div>`:"";
+ const thumbs=n>1?`<div class="gth">${a.map((x,i)=>`<button class="${i==sel.i?"on":""}" onclick="gGo(${i})"><img src="${esc(x.url)}" alt="" loading="lazy"></button>`).join("")}</div>`:"";
+ const hint=gZoom()&&n?`<p class="ghint">${t("zoomH")}</p>`:"";
+ let h;
+ if(!n)h=`<div class="tilt">${ph}${badges}</div>`;
+ else if(st=="slider")h=`<div class="tilt" id="tilt"><div class="sl" id="sl" onscroll="gScroll()">${a.map((x,i)=>`<div class="sd"><div class="px">${im(x,i)}</div></div>`).join("")}</div><i class="shine"></i>${badges}${nav}</div>${dots}${thumbs}`;
+ else if(st=="coverflow")h=`<div class="cvw">${badges}<div class="sl cf_" id="sl" onscroll="gScroll()">${a.map((x,i)=>`<div class="sd"><div class="cfi">${im(x,i)}<i class="rf"></i></div></div>`).join("")}</div>${nav}</div>${dots}`;
+ else if(st=="grid")h=`<div class="gg">${badges}${a.map((x,i)=>`<div class="gi" style="--d:${i*90}ms">${im(x,i)}</div>`).join("")}</div>`;
+ else if(st=="stories")h=`<div class="gsv">${badges}${a.map((x,i)=>`<div class="gi" style="--d:${i*60}ms">${im(x,i)}</div>`).join("")}</div>`;
+ else if(st=="stack")h=`<div class="stw"><div class="stk_" id="stk">${a.map((x,i)=>`<div class="sc_" data-i="${i}">${im(x,i)}</div>`).join("")}</div>${badges}${nav}</div>${dots}<p class="ghint">${t("swipeH")}</p>`;
+ else h=`<div class="flw">${badges}<div class="flo" id="flo"><img src="${esc(a[sel.i]?a[sel.i].url:a[0].url)}" alt="${esc(p.name)}" onclick="lbOpen(sel.i)" draggable="false"></div><i class="fsh"></i>${nav}</div>${thumbs}`;
+ return `<div class="gal g-${st}" style="--ar:${gAR()}">${h}${st=="stack"?"":hint}</div>`}
+function galInit(){
+ clearInterval(GT);cancelAnimationFrame(GRAF);const st=gStyle(),a=cur?imgs(cur,sel.col):[];
+ if(st=="slider"||st=="coverflow"){const s=$("sl");if(!s)return;if(sel.i)gCenter(s,sel.i,"auto");gFx();
+  s.addEventListener("pointerdown",()=>GPAUSE=Date.now(),{passive:true});s.addEventListener("touchstart",()=>GPAUSE=Date.now(),{passive:true})}
+ if(st=="grid"||st=="stories"){const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll(".gal .gi").forEach(g=>o.observe(g))}
+ if(st=="stack")stkInit();
+ if(st=="slider")tiltInit();
+ if(D.set.pv_autoplay!=="0"&&a.length>1&&["slider","coverflow","stack","float"].includes(st)&&!matchMedia("(prefers-reduced-motion:reduce)").matches)
+  GT=setInterval(()=>{if(!document.body.classList.contains("pvm")||document.hidden||Date.now()-GPAUSE<7000||!$("lb").hidden)return;gGo((sel.i+1)%a.length,1)},4200)}
+function gSet(i){const a=imgs(cur,sel.col);if(!a.length)return;i=(i+a.length)%a.length;sel.i=i;
+ document.querySelectorAll(".gal .gdots i").forEach((d,k)=>d.classList.toggle("on",k==i));document.querySelectorAll(".gal .gth button").forEach((d,k)=>d.classList.toggle("on",k==i));
+ const bg=document.querySelector(".pvbg");if(bg&&a[i])bg.style.backgroundImage=`url('${a[i].url}')`}
+function gGo(i,auto){if(!auto)GPAUSE=Date.now();const st=gStyle(),a=imgs(cur,sel.col);if(!a.length)return;i=(i+a.length)%a.length;
+ if(st=="slider"||st=="coverflow"){const s=$("sl");if(s)gCenter(s,i,"smooth");return}
+ if(st=="stack"){stkGo(i>sel.i||(i==0&&sel.i==a.length-1)?1:-1,i);return}
+ if(st=="float"){const f=$("flo");if(!f)return;const im=f.querySelector("img");f.classList.remove("swap");void f.offsetWidth;f.classList.add("swap");setTimeout(()=>{im.src=a[i].url},260);gSet(i);return}
+ const g=document.querySelectorAll(".gal .gi")[i];g&&g.scrollIntoView({behavior:"smooth",block:"center"});gSet(i)}
+/* center slide i (works in Arabic right-to-left and French left-to-right) */
+function gCenter(s,i,b){const c=s.querySelectorAll(".sd")[i];if(!c)return;const r=s.getBoundingClientRect(),q=c.getBoundingClientRect();s.scrollBy({left:(q.left+q.width/2)-(r.left+r.width/2),behavior:b})}
+function gScroll(){if(GRAF)return;GRAF=requestAnimationFrame(()=>{GRAF=0;gFx()})}
+/* parallax (slider) and 3D coverflow: each picture moves according to its distance from the center */
+function gFx(){const s=$("sl");if(!s)return;const r=s.getBoundingClientRect(),cx=r.left+r.width/2,cf=gStyle()=="coverflow";let best=0,bd=1e9;
+ [...s.querySelectorAll(".sd")].forEach((c,k)=>{const b=c.getBoundingClientRect(),d=(b.left+b.width/2-cx)/b.width,ad=Math.abs(d);if(ad<bd){bd=ad;best=k}
+  if(cf){const e=c.firstElementChild,cl=Math.max(-1.6,Math.min(1.6,d));e.style.transform=`perspective(900px) translateZ(${-Math.min(1,ad)*120}px) rotateY(${cl*-32}deg) scale(${1-Math.min(1,ad)*.12})`;e.style.opacity=String(1-Math.min(1,ad)*.45);c.style.zIndex=String(100-Math.round(ad*10))}
+  else{const im=c.querySelector("img");if(im)im.style.transform=`translateX(${(-d*22).toFixed(2)}%) scale(${1.12-Math.min(1,ad)*.06})`}});
+ if(best!=sel.i)gSet(best)}
+/* stacked cards: drag the top card away, the next one comes up */
+function stkLayout(){const cs=[...document.querySelectorAll("#stk .sc_")],n=cs.length;cs.forEach(c=>{const k=((+c.dataset.i-sel.i)%n+n)%n;c.style.zIndex=String(n-k);c.style.opacity=k>3?"0":"1";
+ c.style.transform=k==0?"none":`translate(${(k*(document.dir=="rtl"?-1:1)*14)}px,${k*10}px) rotate(${(k%2?1:-1)*k*3.5}deg) scale(${1-k*.05})`;c.classList.toggle("top",k==0)})}
+function stkGo(dir,to){const n=imgs(cur,sel.col).length;if(n<2)return;const top=document.querySelector("#stk .sc_.top");if(top){top.classList.add("fly");top.style.transform=`translateX(${dir*(document.dir=="rtl"?-1:1)*-130}%) rotate(${dir*-18}deg)`;top.style.opacity="0"}
+ setTimeout(()=>{if(top)top.classList.remove("fly");gSet(to!=null?to:sel.i+dir);stkLayout()},320)}
+function stkInit(){stkLayout();const w=$("stk");if(!w)return;let x0=null,dx=0,el=null,t0=0;
+ w.onpointerdown=e=>{el=w.querySelector(".sc_.top");if(!el)return;x0=e.clientX;dx=0;t0=Date.now();GPAUSE=t0;el.classList.add("drag");w.setPointerCapture(e.pointerId)};
+ w.onpointermove=e=>{if(x0==null||!el)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+ w.onpointerup=w.onpointercancel=e=>{if(x0==null||!el)return;el.classList.remove("drag");const fast=Math.abs(dx)>40&&Date.now()-t0<250;
+  if(Math.abs(dx)>90||fast){const dir=(dx<0?1:-1)*(document.dir=="rtl"?-1:1);stkGo(dir)}else{el.style.transform="none";if(Math.abs(dx)<6)lbOpen(sel.i)}x0=null;el=null}}
 /* 3D tilt: mouse on computers, phone movement on Android */
 function tiltSet(x,y){const g=$("tilt");if(!g)return;g.style.setProperty("--rx",(-y*7).toFixed(2)+"deg");g.style.setProperty("--ry",(x*9).toFixed(2)+"deg");g.style.setProperty("--sx",(50+x*40)+"%");g.style.setProperty("--sy",(50+y*40)+"%")}
 function tiltInit(){const g=$("tilt");if(!g||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -241,7 +292,7 @@ function tiltInit(){const g=$("tilt");if(!g||matchMedia("(prefers-reduced-motion
   addEventListener("deviceorientation",e=>{if(!document.body.classList.contains("pvm")||e.gamma==null)return;if(b0==null)b0=e.beta;tiltSet(Math.max(-1,Math.min(1,e.gamma/30))*.5,Math.max(-1,Math.min(1,(e.beta-b0)/30))*.5)},{passive:true})}}
 /* lightbox with zoom */
 let LB=0,LZ=false;
-function lbOpen(i){LB=i;LZ=false;lbDraw();$("lb").hidden=false;requestAnimationFrame(()=>$("lb").classList.add("on"));document.documentElement.style.overflow="hidden"}
+function lbOpen(i){if(!gZoom())return;GPAUSE=Date.now();LB=i;LZ=false;lbDraw();$("lb").hidden=false;requestAnimationFrame(()=>$("lb").classList.add("on"));document.documentElement.style.overflow="hidden"}
 function lbClose(){$("lb").classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{$("lb").hidden=true},250)}
 function lbDraw(){const a=imgs(cur,sel.col),x=a[LB];if(!x)return;$("lb").innerHTML=`<button class="x lbx" onclick="lbClose()">${I.x}</button><div class="lbi ${LZ?"z":""}" onclick="lbZoom(event)"><img src="${esc(x.url)}" alt=""></div>${a.length>1?`<button class="gnav pr" onclick="LB=(LB-1+${a.length})%${a.length};LZ=false;lbDraw()">${I.down}</button><button class="gnav nx" onclick="LB=(LB+1)%${a.length};LZ=false;lbDraw()">${I.down}</button><div class="lbn">${LB+1} / ${a.length}</div>`:""}`}
 function lbZoom(e){const d=e.currentTarget,im=d.querySelector("img"),r=im.getBoundingClientRect();LZ=!LZ;d.classList.toggle("z",LZ);im.style.transformOrigin=LZ?`${((e.clientX-r.left)/r.width*100).toFixed(1)}% ${((e.clientY-r.top)/r.height*100).toFixed(1)}%`:"50% 50%"}
