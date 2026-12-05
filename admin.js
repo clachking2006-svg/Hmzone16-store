@@ -319,8 +319,30 @@ R.content=async()=>{
  <label class="fl">النص الرئيسي<input value="${esc(SET.welcome_text??"صلي على رسول الله ﷺ")}" oninput="SET.welcome_text=this.value"></label>
  <label class="fl">النص الصغير تحته<input value="${esc(SET.welcome_sub??"هذا بفضل الله")}" oninput="SET.welcome_sub=this.value"></label>
  <label class="fl">المدة (ثوانٍ)<input type="number" min="1" max="10" inputmode="numeric" value="${esc(SET.welcome_secs||3)}" oninput="SET.welcome_secs=this.value"></label>
+ <h3>🔔 إشعارات تيليغرام</h3><div class="fb" id="tgb"><p class="mu">جارٍ التحميل…</p></div>
  <h3>نصوص الصفحة الرئيسية</h3>${TK.map(([k,l])=>`<div class="fl"><b>${l}</b><textarea rows="2" placeholder="العربية" oninput="txc('${k}','ar',this.value)">${esc((TX[k]||{}).ar)}</textarea><textarea rows="2" dir="ltr" placeholder="Français" oninput="txc('${k}','fr',this.value)">${esc((TX[k]||{}).fr)}</textarea></div>`).join("")}
- <button class="bt" onclick="saveContent()">حفظ كل التغييرات</button><p class="mu" style="font-size:12px">أسماء التصنيفات وصورها من تبويب «التصنيفات».</p>`)};
+ <button class="bt" onclick="saveContent()">حفظ كل التغييرات</button><p class="mu" style="font-size:12px">أسماء التصنيفات وصورها من تبويب «التصنيفات».</p>`);tgLoad()};
+/* ---------- Telegram notifications ---------- */
+async function tgLoad(){const b=$("tgb");if(!b)return;const{data,error}=await sb.rpc("admin_tg_status");
+ if(error){b.innerHTML=`<p class="no" style="font-size:13px">${/admin_tg_status|function/i.test(error.message)?"شغّل ملف SQL «hmzone16_telegram.sql» أولًا":esc(error.message)}</p>`;return}
+ const d=data||{};
+ b.innerHTML=`<p style="font-size:14px">${d.configured?`<b class="ok">✅ البوت مربوط</b> <small class="mu" dir="ltr">${esc(d.token_hint)}</small>`:'<b class="no">❌ البوت غير مربوط بعد</b>'}</p>
+ <details ${d.configured?"":"open"} style="font-size:13px;margin:6px 0"><summary style="cursor:pointer;font-weight:700">طريقة الربط (مرة واحدة)</summary><ol style="padding-inline-start:20px;margin:6px 0;line-height:1.9">
+ <li>في تيليغرام افتح <b dir="ltr">@BotFather</b> ← اكتب <b dir="ltr">/newbot</b> ← اختر اسمًا للبوت. يعطيك <b>Token</b>.</li>
+ <li>افتح البوت الجديد واضغط <b>Start</b> (ضروري، وإلا لن تصلك الرسائل).</li>
+ <li>افتح <b dir="ltr">@userinfobot</b> ← اضغط Start ← يعطيك رقمك <b>Id</b>.</li>
+ <li>الصق التوكن والرقم هنا ← حفظ ← «إرسال رسالة تجريبية».</li></ol></details>
+ <label class="fl">Token البوت<input id="tgt" type="password" dir="ltr" autocomplete="off" placeholder="${d.configured?"اتركه فارغًا للإبقاء على التوكن الحالي":"123456789:AA..."}"></label>
+ <label class="fl">رقم المحادثة Id (يمكن وضع أكثر من رقم مفصولة بفاصلة)<input id="tgc" dir="ltr" inputmode="numeric" value="${esc(d.chat_ids)}" placeholder="123456789"></label>
+ <label class="ck"><input type="checkbox" id="tge" ${d.enabled!==false?"checked":""}> إرسال إشعار عند كل طلب جديد</label>
+ <div class="r1" style="justify-content:flex-start;flex-wrap:wrap"><button class="bt s" onclick="tgSave()">حفظ</button><button class="bt s g" onclick="tgTest()">إرسال رسالة تجريبية</button></div><div id="tgr" style="font-size:13px;margin-top:6px"></div>`}
+const tgSave=guard(async()=>{const{error}=await sb.rpc("admin_tg_save",{p_token:$("tgt").value.trim(),p_chats:$("tgc").value.trim(),p_enabled:$("tge").checked});if(error)throw new Error(error.message);toast("تم الحفظ ✅");tgLoad()});
+const tgTest=guard(async()=>{const{data,error}=await sb.rpc("admin_tg_test");if(error)throw new Error(error.message);if(!data){$("tgr").innerHTML='<span class="no">أدخل التوكن ورقم المحادثة واضغط حفظ أولًا</span>';return}
+ $("tgr").innerHTML='<span class="mu">⏳ جارٍ الإرسال…</span>';
+ for(let k=0;k<6;k++){await new Promise(r=>setTimeout(r,1500));const{data:r}=await sb.rpc("admin_tg_last");if(r&&r.state=="done"){
+  let j={};try{j=JSON.parse(r.body)}catch(e){}
+  $("tgr").innerHTML=r.status==200?'<b class="ok">✅ وصلت الرسالة! تفقد تيليغرام.</b>':`<b class="no">❌ رفض تيليغرام الرسالة:</b> <span dir="ltr">${esc(j.description||r.body||r.status)}</span><br><span class="mu">${/chat not found/i.test(r.body)?"تأكد من رقم Id، ومن أنك ضغطت Start في البوت.":/Unauthorized|Not Found/i.test(r.body)?"التوكن غير صحيح.":""}</span>`;return}}
+ $("tgr").innerHTML='<span class="mu">أُرسلت الرسالة. إذا لم تصل خلال دقيقة، اضغط «إرسال رسالة تجريبية» مرة أخرى.</span>'});
 const txc=(k,l,v)=>{(TX[k]=TX[k]||{key:k})[l]=v};
 const allUp=guard(async inp=>{if(!inp.files[0])return;toast("جارٍ الرفع…");SET.all_cat_image=await upload(inp.files[0],"cats",true);await saveContent();R.content()});
 const logoUp=guard(async inp=>{if(!inp.files[0])return;SET.logo_url=await upload(inp.files[0],"brand");toast("تم رفع اللوغو، اضغط حفظ");R.content.keep=1});
