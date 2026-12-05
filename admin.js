@@ -20,17 +20,21 @@ const main=h=>$("main").innerHTML=h;
 const loading=()=>main('<p class="mu" style="padding:30px;text-align:center">جارٍ التحميل…</p>');
 function openM(h){$("md").innerHTML=`<button class="x" onclick="closeM()">✕</button>`+h;$("md").classList.add("on");$("ov").classList.add("on")}
 function closeM(){$("md").classList.remove("on");$("ov").classList.remove("on")}
-const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){console.error(e);toast(e.message||"حدث خطأ")}};
-function csv(name,rows){const t=rows.map(r=>r.map(c=>{c=String(c??"");return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv;charset=utf-8"}));a.download=name;a.click()}
+const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){console.error(e);const b=$("svp");if(b)b.disabled=false;
+ let m=e&&e.message||"حدث خطأ";if(/JWT|jwt expired|401/i.test(m))m="انتهت الجلسة، أعد تحميل الصفحة وسجّل الدخول";else if(/Failed to fetch|NetworkError/i.test(m))m="لا يوجد اتصال بالإنترنت، أعد المحاولة";toast(m)}};
+const ok=r=>{if(r&&r.error)throw r.error;return r};
+function csv(name,rows){const t=rows.map(r=>r.map(c=>{c=String(c??"");if(/^[=+\-@\t\r]/.test(c)&&isNaN(+c))c="'"+c;return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv;charset=utf-8"}));a.download=name;a.click()}
 
 /* ---------- Auth ---------- */
-async function boot(){const{data}=await sb.auth.getSession();data.session?enter():showLogin()}
+async function boot(){const{data}=await sb.auth.getSession();data.session?enter():showLogin();
+ try{sb.auth.onAuthStateChange(ev=>{if(ev=="SIGNED_OUT"&&!$("app").hidden)showLogin("انتهت الجلسة، سجّل الدخول مرة أخرى")})}catch(e){}}
 function showLogin(msg){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=msg||""}
 async function doLogin(){
  $("lerr").textContent="";const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
  if(error)return $("lerr").textContent="البريد أو كلمة السر غير صحيحة";enter()}
 async function enter(){
- const u=(await sb.auth.getUser()).data.user;
+ const{data:gu,error:ge}=await sb.auth.getUser(),u=gu&&gu.user;
+ if(ge||!u){await sb.auth.signOut().catch(()=>{});return showLogin("انتهت الجلسة، سجّل الدخول مرة أخرى")}
  const r=await sb.from("admins").select("user_id").eq("user_id",u.id);
  if(r.error){await sb.auth.signOut();return showLogin("خطأ في قاعدة البيانات: "+r.error.message)}
  if(!r.data||!r.data.length){await sb.auth.signOut();return showLogin("هذا الحساب ليس حساب إدارة")}
@@ -127,7 +131,7 @@ const shipRefresh=guard(async()=>{toast("جارٍ تحديث حالات الشح
 const shipCheck=guard(async()=>{$("ecs").innerHTML='<span class="mu">جارٍ الفحص…</span>';let r;try{r=await ECO("check")}catch(e){r={ok:false,message:e.message}}$("ecs").innerHTML=`<b class="${r.ok?"ok":"no"}">${esc(r.message)}</b>${r.base?` <small class="mu" dir="ltr">${esc(r.base)}</small>`:""}`});
 
 /* ---------- Orders ---------- */
-let ORD=[],OF={s:"all",q:""};
+let ORD=[],OF={s:"all",q:"",lim:300};
 let VIMG={};
 async function loadVImg(orders){const ids=[...new Set(orders.flatMap(o=>o.order_items.map(i=>i.variant_id)).filter(x=>x&&!(x in VIMG)))];
  for(let k=0;k<ids.length;k+=150){const{data}=await sb.from("product_variants").select("id,color_name,products(product_images(url,color_name,position))").in("id",ids.slice(k,k+150));
@@ -138,9 +142,9 @@ function ordList(){
  const q=OF.q.trim().toLowerCase(),l=ORD.filter(o=>(OF.s=="all"||o.status==OF.s)&&(!q||(o.customer_name+o.phone+o.order_number+o.commune).toLowerCase().includes(q)));
  $("ol").innerHTML=l.length?l.map(oCard).join(""):'<p class="mu" style="padding:24px;text-align:center">لا توجد طلبات</p>'}
 R.orders=async()=>{
- const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(400);if(error)throw error;ORD=data;await loadVImg(ORD);
+ const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(OF.lim);if(error)throw error;ORD=data;await loadVImg(ORD);
  const c=s=>ORD.filter(o=>o.status==s).length;
- main(`<button class="bt s g" onclick="shipRefresh()">🔄 تحديث حالات الشحن من الشركة</button><div class="chips"><button class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders()">الكل (${ORD.length})</button>${Object.keys(ST).map(s=>`<button class="sc s-${s} ${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders()">${ST[s]} (${c(s)})</button>`).join("")}</div><input placeholder="بحث: اسم، هاتف، رقم طلب…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"><div id="ol"></div>`);ordList()};
+ main(`<button class="bt s g" onclick="shipRefresh()">🔄 تحديث حالات الشحن من الشركة</button><div class="chips"><button class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders()">الكل (${ORD.length})</button>${Object.keys(ST).map(s=>`<button class="sc s-${s} ${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders()">${ST[s]} (${c(s)})</button>`).join("")}</div><input placeholder="بحث: اسم، هاتف، رقم طلب…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"><div id="ol"></div>${ORD.length>=OF.lim?`<button class="bt g" style="width:100%" onclick="OF.lim+=300;R.orders()">تحميل طلبات أقدم (آخر ${OF.lim} معروضة)</button>`:""}`);ordList()};
 function ordM(id){
  const o=ORD.find(x=>x.id==id),w=WM[o.wilaya_code]||{},final=FINAL.includes(o.status),ph=o.phone.replace(/\D/g,"").replace(/^0/,"213");
  openM(`<h3>طلب #${o.order_number} <span class="pill s-${o.status}">${ST[o.status]}</span></h3>
@@ -224,16 +228,16 @@ const saveProd=guard(async()=>{
  if(id){const{error}=await sb.from("products").update(row).eq("id",id);if(error)throw error}
  else{row.slug=(f.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"p")+"-"+Math.random().toString(36).slice(2,6);const{data,error}=await sb.from("products").insert(row).select("id").single();if(error)throw error;id=data.id}
  const ren={};f.colors.forEach(c=>{c.name=c.name.trim();if(c.orig&&c.orig!=c.name)ren[c.orig]=c.name});
- for(const[o,n]of Object.entries(ren)){await sb.from("product_variants").update({color_name:n}).eq("product_id",id).eq("color_name",o);await sb.from("product_images").update({color_name:n}).eq("product_id",id).eq("color_name",o)}
- const ex=(await sb.from("product_variants").select("*").eq("product_id",id)).data||[],keep=new Set();
+ for(const[o,n]of Object.entries(ren)){ok(await sb.from("product_variants").update({color_name:n}).eq("product_id",id).eq("color_name",o));ok(await sb.from("product_images").update({color_name:n}).eq("product_id",id).eq("color_name",o))}
+ const ex=ok(await sb.from("product_variants").select("*").eq("product_id",id)).data||[],keep=new Set();
  for(let i=0;i<f.colors.length;i++)for(const s of f.sizes){
   const c=f.colors[i],want=f.stock[i+"|"+s]||0,e=ex.find(v=>v.color_name==c.name&&v.size==s);
-  if(e){keep.add(e.id);await sb.from("product_variants").update({color_hex:c.hex,low_stock_alert:f.low}).eq("id",e.id);if(f.trk&&want!=e.stock){const r=await sb.rpc("admin_adjust_stock",{p_variant:e.id,p_change:want-e.stock,p_reason:"تعديل يدوي"});if(r.error)throw r.error}}
+  if(e){keep.add(e.id);ok(await sb.from("product_variants").update({color_hex:c.hex,low_stock_alert:f.low}).eq("id",e.id));if(f.trk&&want!=e.stock){const r=await sb.rpc("admin_adjust_stock",{p_variant:e.id,p_change:want-e.stock,p_reason:"تعديل يدوي"});if(r.error)throw r.error}}
   else{const{data,error}=await sb.from("product_variants").insert({product_id:id,color_name:c.name,color_hex:c.hex,size:s,stock:0,low_stock_alert:f.low}).select("id").single();if(error)throw error;keep.add(data.id);if(f.trk&&want>0){const r=await sb.rpc("admin_adjust_stock",{p_variant:data.id,p_change:want,p_reason:"مخزون أولي"});if(r.error)throw r.error}}}
- const del=ex.filter(v=>!keep.has(v.id)).map(v=>v.id);if(del.length)await sb.from("product_variants").delete().in("id",del);
- if(f.rm.length)await sb.from("product_images").delete().in("id",f.rm);
+ const del=ex.filter(v=>!keep.has(v.id)).map(v=>v.id);if(del.length){const r=await sb.from("product_variants").delete().in("id",del);if(r.error)throw new Error(r.error.code=="23503"?"لا يمكن حذف لون/مقاس عليه طلبات سابقة. باقي التعديلات حُفظت.":r.error.message)}
+ if(f.rm.length)ok(await sb.from("product_images").delete().in("id",f.rm));
  for(let i=0;i<f.images.length;i++){const m=f.images[i],cn=ren[m.color_name]||m.color_name||null;
-  if(m.id)await sb.from("product_images").update({color_name:cn,position:i}).eq("id",m.id);else await sb.from("product_images").insert({product_id:id,url:m.url,color_name:cn,position:i})}
+  if(m.id)ok(await sb.from("product_images").update({color_name:cn,position:i}).eq("id",m.id));else ok(await sb.from("product_images").insert({product_id:id,url:m.url,color_name:cn,position:i}))}
  toast("تم نشر المنتج ✅");closeM();R.products()});
 
 /* ---------- Stock ---------- */
