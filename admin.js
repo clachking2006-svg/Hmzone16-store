@@ -1,9 +1,11 @@
 const cfg=window.HM,sb=supabase.createClient(cfg.url,cfg.key);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DA=n=>Math.round(Number(n||0)).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" دج";
+// الرقم يُعزل باتجاه LTR حتى لا ينقلب داخل النص العربي (3 000 وليس 000 3)
+const DA=n=>"\u2066"+Math.round(Number(n||0)).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+"\u2069 دج";
 const toast=s=>{const e=$("ts");e.textContent=s;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),3000)};
-const ST={new:"جديد",confirming:"قيد التأكيد",preparing:"قيد التحضير",shipped:"تم الشحن",delivered:"تم التسليم",cancelled:"ملغى",returned:"مرتجع"};
+const ST={new:"جديد",confirming:"لم يرد على الاتصال 1",preparing:"لم يرد على الاتصال 2",shipped:"مؤكدة",delivered:"تم التسليم",cancelled:"ملغى",store_cancelled:"ملغاة من المتجر",returned:"روتور"};
+const FINAL=["cancelled","returned","store_cancelled"];
 const EXC={ads:"إعلانات",production:"إنتاج",printing:"طباعة",other:"أخرى"};
 const SO=["XXS","XS","S","M","L","XL","XXL","3XL","4XL"],so=x=>SO.indexOf(x)<0?99:SO.indexOf(x);
 let WIL=[],WM={},CATS=[],TAB="dash",P={mo:null,a:null,b:null},R={};
@@ -49,7 +51,7 @@ function calc(oc,od,ex,wm){
  const retLoss=oc.filter(o=>o.status=="returned").reduce((x,o)=>x+(o.delivery_cost||0)+((wm[o.wilaya_code]||{}).return_cost||0),0);
  const e=c=>ex.filter(x=>x.category==c).reduce((s,x)=>s+x.amount,0);
  const ads=e("ads"),prod=e("production"),prt=e("printing"),oth=e("other"),exp=ads+prod+prt+oth,gross=sales-cogs-dl-retLoss;
- return{orders:oc.length,delivered:od.length,cancelled:cnt("cancelled"),returned:cnt("returned"),pending:oc.filter(o=>["new","confirming","preparing","shipped"].includes(o.status)).length,sales,cogs,dl,dcol,retLoss,ads,prod,prt,oth,exp,gross,net:gross-exp,od,ex}}
+ return{orders:oc.length,delivered:od.length,cancelled:cnt("cancelled")+cnt("store_cancelled"),returned:cnt("returned"),pending:oc.filter(o=>["new","confirming","preparing","shipped"].includes(o.status)).length,sales,cogs,dl,dcol,retLoss,ads,prod,prt,oth,exp,gross,net:gross-exp,od,ex}}
 async function fin(a,b){
  const f=["id","status","total","subtotal","products_cost","delivery_price","delivery_cost","wilaya_code","created_at","delivered_at"].join(",");
  const[oc,od,ex]=await Promise.all([
@@ -90,7 +92,7 @@ async function ECO(action,body={}){const{data,error}=await sb.functions.invoke(F
 const shipPill=o=>o.tracking_number&&o.ship_state=="sent"?`<span class="pill s-shipped">🚚 ${esc(ecs(o.carrier_status)||"أُرسل")}</span>`:o.ship_state&&o.ship_state!="sent"?`<span class="pill s-cancelled">${SHS[o.ship_state]||""}</span>`:"";
 let SP=null;
 function shipH(o){
- const fin=["cancelled","returned"].includes(o.status);
+ const fin=FINAL.includes(o.status);
  if(o.tracking_number&&o.ship_state=="sent")return`<div class="tb"><div><span>رقم التتبع</span><b dir="ltr">${esc(o.tracking_number)}</b></div><div><span>حالة الشحنة</span><b>${esc(ecs(o.carrier_status)||"—")}</b></div><div><span>أُرسل في</span><b>${o.shipped_to_carrier_at?new Date(o.shipped_to_carrier_at).toLocaleString("fr-FR"):"—"}</b></div><div><span>المصادقة عند الشركة</span><b>${o.carrier_validated_at?"✅ "+new Date(o.carrier_validated_at).toLocaleDateString("fr-FR"):"لا"}</b></div></div>
   <div class="r1" style="flex-wrap:wrap;justify-content:flex-start;margin-top:6px"><button class="bt s" onclick="shipHist(${o.id})">🔄 تحديث / سجل التتبع</button>${o.carrier_validated_at?"":`<button class="bt s g" onclick="shipVal(${o.id})">✔️ مصادقة الطرد عند الشركة</button>`}<button class="bt s g" onclick="shipLogs(${o.id})">📜 سجل الإرسال</button></div><div id="shx"></div>`;
  if(o.tracking_number&&!o.ship_state)return`<p class="mu" style="font-size:13px">هذا الطلب عنده رقم تتبع مكتوب يدويًا، لذلك لا يُرسل مرة أخرى.</p>`;
@@ -126,26 +128,31 @@ const shipCheck=guard(async()=>{$("ecs").innerHTML='<span class="mu">جارٍ ا
 
 /* ---------- Orders ---------- */
 let ORD=[],OF={s:"all",q:""};
-const oCard=o=>`<div class="oc" onclick="ordM(${o.id})"><div class="r1"><b>#${o.order_number}</b><span>${shipPill(o)} <span class="pill s-${o.status}">${ST[o.status]}</span></span></div><div>${esc(o.customer_name)} · <span dir="ltr">${esc(o.phone)}</span></div><div class="mu">${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"} · ${new Date(o.created_at).toLocaleDateString("fr-FR")}</div><div class="r1"><span class="mu">${o.order_items.map(i=>esc(i.product_name)+" "+esc(i.size)+"×"+i.quantity).join("، ")}</span><b>${DA(o.total)}</b></div></div>`;
+let VIMG={};
+async function loadVImg(orders){const ids=[...new Set(orders.flatMap(o=>o.order_items.map(i=>i.variant_id)).filter(x=>x&&!(x in VIMG)))];
+ for(let k=0;k<ids.length;k+=150){const{data}=await sb.from("product_variants").select("id,color_name,products(product_images(url,color_name,position))").in("id",ids.slice(k,k+150));
+  (data||[]).forEach(v=>{const im=((v.products||{}).product_images||[]).slice().sort((a,b)=>a.position-b.position);const m=im.find(x=>x.color_name==v.color_name)||im.find(x=>!x.color_name)||im[0];VIMG[v.id]=m?m.url:""})}}
+const iImg=(i,c="it")=>`<span class="${c}">${VIMG[i.variant_id]?`<img src="${esc(VIMG[i.variant_id])}" alt="" loading="lazy">`:"👕"}</span>`;
+const oCard=o=>`<div class="oc st-${o.status}" onclick="ordM(${o.id})"><div class="r1"><b>#${o.order_number}</b><span>${shipPill(o)} <span class="pill s-${o.status}">${ST[o.status]}</span></span></div><div>${esc(o.customer_name)} · <span dir="ltr">${esc(o.phone)}</span></div><div class="mu">${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"} · ${new Date(o.created_at).toLocaleDateString("fr-FR")}</div><div class="r1"><span class="ois">${o.order_items.slice(0,4).map(i=>iImg(i)).join("")}${o.order_items.length>4?`<span class="it more">+${o.order_items.length-4}</span>`:""}</span><span class="mu fx" style="font-size:13px">${o.order_items.map(i=>esc(i.product_name)+" · "+esc(i.color_name)+" · "+esc(i.size)+" ×"+i.quantity).join("<br>")}</span><b>${DA(o.total)}</b></div></div>`;
 function ordList(){
  const q=OF.q.trim().toLowerCase(),l=ORD.filter(o=>(OF.s=="all"||o.status==OF.s)&&(!q||(o.customer_name+o.phone+o.order_number+o.commune).toLowerCase().includes(q)));
  $("ol").innerHTML=l.length?l.map(oCard).join(""):'<p class="mu" style="padding:24px;text-align:center">لا توجد طلبات</p>'}
 R.orders=async()=>{
- const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(400);if(error)throw error;ORD=data;
+ const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(400);if(error)throw error;ORD=data;await loadVImg(ORD);
  const c=s=>ORD.filter(o=>o.status==s).length;
- main(`<button class="bt s g" onclick="shipRefresh()">🔄 تحديث حالات الشحن من الشركة</button><div class="chips"><button class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders()">الكل (${ORD.length})</button>${Object.keys(ST).map(s=>`<button class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders()">${ST[s]} (${c(s)})</button>`).join("")}</div><input placeholder="بحث: اسم، هاتف، رقم طلب…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"><div id="ol"></div>`);ordList()};
+ main(`<button class="bt s g" onclick="shipRefresh()">🔄 تحديث حالات الشحن من الشركة</button><div class="chips"><button class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders()">الكل (${ORD.length})</button>${Object.keys(ST).map(s=>`<button class="sc s-${s} ${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders()">${ST[s]} (${c(s)})</button>`).join("")}</div><input placeholder="بحث: اسم، هاتف، رقم طلب…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"><div id="ol"></div>`);ordList()};
 function ordM(id){
- const o=ORD.find(x=>x.id==id),w=WM[o.wilaya_code]||{},final=["cancelled","returned"].includes(o.status),ph=o.phone.replace(/\D/g,"").replace(/^0/,"213");
+ const o=ORD.find(x=>x.id==id),w=WM[o.wilaya_code]||{},final=FINAL.includes(o.status),ph=o.phone.replace(/\D/g,"").replace(/^0/,"213");
  openM(`<h3>طلب #${o.order_number} <span class="pill s-${o.status}">${ST[o.status]}</span></h3>
  <div class="tb"><div><span>الزبون</span><b>${esc(o.customer_name)}</b></div><div><span>الهاتف</span><b dir="ltr"><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <a href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a></b></div>${o.phone2?`<div><span>هاتف 2</span><b dir="ltr">${esc(o.phone2)}</b></div>`:""}${o.instagram?`<div><span>انستغرام</span><b dir="ltr">${esc(o.instagram)}</b></div>`:""}<div><span>الولاية / البلدية</span><b>${esc(w.name_ar||"")} / ${esc(o.commune)}</b></div><div><span>العنوان</span><b>${esc(o.address)}</b></div><div><span>التوصيل</span><b>${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"}</b></div></div>
  ${o.customer_note?`<div class="warn">📝 ملاحظة الزبون: ${esc(o.customer_note)}</div>`:""}
- <h4>المنتجات</h4><div class="tb">${o.order_items.map(i=>`<div><span>${esc(i.product_name)} · ${esc(i.color_name)} · ${esc(i.size)} × ${i.quantity}</span><b>${DA(i.unit_price*i.quantity)}</b></div>`).join("")}<div><span>سعر التوصيل (للزبون)</span><b>${DA(o.delivery_price)}</b></div><div class="t"><span>المجموع</span><b>${DA(o.total)}</b></div><div><span>تكلفة المنتجات</span><b>${DA(o.products_cost)}</b></div><div><span>تكلفة التوصيل (للشركة)</span><b>${DA(o.delivery_cost)}</b></div></div>
- <h4>الحالة</h4><div class="chips">${Object.keys(ST).map(s=>`<button class="${o.status==s?"on":""}" ${final||o.status==s?"disabled":""} onclick="setSt(${o.id},'${s}')">${ST[s]}</button>`).join("")}</div>${final?'<p class="mu" style="font-size:12px">الحالة نهائية (المخزون أُعيد تلقائيًا).</p>':""}
+ <h4>المنتجات</h4><div class="tb">${o.order_items.map(i=>`<div class="oi">${iImg(i,"it big")}<span class="fx"><b>${esc(i.product_name)}</b><small>اللون: ${esc(i.color_name)} · المقاس: <b>${esc(i.size)}</b> · الكمية: ${i.quantity}</small></span><b>${DA(i.unit_price*i.quantity)}</b></div>`).join("")}<div><span>سعر التوصيل (للزبون)</span><b>${DA(o.delivery_price)}</b></div><div class="t"><span>المجموع</span><b>${DA(o.total)}</b></div><div><span>تكلفة المنتجات</span><b>${DA(o.products_cost)}</b></div><div><span>تكلفة التوصيل (للشركة)</span><b>${DA(o.delivery_cost)}</b></div></div>
+ <h4>الحالة</h4><div class="chips">${Object.keys(ST).map(s=>`<button class="sc s-${s} ${o.status==s?"on":""}" ${final||o.status==s?"disabled":""} onclick="setSt(${o.id},'${s}')">${ST[s]}</button>`).join("")}</div>${final?'<p class="mu" style="font-size:12px">الحالة نهائية (المخزون أُعيد تلقائيًا).</p>':""}
  <h4>🚚 الشحن — شركة التوصيل</h4><div id="shp">${shipH(o)}</div>
  <label class="fl">رقم التتبع${o.ship_state=="sent"?" (من شركة التوصيل)":""}<input id="tn" value="${esc(o.tracking_number)}" ${o.ship_state=="sent"?"readonly":""}></label><label class="fl">ملاحظاتي الداخلية<textarea id="on">${esc(o.notes)}</textarea></label>
  <button class="bt" onclick="saveOrd(${o.id})">حفظ</button>`)}
 const setSt=guard(async(id,s)=>{
- if(["cancelled","returned"].includes(s)&&!confirm("سيعود المخزون تلقائيًا ولن يُحتسب كبيع. هذه الحالة نهائية. متأكد؟"))return;
+ if(FINAL.includes(s)&&!confirm("سيعود المخزون تلقائيًا ولن يُحتسب كبيع. هذه الحالة نهائية. متأكد؟"))return;
  const{error}=await sb.from("orders").update({status:s}).eq("id",id);if(error)throw error;toast("تم تحديث الحالة");closeM();R.orders()});
 const saveOrd=guard(async id=>{const{error}=await sb.from("orders").update({tracking_number:$("tn").value||null,notes:$("on").value||null}).eq("id",id);if(error)throw error;toast("تم الحفظ");closeM();R.orders()});
 
