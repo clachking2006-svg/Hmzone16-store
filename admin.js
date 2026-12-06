@@ -19,7 +19,7 @@ async function all(q){let out=[],f=0;for(;;){const{data,error}=await q().range(f
 const main=h=>$("main").innerHTML=h;
 const loading=()=>main('<p class="mu" style="padding:30px;text-align:center">جارٍ التحميل…</p>');
 function openM(h){$("md").innerHTML=`<button class="x" onclick="closeM()">✕</button>`+h;$("md").classList.add("on");$("ov").classList.add("on")}
-function closeM(){$("md").classList.remove("on");$("ov").classList.remove("on")}
+function closeM(){$("md").classList.remove("on","cmode");$("ov").classList.remove("on");if(typeof CM!="undefined"&&CM){CM=null;badges();if(TAB=="orders"){ORD=[];R.orders()}else if(TAB=="today")go("today")}}
 const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){console.error(e);const b=$("svp");if(b)b.disabled=false;
  let m=e&&e.message||"حدث خطأ";if(/JWT|jwt expired|401/i.test(m))m="انتهت الجلسة، أعد تحميل الصفحة وسجّل الدخول";else if(/Failed to fetch|NetworkError/i.test(m))m="لا يوجد اتصال بالإنترنت، أعد المحاولة";toast(m)}};
 const ok=r=>{if(r&&r.error)throw r.error;return r};
@@ -38,14 +38,29 @@ async function enter(){
  const r=await sb.from("admins").select("user_id").eq("user_id",u.id);
  if(r.error){await sb.auth.signOut();return showLogin("خطأ في قاعدة البيانات: "+r.error.message)}
  if(!r.data||!r.data.length){await sb.auth.signOut();return showLogin("هذا الحساب ليس حساب إدارة")}
- await baseData();$("login").hidden=true;$("app").hidden=false;buildTabs();go("dash")}
+ await baseData();$("login").hidden=true;$("app").hidden=false;buildTabs();go("today");badges()}
 async function logout(){await sb.auth.signOut();showLogin()}
 async function baseData(){
  const[w,c]=await Promise.all([sb.from("wilayas").select("*").order("code"),sb.from("categories").select("*").order("position")]);
  WIL=w.data||[];WM={};WIL.forEach(x=>WM[x.code]=x);CATS=c.data||[]}
-const TABS=[["dash","📊 المالية"],["orders","📦 الطلبات"],["products","👕 المنتجات"],["hero","🖼️ الواجهة"],["stock","🏷️ المخزون"],["expenses","💸 المصاريف"],["delivery","🚚 التوصيل"],["cats","🗂️ التصنيفات"],["content","✏️ النصوص"],["reports","📑 التقارير"]];
-function buildTabs(){$("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
-async function go(t){TAB=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));loading();try{await R[t]()}catch(e){console.error(e);main(`<p class="no" style="padding:20px">تعذّر التحميل: ${esc(e.message)}</p>`)}}
+const TABS=[["today","🏠 اليوم"],["dash","📊 المالية"],["orders","📦 الطلبات"],["products","👕 المنتجات"],["hero","🖼️ الواجهة"],["stock","🏷️ المخزون"],["expenses","💸 المصاريف"],["delivery","🚚 التوصيل"],["cats","🗂️ التصنيفات"],["content","✏️ النصوص"],["reports","📑 التقارير"]];
+const NGRP=[["البيع",["today","orders"]],["السلعة",["products","stock","hero"]],["المال",["dash","expenses","reports"]],["الإعدادات",["delivery","cats","content"]]];
+const TL=k=>(TABS.find(t=>t[0]==k)||[k,k])[1];let NBADGE={};
+function buildTabs(){const nb=k=>NBADGE[k]?`<em>${NBADGE[k]}</em>`:"";
+ $("tabs").innerHTML=NGRP.map(g=>`<div class="ngr">${g[0]}</div>`+g[1].map(k=>`<button data-t="${k}" onclick="go('${k}')">${TL(k)}${nb(k)}</button>`).join("")).join("");
+ let b=$("bnav");if(!b){b=document.createElement("nav");b.id="bnav";$("app").appendChild(b)}
+ const ic=k=>TL(k).split(" ")[0],nm=k=>TL(k).split(" ").slice(1).join(" ");
+ b.innerHTML=`<button data-t="today" onclick="go('today')"><i>🏠</i>اليوم</button><button data-t="orders" onclick="go('orders')"><i>📦</i>الطلبات${nb("orders")}</button><button class="pl" onclick="plusM()"><i>＋</i>جديد</button><button data-t="products" onclick="go('products')"><i>👕</i>المنتجات${nb("products")}</button><button data-t="more" onclick="moreM()"><i>☰</i>المزيد</button>`;
+ document.querySelectorAll("#tabs button,#bnav button").forEach(x=>x.classList.toggle("on",x.dataset.t==TAB||(x.dataset.t=="more"&&TAB&&!["today","orders","products"].includes(TAB))))}
+function moreM(){openM(`<h3>كل الأقسام</h3>${NGRP.map(g=>`<div class="ngr">${g[0]}</div><div class="mgr">${g[1].map(k=>`<button class="${TAB==k?"on":""}" onclick="closeM();go('${k}')"><i>${TL(k).split(" ")[0]}</i>${TL(k).split(" ").slice(1).join(" ")}${NBADGE[k]?`<em>${NBADGE[k]}</em>`:""}</button>`).join("")}</div>`).join("")}`)}
+function plusM(){openM(`<h3>واش تحب تدير؟</h3><div class="mgr">
+ <button onclick="closeM();callMode()"><i>📞</i>وضع الاتصال<small>تأكيد الطلبات واحد بواحد</small></button>
+ <button onclick="closeM();goOrders('all',1)"><i>🚚</i>الشحن الجماعي<small>ابعث المؤكدة مرة وحدة</small></button>
+ <button onclick="closeM();go('products').then(()=>prodM())"><i>👕</i>منتج جديد</button>
+ <button onclick="closeM();go('expenses')"><i>💸</i>مصروف جديد</button></div>`)}
+async function badges(){try{const[a,b]=await Promise.all([sb.from("orders").select("id",{count:"exact",head:true}).eq("status","new"),lowStock()]);NBADGE={orders:a.count||0,products:(b||[]).length||0,stock:(b||[]).length||0};buildTabs()}catch(e){}}
+async function goOrders(f,bulk){OF.s=f||"all";OF.bulk=false;OF.view="list";await go("orders");if(bulk)bulkTog()}
+async function go(t){TAB=t;document.querySelectorAll("#tabs button,#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t||(b.dataset.t=="more"&&!["today","orders","products"].includes(t))));scrollTo(0,0);loading();try{await R[t]()}catch(e){console.error(e);main(`<p class="no" style="padding:20px">تعذّر التحميل: ${esc(e.message)}</p>`)}}
 const pbar=()=>`<div class="pb"><label>الشهر <input type="month" value="${P.mo||""}" onchange="this.value&&setMonth(this.value);go(TAB)"></label><label>من <input type="date" id="pf" value="${ds(P.a)}"></label><label>إلى <input type="date" id="pt" value="${ds(new Date(P.b-864e5))}"></label><button class="bt s" onclick="setRange($('pf').value,$('pt').value);go(TAB)">تطبيق</button></div>`;
 
 /* ---------- Finance ---------- */
@@ -137,7 +152,7 @@ const shipRefresh=guard(async()=>{toast("جارٍ تحديث حالات الشح
 const shipCheck=guard(async()=>{$("ecs").innerHTML='<span class="mu">جارٍ الفحص…</span>';let r;try{r=await ECO("check")}catch(e){r={ok:false,message:e.message}}$("ecs").innerHTML=`<b class="${r.ok?"ok":"no"}">${esc(r.message)}</b>${r.base?` <small class="mu" dir="ltr">${esc(r.base)}</small>`:""}`});
 
 /* ---------- Orders ---------- */
-let ORD=[],OF={s:"all",q:"",lim:300,d:"all",bulk:false},BSEL=new Set(),BRUN=false;
+let ORD=[],OF={s:"all",q:"",lim:300,d:"all",bulk:false,view:"list"},BSEL=new Set(),BRUN=false;
 let VIMG={};
 async function loadVImg(orders){const ids=[...new Set(orders.flatMap(o=>o.order_items.map(i=>i.variant_id)).filter(x=>x&&!(x in VIMG)))];
  for(let k=0;k<ids.length;k+=150){const sl=ids.slice(k,k+150);let r=await sb.from("product_variants").select("id,color_name,part,products(product_images(url,color_name,position,part))").in("id",sl);if(r.error)r=await sb.from("product_variants").select("id,color_name,products(product_images(url,color_name,position))").in("id",sl);
@@ -213,6 +228,7 @@ const blk=guard(async(id,on)=>{const o=ORD.find(x=>x.id==id),t=tail(o.phone);if(
 function oInDate(o){if(OF.d=="all")return true;const t=new Date(o.created_at).getTime(),n=new Date();n.setHours(0,0,0,0);return OF.d=="today"?t>=n.getTime():t>=n.getTime()-6*864e5}
 function ordList(){
  if(OF.bulk)return bulkList();
+ if(OF.view=="board")return boardList();
  const q=OF.q.trim().toLowerCase(),qd=q.replace(/\D/g,""),grp={g:["new","confirming","preparing"]};
  const l=ORD.filter(o=>oInDate(o)&&(OF.s=="all"||(OF.s=="call"?grp.g.includes(o.status):OF.s=="toship"?o.status=="shipped"&&!(o.tracking_number&&o.ship_state=="sent"):o.status==OF.s))&&(!q||(o.customer_name+" "+o.commune+" "+o.order_number+" "+(o.tracking_number||"")).toLowerCase().includes(q)||(qd.length>=3&&String(o.phone).replace(/\D/g,"").includes(qd))));
  if(!l.length){$("ol").innerHTML=`<div class="oemp"><b>📭</b>لا توجد طلبات هنا</div>`;return}
@@ -232,7 +248,7 @@ if(!document.getElementById("bcss"))document.head.insertAdjacentHTML("beforeend"
 </style>`);
 const bOK=o=>o.status=="shipped"&&!String(o.tracking_number||"").trim()&&!["uncertain","sending","sent"].includes(o.ship_state);
 const BRES={};
-function bulkTog(){if(BRUN)return;OF.bulk=!OF.bulk;BSEL=new Set(OF.bulk?ORD.filter(bOK).map(o=>o.id):[]);Object.keys(BRES).forEach(k=>delete BRES[k]);R.orders(1)}
+function bulkTog(){if(BRUN)return;OF.bulk=!OF.bulk;OF.view="list";BSEL=new Set(OF.bulk?ORD.filter(bOK).map(o=>o.id):[]);Object.keys(BRES).forEach(k=>delete BRES[k]);R.orders(1)}
 function bulkList(){const l=ORD.filter(o=>bOK(o)||BRES[o.id]),n=[...BSEL].filter(id=>l.some(o=>o.id==id)).length;
  if(!l.length){$("ol").innerHTML=`<div class="bhd"><h3>🚚 الشحن لشركة التوصيل</h3><p>ما كاين حتى طلب مؤكد ينتظر الشحن.</p></div><div class="oemp"><b>✅</b>كل الطلبات المؤكدة تبعثت</div><button class="bt g" style="width:100%" onclick="bulkTog()">رجوع للطلبات</button>`;return}
  $("ol").innerHTML=`<div class="bhd" style="grid-column:1/-1"><h3>🚚 الشحن لشركة التوصيل</h3><p>هذي الطلبات «مؤكدة» وما تبعثتش. حدّد واش تحب تبعث، واضغط إرسال. البلدية تتختار وحدها، والطلب اللي ما تتعرفش بلديتو يبقى وتبعثو وحدك.</p></div>
@@ -258,9 +274,11 @@ function ordHead(){const D0=ORD.filter(oInDate),c=f=>D0.filter(f).length,t0=new 
  return`<div class="ost">${tiles.map(([k,f,n,v])=>`<button class="${k} ${OF.s==f&&f!="all"?"on":""}" onclick="OF.s='${f}';R.orders(1)"><b>${v}</b><span>${n}</span></button>`).join("")}</div>
  <div class="otb"><div class="osr"><i>🔍</i><input placeholder="بحث: اسم، هاتف، رقم طلب، بلدية…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"></div>
  <div class="oseg">${[["all","الكل"],["today","اليوم"],["7","7 أيام"]].map(([k,n])=>`<button class="${OF.d==k?"on":""}" onclick="OF.d='${k}';R.orders(1)">${n}</button>`).join("")}</div>
+ <div class="oseg">${[["list","☰ قائمة"],["board","▦ لوح"]].map(([k,n])=>`<button class="${OF.view==k?"on":""}" onclick="OF.view='${k}';OF.bulk=false;R.orders(1)">${n}</button>`).join("")}</div>
+ <button class="bt s g" onclick="callMode()">📞 وضع الاتصال</button>
  <button class="bt s ${OF.bulk?"":"g"}" onclick="bulkTog()">🚚 الشحن لشركة التوصيل</button>
  <button class="bt s g" title="تحديث حالات الشحن من الشركة" onclick="shipRefresh()">🔄</button></div>
- <div class="ofl" ${OF.bulk?'style="display:none"':""}><button style="--sc:var(--b)" class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders(1)">الكل <em>${D0.length}</em></button>${Object.keys(ST).map(s=>`<button style="--sc:${SC[s]}" class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders(1)"><i></i>${ST[s]} <em>${c(o=>o.status==s)}</em></button>`).join("")}</div>`}
+ <div class="ofl" ${OF.bulk||OF.view=="board"?'style="display:none"':""}><button style="--sc:var(--b)" class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders(1)">الكل <em>${D0.length}</em></button>${Object.keys(ST).map(s=>`<button style="--sc:${SC[s]}" class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders(1)"><i></i>${ST[s]} <em>${c(o=>o.status==s)}</em></button>`).join("")}</div>`}
 R.orders=async keep=>{
  if(!keep||!ORD.length){const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(OF.lim);if(error)throw error;ORD=data;await Promise.all([loadVImg(ORD),loadPS(ORD)])}
  const had=!!$("ol"),y=scrollY;main(`${ordHead()}<div id="ol"></div>${ORD.length>=OF.lim?`<button class="bt g" style="width:100%" onclick="OF.lim+=300;R.orders()">تحميل طلبات أقدم (آخر ${OF.lim} معروضة)</button>`:""}`);ordList();if(had)scrollTo(0,y)};
@@ -277,7 +295,7 @@ function ordM(id){
  <button class="bt" onclick="saveOrd(${o.id})">حفظ</button>`)}
 const setSt=guard(async(id,s)=>{
  if(FINAL.includes(s)&&!confirm("سيعود المخزون تلقائيًا ولن يُحتسب كبيع. هذه الحالة نهائية. متأكد؟"))return;
- const{error}=await sb.from("orders").update({status:s}).eq("id",id);if(error)throw error;toast("تم تحديث الحالة");closeM();R.orders()});
+ const{error}=await sb.from("orders").update({status:s}).eq("id",id);if(error)throw error;toast("تم تحديث الحالة");closeM();R.orders();badges()});
 const saveOrd=guard(async id=>{const{error}=await sb.from("orders").update({tracking_number:$("tn").value||null,notes:$("on").value||null}).eq("id",id);if(error)throw error;toast("تم الحفظ");closeM();R.orders()});
 
 /* ---------- Images ---------- */
@@ -297,9 +315,11 @@ const featBox=()=>{const f=featList();return`<div class="fb"><h4 style="margin-t
 const togF=guard(async(id,v)=>{const pos=v?Math.max(0,...featList().map(p=>p.featured_position||0))+1:0;const{error}=await sb.from("products").update({is_featured:v,featured_position:pos}).eq("id",id);if(error)throw new Error(error.message.includes("is_featured")?"شغّل ملف SQL الجديد أولًا":error.message);toast(v?"أضيف إلى المميزة ⭐":"أزيل من المميزة");R.products()});
 const mvF=guard(async(id,d)=>{const f=featList(),i=f.findIndex(p=>p.id==id),j=i+d;if(j<0||j>=f.length)return;[f[i],f[j]]=[f[j],f[i]];
  for(let k=0;k<f.length;k++){if(f[k].featured_position!==k+1){const{error}=await sb.from("products").update({featured_position:k+1}).eq("id",f[k].id);if(error)throw error}}R.products()});
+let PQ=false,PQF="all";
 R.products=async()=>{
  const{data,error}=await sb.from("products").select("*,product_variants(*),product_images(*)").order("created_at",{ascending:false});if(error)throw error;PRODS=data;
- main(`<button class="bt" onclick="prodM()">+ إضافة منتج جديد</button>${featBox()}<div id="pl">${data.length?data.map(p=>{const img=(p.landing_on&&p.landing&&p.landing.cover)?{url:p.landing.cover}:p.product_images.sort((a,b)=>a.position-b.position)[0],st=p.product_variants.reduce((a,v)=>a+v.stock,0);return`<div class="pr ${p.is_active?"":"off"}"><div class="th">${img?`<img src="${esc(img.url)}" alt="">`:"👕"}</div><div class="fx"><b>${esc(p.name)}</b><div class="mu">${DA(p.sale_price)}${p.old_price>p.sale_price?` <s>${DA(p.old_price)}</s>`:""} · شراء ${DA(p.cost_price)}</div><div class="mu">${p.is_pack?'<span class="pill" style="background:#ede9fe;color:#5b21b6">📦 Pack</span> ':""}${p.landing_on?'<span class="pill" style="background:#dbeafe;color:#1d4ed8">🚀 صفحة هبوط</span> ':""}المخزون: ${p.track_stock?`<b class="${st<1?"no":""}">${st}</b>`:'<b title="غير محدود">∞ غير محدود</b>'} · ${p.is_active?"ظاهر":"مخفي"}</div></div><div class="ac"><button class="bt s" onclick="prodM(${p.id})">تعديل</button><button class="bt s g" onclick="togP(${p.id},${!p.is_active})">${p.is_active?"إخفاء":"إظهار"}</button><button class="bt s ${p.is_featured?"":"g"}" title="مميز في الرئيسية" onclick="togF(${p.id},${!p.is_featured})">${p.is_featured?"★ مميز":"☆ مميز"}</button></div></div>`}).join(""):'<p class="mu" style="padding:24px;text-align:center">لا توجد منتجات بعد</p>'}</div>`)};
+ if(PQ)return pqDraw();
+ main(`${pqTog()}<button class="bt" onclick="prodM()">+ إضافة منتج جديد</button>${featBox()}<div id="pl">${data.length?data.map(p=>{const img=(p.landing_on&&p.landing&&p.landing.cover)?{url:p.landing.cover}:p.product_images.sort((a,b)=>a.position-b.position)[0],st=p.product_variants.reduce((a,v)=>a+v.stock,0);return`<div class="pr ${p.is_active?"":"off"}"><div class="th">${img?`<img src="${esc(img.url)}" alt="">`:"👕"}</div><div class="fx"><b>${esc(p.name)}</b><div class="mu">${DA(p.sale_price)}${p.old_price>p.sale_price?` <s>${DA(p.old_price)}</s>`:""} · شراء ${DA(p.cost_price)}</div><div class="mu">${p.is_pack?'<span class="pill" style="background:#ede9fe;color:#5b21b6">📦 Pack</span> ':""}${p.landing_on?'<span class="pill" style="background:#dbeafe;color:#1d4ed8">🚀 صفحة هبوط</span> ':""}المخزون: ${p.track_stock?`<b class="${st<1?"no":""}">${st}</b>`:'<b title="غير محدود">∞ غير محدود</b>'} · ${p.is_active?"ظاهر":"مخفي"}</div></div><div class="ac"><button class="bt s" onclick="prodM(${p.id})">تعديل</button><button class="bt s g" onclick="togP(${p.id},${!p.is_active})">${p.is_active?"إخفاء":"إظهار"}</button><button class="bt s ${p.is_featured?"":"g"}" title="مميز في الرئيسية" onclick="togF(${p.id},${!p.is_featured})">${p.is_featured?"★ مميز":"☆ مميز"}</button></div></div>`}).join(""):'<p class="mu" style="padding:24px;text-align:center">لا توجد منتجات بعد</p>'}</div>`)};
 const togP=guard(async(id,v)=>{const{error}=await sb.from("products").update({is_active:v}).eq("id",id);if(error)throw error;R.products()});
 let F=null;
 const newF=()=>({id:null,name:"",description:"",category_id:"",sale_price:"",old_price:"",cost_price:"",is_active:true,trk:false,feat:false,fpos:0,gsty:"",lpOn:false,lp:{},pack:false,wasPack:false,comps:[],parts:null,rmParts:[],fdh:false,fdd:false,low:3,colors:[{name:"أسود",hex:"#14161c"}],sizes:["S","M","L","XL"],stock:{},images:[],rm:[]});
@@ -580,4 +600,159 @@ R.reports=async()=>{
 const exp1=()=>csv(`orders-${ds(P.a)}.csv`,[["رقم الطلب","التاريخ","الزبون","الهاتف","الولاية","البلدية","التوصيل","الحالة","المجموع","تكلفة المنتجات","تكلفة التوصيل"]].concat(RD.orders.map(o=>[o.order_number,ds(new Date(o.created_at)),o.customer_name,o.phone,(WM[o.wilaya_code]||{}).name_ar,o.commune,o.delivery_type=="desk"?"مكتب":"منزل",ST[o.status],o.total,o.products_cost,o.delivery_cost])));
 const exp2=()=>{const c=RD.c;csv(`finance-${ds(P.a)}.csv`,[["البند","المبلغ"],["المبيعات",c.sales],["تكلفة المنتجات",c.cogs],["مصاريف التوصيل",c.dl],["خسائر المرتجعات",c.retLoss],["الربح الإجمالي",c.gross],["إعلانات",c.ads],["إنتاج",c.prod],["طباعة",c.prt],["مصاريف أخرى",c.oth],["صافي الربح",c.net],["طلبات",c.orders],["مسلّمة",c.delivered],["ملغاة",c.cancelled],["مرتجعة",c.returned]])};
 const exp3=()=>csv(`products-${ds(P.a)}.csv`,[["المنتج","الكمية المباعة","المبيعات","الربح"]].concat(RD.top.map(t=>[t.n,t.q,t.r,t.p])).concat([[],["لم تتحرك (60 يومًا)","المخزون"]]).concat(RD.stag.map(p=>[p.n,p.s])));
+
+/* =====================================================================
+   أدوات الإدارة الجديدة: اليوم · وضع الاتصال · لوح الحالات · التنبيهات · التعديل السريع · القائمة
+   ===================================================================== */
+document.head.insertAdjacentHTML("beforeend",`<style id="ncss">
+#app #tabs .ngr,.md .ngr{font-size:12px;font-weight:900;color:var(--mute);margin:12px 6px 4px}
+#app #tabs button{display:flex;align-items:center;gap:8px;position:relative}
+#app #tabs button em,#bnav em,.mgr em{font-style:normal;background:#ef4444;color:#fff;border-radius:99px;font-size:11.5px;padding:0 7px;line-height:18px;font-weight:800}
+#app #tabs button em{margin-inline-start:auto}
+@media(min-width:900px){#app{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto 1fr}#app>.top{grid-column:1/-1}#app>#main{align-self:start;width:100%;margin:0 auto}
+ #app #tabs{display:block;position:sticky;top:0;height:calc(100vh - 70px);overflow-y:auto;border-bottom:0;border-inline-end:1px solid var(--line);padding:8px 10px}
+ #app #tabs button{width:100%;background:none;border-radius:12px;padding:10px 12px;font-size:15px;margin:2px 0}#app #tabs button:hover{background:var(--soft)}
+ #app #tabs button.on{background:var(--soft);color:var(--b)}#bnav{display:none}}
+@media(max-width:899px){#app #tabs{display:none}#app{padding-bottom:84px}
+ #bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(11,27,51,.5)}
+ #bnav button{display:grid;place-items:center;gap:1px;font-size:11.5px;font-weight:800;color:var(--mute);position:relative;min-height:50px;background:none;border:0}
+ #bnav button i{font-style:normal;font-size:21px}#bnav button.on{color:var(--b)}
+ #bnav button em{position:absolute;top:0;right:calc(50% - 22px);font-size:10.5px;padding:0 5px;line-height:16px}
+ #bnav .pl{background:var(--b);color:#fff!important;border-radius:16px;margin:-16px 8px 0;box-shadow:0 10px 20px -8px #1e90ff}}
+.mgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mgr button{display:grid;gap:2px;justify-items:start;text-align:start;padding:12px;border-radius:16px;background:var(--soft);border:1.5px solid var(--line);font-weight:800;font-size:15px;position:relative}
+.mgr button i{font-style:normal;font-size:22px}.mgr button small{font-size:12px;color:var(--mute);font-weight:600}.mgr button.on{border-color:var(--b)}
+.mgr button em{position:absolute;top:8px;inset-inline-end:8px}
+/* اليوم */
+.thi{font-size:22px;font-weight:900;margin:4px 2px 0}.thi+p{margin:0 2px 12px;color:var(--mute)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px}.kpi small{display:block;font-size:12.5px;color:var(--mute);font-weight:800}.kpi b{display:block;font-size:22px;line-height:1.2;direction:ltr;unicode-bidi:isolate;text-align:start;white-space:nowrap}.kpi span{font-size:12px;font-weight:800}.up_{color:#16a34a}.dn_{color:#dc2626}
+.tcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:900px){.tcols{grid-template-columns:minmax(0,1fr)}}
+.h4_{font-size:15px;font-weight:900;margin:4px 2px 8px}
+.todo_{display:grid;gap:8px}.todo_ button{display:flex;align-items:center;gap:10px;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;width:100%;min-height:56px}
+.todo_ button i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.todo_ button span{flex:1;font-weight:800;font-size:15px}.todo_ button span small{display:block;font-weight:600;color:var(--mute);font-size:12.5px}.todo_ button em{font-style:normal;font-weight:900;font-size:20px}
+.todo_ .zero{opacity:.45}
+.cmb_{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#16a34a;color:#fff;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:17px;margin-bottom:10px;box-shadow:0 12px 24px -14px #16a34a}
+.bars_{display:flex;align-items:flex-end;gap:6px;height:140px;padding:8px 4px 0;background:var(--soft);border-radius:16px;border:1px solid var(--line)}
+.bars_ div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;padding-bottom:6px}
+.bars_ i{display:block;width:70%;border-radius:8px 8px 3px 3px;background:linear-gradient(#5fb4ff,#1e90ff);min-height:2px}.bars_ div:last-child i{background:linear-gradient(#34d399,#16a34a)}
+.bars_ small{font-size:11px;color:var(--mute);font-weight:800}.bars_ b{font-size:10.5px;direction:ltr}
+.al_{display:grid;gap:8px}.al_ div{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;border:1px solid}
+.al_ i{font-style:normal;font-size:20px}.al_ span{flex:1}.al_ b{display:block;font-size:14.5px}.al_ small{font-size:12.5px;opacity:.85}
+.al_ button{flex:none;border-radius:10px;border:0;padding:7px 12px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.75);color:inherit}
+.ar{background:#fef2f2;border-color:#fecaca;color:#991b1b}.ao{background:#fff7ed;border-color:#fed7aa;color:#9a3412}.ay{background:#fefce8;border-color:#fde68a;color:#854d0e}.ag{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+/* وضع الاتصال */
+.md.cmode{max-width:520px}
+.cmp_{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:800;margin:4px 0 6px}
+.cmbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:12px}.cmbar i{display:block;height:100%;background:var(--b);transition:width .4s}
+.cmc_{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;display:grid;gap:8px;animation:cin_ .3s ease}
+@keyframes cin_{from{opacity:0;transform:translateY(12px)}}
+.cmc_ .nm{font-size:24px;font-weight:900;line-height:1.15}.cmc_ .tel{font-size:28px;font-weight:900;color:var(--b);text-decoration:none;direction:ltr}
+.cmc_ .oit{text-align:start;background:var(--bg)}.cmc_ .tt{font-size:22px;font-weight:900}
+.cma_{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cma_ button{border-radius:16px;border:0;padding:10px 4px;font-weight:900;font-size:14.5px;min-height:66px;display:grid;place-items:center;gap:2px;color:#fff}.cma_ button i{font-style:normal;font-size:20px}
+.cma_ .a{background:#0d9488}.cma_ .b{background:#ea580c}.cma_ .c{background:#dc2626}
+.cmsk{width:100%;margin-top:8px;background:none;border:1px dashed var(--line);border-radius:12px;padding:9px;font-weight:800;color:var(--mute)}
+/* لوح الحالات */
+.kbw{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;align-items:flex-start}
+.kcol{flex:0 0 min(290px,84vw);scroll-snap-align:start;background:var(--soft);border-radius:18px;padding:8px;border-top:4px solid var(--c)}
+.kcol h5{margin:4px 6px 8px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}.kcol h5 em{font-style:normal;background:var(--bg);border-radius:99px;padding:0 9px;font-size:12px}
+.kc{background:var(--bg);border-radius:14px;padding:10px;margin-bottom:8px;border:1px solid var(--line);cursor:pointer;font-size:13.5px}
+.kc .r1 b{font-size:14.5px}.kc small{display:block;color:var(--mute);font-size:12.5px}.kc .oit{margin-top:6px;font-size:12.5px;padding:5px 8px}
+.kc .oa{margin-top:8px;padding-top:8px}.kc .oa button{padding:6px 4px;font-size:12.5px}
+.kemp{text-align:center;color:var(--mute);font-size:13px;padding:14px 4px}
+/* تعديل سريع */
+.pqs{display:grid;gap:8px}
+.pq{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.pq.off{opacity:.6}.pq .th{width:56px;height:56px;border-radius:12px;flex:none;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:24px}.pq .th img{width:100%;height:100%;object-fit:cover}.pq .fx{flex:1;min-width:0}
+.pq .fx b{font-size:15px}.pq .cl{display:flex;gap:4px;align-items:center;margin-top:4px;flex-wrap:wrap;font-size:12px}
+.pq .cl>small{color:var(--mute);min-width:42px;font-weight:700}
+.pq .zz{display:flex;gap:3px;flex-wrap:wrap;direction:ltr}.pq .zz span{font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 6px;white-space:nowrap}
+.z_0{background:#fee2e2;color:#b91c1c}.z_1{background:#fef3c7;color:#92400e}.z_2{background:#dcfce7;color:#166534}.z_i{background:var(--soft);color:var(--mute)}
+.pq .pc{display:grid;gap:6px;justify-items:center;flex:none}
+.pq input.pr_{width:84px;margin:0;padding:6px;text-align:center;font-weight:800;border-radius:10px}
+.tgl{width:46px;height:26px;border-radius:99px;background:#16a34a;position:relative;border:0;padding:0}.tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tgl.off{background:#cbd5e1}.tgl.off::after{inset-inline-start:23px}
+</style>`);
+
+/* ---------- 1) اليوم ---------- */
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()*1e4+(x.getMonth()+1)*100+x.getDate()};
+const LIVE=["new","confirming","preparing","shipped","delivered"];
+let TD=null;
+R.today=async()=>{
+ const since=new Date();since.setHours(0,0,0,0);since.setDate(since.getDate()-30);
+ const sel="id,order_number,status,total,products_cost,delivery_cost,created_at,tracking_number,ship_state,shipped_to_carrier_at,customer_name,phone,order_items(product_name,color_name,size,quantity)";
+ const[a,b,low]=await Promise.all([sb.from("orders").select(sel).gte("created_at",since.toISOString()).order("created_at",{ascending:false}).limit(3000),
+  sb.from("orders").select(sel).in("status",["new","confirming","preparing","shipped"]).lt("created_at",since.toISOString()).limit(500),lowStock()]);
+ if(a.error)throw a.error;const m=new Map();[...(a.data||[]),...(b.data||[])].forEach(o=>m.set(o.id,o));const O=[...m.values()];TD={O,low:low||[]};
+ const now=Date.now(),t0=new Date();t0.setHours(0,0,0,0);const k0=dayKey(t0),k1=dayKey(t0.getTime()-864e5);
+ const live=O.filter(o=>LIVE.includes(o.status)),day=k=>live.filter(o=>dayKey(o.created_at)==k);
+ const sT=day(k0).reduce((x,o)=>x+o.total,0),sY=day(k1).reduce((x,o)=>x+o.total,0),nT=day(k0).length,nY=day(k1).length;
+ const w7=live.filter(o=>now-new Date(o.created_at)<7*864e5),prof=w7.reduce((x,o)=>x+o.total-(o.products_cost||0)-(o.delivery_cost||0),0);
+ const d30=O.filter(o=>o.status=="delivered").length,r30=O.filter(o=>o.status=="returned").length,rate=d30+r30?Math.round(d30/(d30+r30)*100):null;
+ const pct=(a,b)=>!b?(a?'<span class="up_">جديد</span>':""):`<span class="${a>=b?"up_":"dn_"}">${a>=b?"▲":"▼"} ${Math.abs(Math.round((a-b)/b*100))}% على البارح</span>`;
+ const cN=O.filter(o=>o.status=="new").length,cC=O.filter(o=>["confirming","preparing"].includes(o.status)).length,cS=O.filter(bOK).length,cR=O.filter(o=>o.status=="returned"&&now-new Date(o.created_at)<7*864e5).length;
+ const todo=[["📞","#dbeafe","عيّط للطلبات الجديدة","ما عيّطتلهمش مازال",cN,"goOrders('new')"],["🔁","#ffedd5","عاود عيّط لـ «ما ردّش»","لم يرد 1 و 2",cC,"goOrders('call')"],["🚚","#ccfbf1","ابعث المؤكدة لشركة التوصيل","زر واحد للكل",cS,"goOrders('all',1)"],["⚠️","#fee2e2","روتور هذا الأسبوع","شوف السلعة رجعت",cR,"goOrders('returned')"]];
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(t0.getTime()-i*864e5);days.push([d,day(dayKey(d)).reduce((x,o)=>x+o.total,0)])}const mx=Math.max(1,...days.map(d=>d[1]));
+ const al=alertsOf(O,TD.low),h=new Date().getHours(),hi=h<12?"صباح الخير":h<18?"نهارك سعيد":"مساء الخير";
+ main(`<div class="thi">${hi} 👋</div><p>${new Date().toLocaleDateString("ar-DZ",{weekday:"long",day:"numeric",month:"long"})} · ${cN+cC+cS} طلب يستنّاك</p>
+ <div class="kpi"><div><small>مبيعات اليوم</small><b>${DA(sT)}</b>${pct(sT,sY)}</div><div><small>طلبات اليوم</small><b>${nT}</b>${pct(nT,nY)}</div><div><small>ربح تقريبي (7 أيام)</small><b>${DA(prof)}</b><span style="color:var(--mute)">بلا المصاريف</span></div><div><small>نسبة التسليم (30 يوم)</small><b>${rate==null?"—":rate+"%"}</b><span style="color:var(--mute)">${d30} وصلت · ${r30} روتور</span></div></div>
+ <div class="tcols"><div>${cN+cC?`<button class="cmb_" onclick="callMode()">📞 وضع الاتصال — ${cN+cC} طلب</button>`:""}<div class="h4_">✅ لازم تدير</div><div class="todo_">${todo.map(x=>`<button class="${x[4]?"":"zero"}" onclick="${x[5]}"><i style="background:${x[1]}">${x[0]}</i><span>${x[2]}<small>${x[3]}</small></span><em>${x[4]}</em></button>`).join("")}</div>
+ <div class="h4_" style="margin-top:16px">📈 مبيعات آخر 7 أيام</div><div class="bars_">${days.map(([d,v])=>`<div title="${DA(v)}"><b>${v?Math.round(v/1000)+"k":""}</b><i style="height:${Math.round(v/mx*95)}px"></i><small>${d.toLocaleDateString("ar-DZ",{weekday:"short"})}</small></div>`).join("")}</div></div>
+ <div><div class="h4_">🔔 التنبيهات ${al.length?`(${al.length})`:""}</div>${al.length?`<div class="al_">${al.map(x=>`<div class="${x[0]}"><i>${x[1]}</i><span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span>${x[4]?`<button onclick="${x[5]}">${x[4]}</button>`:""}</div>`).join("")}</div>`:'<div class="al_"><div class="ag"><i>✅</i><span><b>كلش مليح</b><small>ما كاين حتى تنبيه</small></span></div></div>'}</div></div>`);badges()};
+
+/* ---------- 5) التنبيهات ---------- */
+function alertsOf(O,low){const A=[],now=Date.now(),hrs=o=>(now-new Date(o.created_at))/36e5;
+ const lw={};(low||[]).forEach(v=>{const n=(v.products||{}).name||"";(lw[n]=lw[n]||[]).push(v)});
+ Object.entries(lw).slice(0,4).forEach(([n,vs])=>{const z=vs.filter(v=>v.stock<=0);A.push([z.length?"ar":"ao","📦",`${n}: ${vs.slice(0,3).map(v=>v.color_name+" "+v.size+" ("+v.stock+")").join("، ")}${vs.length>3?" …":""}`,z.length?`${z.length} مقاس كمل`:"المخزون قرب يكمل","زيد","go('stock')"])});
+ const late=O.filter(o=>bOK(o)&&hrs(o)>48);if(late.length)A.push(["ao","⏰",`${late.length} طلب مؤكد ما تبعثش`,"عندهم أكثر من 48 ساعة","ابعث","goOrders('all',1)"]);
+ const na=O.filter(o=>["confirming","preparing"].includes(o.status)&&hrs(o)>24);if(na.length)A.push(["ay","📵",`${na.length} طلب «ما ردّش» من أكثر من يوم`,"عاود عيّط ولا ألغي","عيّط","callMode()"]);
+ const st=O.filter(o=>o.status=="shipped"&&o.ship_state=="sent"&&o.shipped_to_carrier_at&&now-new Date(o.shipped_to_carrier_at)>5*864e5);
+ st.slice(0,3).forEach(o=>A.push(["ay","🚚",`طرد #${o.order_number} عند الشركة ${Math.floor((now-new Date(o.shipped_to_carrier_at))/864e5)} أيام`,"ما وصلش — اتصل بالموصّل ولا شوف التتبع","شوف",`goOrders('shipped')`]));
+ const rt=O.filter(o=>o.status=="returned"&&now-new Date(o.created_at)<7*864e5);if(rt.length)A.push(["ar","🔁",`${rt.length} روتور هذا الأسبوع`,"تأكد السلعة رجعت مليحة","شوف","goOrders('returned')"]);
+ const top={};O.filter(o=>LIVE.includes(o.status)&&now-new Date(o.created_at)<7*864e5).forEach(o=>(o.order_items||[]).forEach(i=>{const k=i.product_name+" "+(i.color_name||"");top[k]=(top[k]||0)+i.quantity}));
+ const tb=Object.entries(top).sort((a,b)=>b[1]-a[1])[0];if(tb&&tb[1]>1)A.push(["ag","🎉",`الأكثر مبيعًا هذا الأسبوع: ${tb[0]}`,`${tb[1]} قطعة`,"",""]);
+ return A}
+
+/* ---------- 2) وضع الاتصال ---------- */
+let CM=null;
+const callMode=guard(async()=>{const{data,error}=await sb.from("orders").select("*,order_items(*)").in("status",["new","confirming","preparing"]).order("created_at",{ascending:true}).limit(300);if(error)throw error;
+ if(!data.length)return toast("ما كاين حتى طلب يستنّى الاتصال ✅");await Promise.all([loadVImg(data),loadPS(data)]);
+ CM={l:data,i:0,r:[0,0,0,0]};$("md").classList.add("cmode");cmDraw()});
+function cmDraw(){const n=CM.l.length;setTimeout(()=>$("md").classList.add("cmode"));
+ if(CM.i>=n){openM(`<div style="text-align:center;padding:30px 6px"><div style="font-size:48px">🎉</div><h3>كملت كل الطلبات!</h3><p>✅ ${CM.r[0]} مؤكدة · 📵 ${CM.r[1]} ما ردّوش · ✖ ${CM.r[2]} ملغاة · ⏭ ${CM.r[3]} تخطيت</p><button class="bt" style="width:100%" onclick="cmEnd()">رجوع</button></div>`);return}
+ const o=CM.l[CM.i],w=WM[o.wilaya_code]||{},ph=String(o.phone).replace(/\D/g,"").replace(/^0/,"213"),ago=Math.round((Date.now()-new Date(o.created_at))/36e5);
+ openM(`<h3 style="margin-bottom:4px">📞 وضع الاتصال</h3><div class="cmp_"><span>طلب ${CM.i+1} من ${n}</span><span>✅ ${CM.r[0]} · 📵 ${CM.r[1]} · ✖ ${CM.r[2]}</span></div><div class="cmbar"><i style="width:${CM.i/n*100}%"></i></div>
+ <div class="cmc_"><div><span class="pill s-${o.status}">${ST[o.status]}</span> <span class="mu" style="font-size:12.5px">#${o.order_number} · منذ ${ago<24?ago+" ساعة":Math.round(ago/24)+" يوم"}</span></div>
+ <div class="nm">${esc(o.customer_name)}</div><a class="tel" href="tel:${esc(o.phone)}">${esc(o.phone)}</a>${o.phone2?`<a class="mu" dir="ltr" href="tel:${esc(o.phone2)}" style="font-weight:800">${esc(o.phone2)}</a>`:""}
+ <div class="mu">📍 ${esc(w.name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"}</div>
+ <div class="oit">${oItems(o)}</div><div class="tt">${DA(o.total)}</div>${psBadges(o)}${o.customer_note?`<div class="warn" style="margin:0">📝 ${esc(o.customer_note)}</div>`:""}
+ <div class="r1" style="gap:8px"><a class="bt" style="flex:2;text-decoration:none;background:#16a34a;font-size:17px" href="tel:${esc(o.phone)}">📞 اتصال</a><a class="bt g" style="flex:1;text-decoration:none" href="https://wa.me/${ph}" target="_blank" rel="noopener">💬</a></div></div>
+ <div class="cma_"><button class="a" onclick="cmSet('shipped',0)"><i>✅</i>مؤكدة</button><button class="b" onclick="cmSet(NOANS['${o.status}']||null,1)"><i>📵</i>ما ردّش</button><button class="c" onclick="cmSet('store_cancelled',2)"><i>✖</i>إلغاء</button></div>
+ <button class="cmsk" onclick="CM.r[3]++;CM.i++;cmDraw()">⏭ تخطي (نعيّطلو من بعد)</button>`)}
+const cmSet=guard(async(s,k)=>{const o=CM.l[CM.i];if(s=="store_cancelled"&&!confirm("إلغاء الطلب #"+o.order_number+"؟ المخزون يرجع وحدو."))return;
+ if(s&&s!=o.status){const{error}=await sb.from("orders").update({status:s}).eq("id",o.id);if(error)throw error}
+ CM.r[k]++;CM.i++;cmDraw()});
+function cmEnd(){closeM()}
+
+/* ---------- 3) لوح الحالات ---------- */
+function boardList(){const q=OF.q.trim().toLowerCase(),qd=q.replace(/\D/g,"");
+ const L=ORD.filter(o=>oInDate(o)&&(!q||(o.customer_name+" "+o.commune+" "+o.order_number).toLowerCase().includes(q)||(qd.length>=3&&String(o.phone).replace(/\D/g,"").includes(qd))));
+ const C=[["🆕 جديد","#2563eb",o=>o.status=="new"],["📵 ما ردّش","#ea580c",o=>["confirming","preparing"].includes(o.status)],["✅ مؤكدة (للشحن)","#0d9488",o=>o.status=="shipped"&&!(o.tracking_number&&o.ship_state=="sent")],["🚚 في الطريق","#7c3aed",o=>o.status=="shipped"&&o.tracking_number&&o.ship_state=="sent"],["📦 وصلت","#16a34a",o=>o.status=="delivered"]];
+ $("ol").innerHTML=`<div class="kbw">${C.map(c=>{const l=L.filter(c[2]);return`<div class="kcol" style="--c:${c[1]}"><h5>${c[0]}<em>${l.length}</em></h5>${l.slice(0,60).map(o=>`<div class="kc" onclick="ordM(${o.id})"><div class="r1"><b>#${o.order_number} · ${esc(o.customer_name)}</b><b style="white-space:nowrap">${DA(o.total)}</b></div><small>📍 ${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${new Date(o.created_at).toLocaleDateString("fr-FR")}</small><div class="oit">${oItems(o)}</div>${psBadges(o)}${oActs(o)}</div>`).join("")||'<div class="kemp">فارغ</div>'}${l.length>60?`<div class="kemp">+${l.length-60} أخرى — استعمل البحث</div>`:""}</div>`}).join("")}</div>
+ <p class="mu" style="grid-column:1/-1;font-size:12.5px">الملغاة والروتور ما يبانوش في اللوح — شوفهم في «☰ قائمة».</p>`}
+
+/* ---------- 6) تعديل سريع للسلعة ---------- */
+const pqTog=()=>`<div class="oseg" style="margin-bottom:10px;width:max-content"><button class="${PQ?"":"on"}" onclick="PQ=false;R.products()">📋 القائمة</button><button class="${PQ?"on":""}" onclick="PQ=true;R.products()">⚡ تعديل سريع</button></div>`;
+function pqLow(p){return p.track_stock&&p.product_variants.some(v=>v.stock<=v.low_stock_alert)}
+function pqDraw(){const L=PRODS.filter(p=>PQF=="all"||(PQF=="low"?pqLow(p):!p.is_active));
+ main(`${pqTog()}<div class="chips">${[["all","الكل",PRODS.length],["low","⚠️ مخزون قليل",PRODS.filter(pqLow).length],["off","مخفي",PRODS.filter(p=>!p.is_active).length]].map(([k,n,c])=>`<button class="${PQF==k?"on":""}" onclick="PQF='${k}';pqDraw()">${n} (${c})</button>`).join("")}</div>
+ <p class="mu" style="font-size:12.5px;margin:0 2px 8px">اكتب السعر الجديد ويتحفظ وحدو. المقاسات: <b style="color:#b91c1c">أحمر</b> كمل · <b style="color:#92400e">برتقالي</b> قليل · <b style="color:#166534">أخضر</b> كاين.</p>
+ <div class="pqs">${L.map(p=>{const img=(p.landing_on&&p.landing&&p.landing.cover)?{url:p.landing.cover}:p.product_images.slice().sort((a,b)=>a.position-b.position)[0];
+  const g={};p.product_variants.forEach(v=>{const k=(v.part||0)+"|"+v.color_name;(g[k]=g[k]||[]).push(v)});
+  const rows=Object.values(g).map(vs=>`<div class="cl"><small>${esc(vs[0].color_name)}</small><span class="zz">${vs.sort((a,b)=>so(a.size)-so(b.size)).map(v=>p.track_stock?`<span class="z_${v.stock<=0?0:v.stock<=v.low_stock_alert?1:2}">${esc(v.size)}·${v.stock}</span>`:`<span class="z_i">${esc(v.size)}</span>`).join("")}</span></div>`).join("");
+  return`<div class="pq ${p.is_active?"":"off"}"><span class="th">${img?`<img src="${esc(img.url)}" alt="">`:"👕"}</span><div class="fx"><b>${esc(p.name)}</b>${p.track_stock?"":' <small class="mu">∞ غير محدود</small>'}${rows}</div>
+  <div class="pc"><input class="pr_" type="number" inputmode="numeric" value="${p.sale_price}" aria-label="السعر" onchange="pqPrice(${p.id},this)"><button class="tgl ${p.is_active?"":"off"}" title="${p.is_active?"ظاهر":"مخفي"}" onclick="pqVis(${p.id})"></button></div></div>`}).join("")||'<p class="mu" style="text-align:center;padding:24px">ما كاين والو هنا</p>'}</div>`)}
+const pqPrice=guard(async(id,el)=>{const v=Math.round(+el.value);if(!(v>0)){toast("السعر غير صحيح");return}const{error}=await sb.from("products").update({sale_price:v}).eq("id",id);if(error)throw error;const p=PRODS.find(x=>x.id==id);if(p)p.sale_price=v;toast("✓ السعر تحفظ: "+v.toLocaleString("fr-FR")+" دج")});
+const pqVis=guard(async id=>{const p=PRODS.find(x=>x.id==id);const v=!p.is_active;const{error}=await sb.from("products").update({is_active:v}).eq("id",id);if(error)throw error;p.is_active=v;toast(v?"✓ المنتج ظاهر":"✓ المنتج مخفي");pqDraw()});
 boot();
