@@ -102,10 +102,16 @@ function shipH(o){
  if(o.tracking_number&&!o.ship_state)return`<p class="mu" style="font-size:13px">هذا الطلب عنده رقم تتبع مكتوب يدويًا، لذلك لا يُرسل مرة أخرى.</p>`;
  if(fin)return`<p class="mu" style="font-size:13px">الطلب ملغى/مرتجع — لا يُرسل للشحن.</p>`;
  return`${o.ship_state?`<div class="warn">${SHS[o.ship_state]||""}${o.ship_error?": "+esc(o.ship_error):""}</div>`:""}<div id="shf"><button class="bt" style="width:100%" onclick="shipPrep(${o.id})">🚚 ${o.ship_state=="failed"?"إعادة المحاولة":"إرسال للشحن"}</button></div><div class="r1" style="justify-content:flex-start"><button class="bt s g" onclick="shipLogs(${o.id})">📜 سجل الإرسال</button></div><div id="shx"></div>`}
+/* نص المنتجات: قطع نفس العرض (Pack — سويت، Pack — فاست…) تتجمّع تحت اسم العرض مرة وحدة */
+function itemsTxt(o){const its=o.order_items||[],grp=[],by={};
+ its.forEach(i=>{const n=String(i.product_name||""),k=n.indexOf(" — "),z=[i.color_name,i.size].filter(Boolean).join(" ");
+  if(k>0){const g=n.slice(0,k)+"|"+i.quantity;if(!by[g]){by[g]={t:n.slice(0,k),q:i.quantity,p:[]};grp.push(by[g])}by[g].p.push((n.slice(k+3)+" "+z).trim())}
+  else grp.push({t:(n+" "+z).trim(),q:i.quantity})});
+ return grp.map(g=>g.p?`${g.t} (${g.p.join(" + ")})${g.q>1?" x"+g.q:""}`:`${g.t} x${g.q}`).join(" + ").replace(/\s+/g," ").slice(0,250)}
 const shipPrep=guard(async id=>{const o=ORD.find(x=>x.id==id);$("shf").innerHTML='<p class="mu">جارٍ جلب بلديات شركة التوصيل…</p>';
  let r;try{r=await ECO("prepare",{order_id:id})}catch(e){$("shf").innerHTML=`<div class="warn">${esc(e.message)}</div><button class="bt" onclick="shipPrep(${id})">إعادة</button>`;return}
  if(!r.ok){$("shf").innerHTML=`<div class="warn">${esc(r.message)}</div>`;return}
- SP={id,communes:r.communes};const d=r.defaults,unc=o.ship_state=="uncertain"||o.ship_state=="sending";
+ SP={id,communes:r.communes};const d=r.defaults;d.produit=itemsTxt(o)||d.produit;const unc=o.ship_state=="uncertain"||o.ship_state=="sending";
  $("shf").innerHTML=`<div class="fb"><label class="fl">البلدية كما هي عند شركة التوصيل ${r.suggested?'<small class="ok">(اختيار تلقائي)</small>':'<small class="no">(اخترها يدويًا — زبونك كتب: '+esc(o.commune)+')</small>'}<select id="sc"><option value="">— اختر —</option>${r.communes.map(c=>`<option value="${esc(c.nom)}" ${c.nom==r.suggested?"selected":""}>${esc(c.nom)}${c.has_stop_desk?" 🏢":""}</option>`).join("")}</select></label>
  <label class="ck"><input type="checkbox" id="sd" ${d.stop_desk?"checked":""}> توصيل للمكتب (Stop Desk) — البلديات 🏢 فيها مكتب</label>
  <label class="fl">المبلغ الذي يحصّله الموصّل (دج)<input id="sm" type="number" inputmode="numeric" value="${esc(d.montant)}"></label>

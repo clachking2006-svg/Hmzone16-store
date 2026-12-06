@@ -50,7 +50,9 @@ return tee(f)};
 const SO=["XXS","XS","S","M","L","XL","XXL","3XL","4XL"],so=x=>SO.indexOf(x)<0?99:SO.indexOf(x);
 const colors=p=>{const m=new Map();p.product_variants.forEach(v=>{if(!m.has(v.color_name))m.set(v.color_name,v.color_hex)});return[...m]};
 const sizes=p=>[...new Set(p.product_variants.map(v=>v.size))].sort((a,b)=>so(a)-so(b)||a.localeCompare(b));
-const imgs=(p,c)=>{const a=p.product_images.slice().sort((x,y)=>x.position-y.position),f=a.filter(i=>!i.color_name||i.color_name==c);return f.length?f:a};
+const cnorm=x=>String(x||"").trim().toLowerCase();
+const imgs=(p,c)=>{const a=p.product_images.slice().sort((x,y)=>x.position-y.position),k=cnorm(c);if(!k)return a;
+ const mine=a.filter(i=>i.color_name&&cnorm(i.color_name)==k),gen=a.filter(i=>!i.color_name),oth=a.filter(i=>i.color_name&&cnorm(i.color_name)!=k);return mine.concat(gen,oth)};
 const vOf=(p,c,s)=>p.product_variants.find(v=>v.color_name==c&&v.size==s);
 const stockOf=p=>p.product_variants.reduce((a,v)=>a+v.stock,0);
 const prod=id=>D.prods.find(p=>p.id==id);
@@ -206,7 +208,7 @@ function pvDraw(fresh){
     <h1 class="r1_">${esc(p.name)}</h1>
     <div class="pvp r2_"><b>${m(p.sale_price)}</b>${old?`<s>${m(p.old_price)}</s><span class="sv">${t("save")} ${m(p.old_price-p.sale_price)}</span>`:""}</div>
     <div class="r3_">${p.free_delivery_home?`<span class="fd">🚚 ${t("fh")}</span> `:""}${p.free_delivery_desk?`<span class="fd">🏢 ${t("fd")}</span>`:""}</div>
-    <div class="lbl r3_">${t("col")}: <b>${esc(sel.col||"")}</b></div><div class="orbs r3_">${colors(p).map(x=>`<button class="orb ${x[0]==sel.col?"on":""}" title="${esc(x[0])}" style="--c:${esc(x[1])}" onclick="pvCol(this.title)"><i></i></button>`).join("")}</div>
+    <div class="lbl r3_">${t("col")}: <b>${esc(sel.col||"")}</b></div><div class="orbs r3_">${colors(p).map(x=>`<button class="orb2 ${x[0]==sel.col?"on":""}" title="${esc(x[0])}" style="--c:${esc(x[1])}" onclick="pvCol(this.title)" aria-pressed="${x[0]==sel.col}"><i></i><span>${esc(x[0])}</span></button>`).join("")}</div>
     <div class="lbl r4_" id="szl">${t("size")}${c.size_guide?` <button class="sgb" onclick="openG('size')">📏 ${t("sizeG")}</button>`:""}</div>
     <div class="row r4_">${sizes(p).map(z=>{const q=vOf(p,sel.col,z);return `<button class="sz ${sel.s==z?"on":""}" ${inSt(p,q)?"":"disabled"} onclick="sel.s='${esc(z)}';pvDraw()">${esc(z)}</button>`}).join("")}</div>
     <div class="stk r4_">${v&&trk_(p)?(v.stock>0?`<span class="ok">● ${t("inS")}${v.stock<=v.low_stock_alert?` — <b class="hot">${t("left")} (${v.stock})</b>`:""}</span>`:`<span class="no">● ${t("out")}</span>`):so_?`<span class="no">● ${t("out")}</span>`:`<span class="ok">● ${t("inS")}</span>`}</div>
@@ -551,7 +553,7 @@ $("mb").onclick=()=>op("dr");$("drx").onclick=()=>op();
 $("srb").onclick=()=>{openG.q="";openG("search")};
 $("dsf").onsubmit=e=>{e.preventDefault();openG.q=$("dsi").value;$("dsi").value="";openG("search")};
 $("cta").onclick=()=>$("shop").scrollIntoView({behavior:"smooth"});
-$("home").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
+$("home").onclick=e=>{e.preventDefault();navGo("home")};
 $("lg").onclick=()=>{L=L=="ar"?"fr":"ar";localStorage.setItem("hm_lang",L);paint()};
 document.querySelectorAll("#bn button").forEach(b=>b.onclick=()=>navGo(b.dataset.n));
 addEventListener("keydown",e=>{if(e.key=="Escape"){if($("lb")&&!$("lb").hidden)lbClose();else op()}});
