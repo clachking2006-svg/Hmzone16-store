@@ -8,12 +8,12 @@ ar:{h1:"ملابس *Streetwear*\nصنعناها في الجزائر",hp:"تصا�
  m_home:"الرئيسية",m_shop:"المتجر",m_fav:"المفضلة",m_track:"تتبع طلبك",m_contact:"تواصل معنا",srch:"ابحث عن منتجات…",cth:"تسوّق حسب التصنيف",noRes:"لا توجد نتائج",favE:"لم تضف أي منتج إلى المفضلة بعد",favA:"أضيف إلى المفضلة ❤️",favR:"أزيل من المفضلة",details:"التفاصيل",addS:"أضف",added:"أضيف إلى السلة ✅",
  trT:"تتبع طلبك",trN:"رقم الطلب",trP:"رقم الهاتف المستعمل في الطلب",trB:"تتبّع",trNo:"لم نجد طلبًا بهذا الرقم وهذا الهاتف",trErr:"خدمة التتبع غير متاحة حاليًا",trk:"رقم الشحنة",ordOn:"بتاريخ",
  s_new:"تم استلام الطلب",s_confirming:"قيد التأكيد",s_preparing:"قيد التحضير",s_shipped:"تم تأكيد طلبك ✅",s_store_cancelled:"ملغى",s_delivered:"تم التسليم",s_cancelled:"ملغى",s_returned:"مرتجع",
- ctT:"تواصل معنا",ctPh:"اتصل بنا",ctWa:"راسلنا على واتساب",ctIg:"تابعنا على انستغرام",ctS:"نرد عليك في أقرب وقت",pickCs:"ابحث عن البلدية…",badC:"اختر البلدية من القائمة",results:"نتيجة",netErr:"لا يوجد اتصال بالإنترنت. أعد الضغط على تأكيد الطلب — لن يتكرر طلبك.",swipeH:"اسحب الصورة لتشاهد التالية",zoomH:"اضغط على الصورة لتكبيرها",save:"وفّر",sizeG:"دليل المقاسات",buyNow:"اطلب الآن",trust2:"توصيل 58 ولاية",trust3:"توصيل سريع",descT:"تفاصيل المنتج",orderT:"اطلب الآن — الدفع عند الاستلام",orderS:"املأ معلوماتك وسنتصل بك لتأكيد الطلب",relT:"قد يعجبك أيضًا",again:"طلب آخر"},
+ ctT:"تواصل معنا",ctPh:"اتصل بنا",ctWa:"راسلنا على واتساب",ctIg:"تابعنا على انستغرام",ctS:"نرد عليك في أقرب وقت",pickCs:"ابحث عن البلدية…",badC:"اختر البلدية من القائمة",results:"نتيجة",lpCall:"نتصلو بيك للتأكيد",lpBuild:"اختار تاعك",lpEnds:"العرض ينتهي بعد",lpStudio:"ركّب الـ Pack تاعك",lpChoose:"اختار اللون والمقاس",lpStudioS:"اختار اللون والمقاس لكل قطعة، ولا اسحب الصورة.",lpWhy:"علاش هذا العرض أحسن؟",lpPrice:"السعر",lpBefore:"السعر العادي",lpDeskD:"التوصيل للمكتب",lpHomeD:"التوصيل للمنزل",lpPackP:"سعر الـ Pack",lpPriceNow:"السعر دُرك",lpWin:"تربح",lpDeskFee:"ثمن التوصيل للمكتب",lpTrust:"شري وانت مرتاح",lpQty:"الكمية",lpPick:"اختار",lpEdit:"بدّل اختيار",lpPrev:"السابقة",lpNext:"التالية",lpSee:"شوف الاختيار",lpReady:"اختيارك جاهز",lpReadyN:"قطع جاهزة",lpEnded:"انتهى العرض",lpD:"يوم",lpH:"ساعة",lpM:"دقيقة",lpS:"ثانية",netErr:"لا يوجد اتصال بالإنترنت. أعد الضغط على تأكيد الطلب — لن يتكرر طلبك.",swipeH:"اسحب الصورة لتشاهد التالية",zoomH:"اضغط على الصورة لتكبيرها",save:"وفّر",sizeG:"دليل المقاسات",buyNow:"اطلب الآن",trust2:"توصيل 58 ولاية",trust3:"توصيل سريع",descT:"تفاصيل المنتج",orderT:"اطلب الآن — الدفع عند الاستلام",orderS:"املأ معلوماتك وسنتصل بك لتأكيد الطلب",relT:"قد يعجبك أيضًا",again:"طلب آخر"},
 fr:{h1:"Streetwear\n*fait en Algérie*",hp:"Des pièces audacieuses, livraison dans 58 wilayas",cta:"Acheter",u1:"Paiement à la livraison",u2:"Livraison partout",u3:"Fabrication locale",h2:"Nouveautés",ft:"HM_ZONE 16 — Streetwear fait en Algérie",all:"Tout",prod:"produits",col:"Couleur",size:"Taille",add:"Ajouter au panier",inS:"En stock",out:"Rupture de stock",pick:"Choisir la taille",left:"Derniers",sold:"Épuisé",cart:"Panier",empty:"Panier vide",order:"Commander",name:"Nom complet",ph:"Téléphone",ph2:"Téléphone 2 (optionnel)",wil:"Wilaya",com:"Commune",addr:"Adresse complète",ig:"Compte Instagram (optionnel)",note:"Note pour la commande (optionnel)",home:"À domicile",desk:"Stop desk",sub:"Articles",dl:"Livraison",tot:"Total",free:"Gratuite",send:"Confirmer (paiement à la livraison)",sending:"Envoi…",back:"Retour",pickW:"Choisir la wilaya",pickC:"Choisir la commune",hasD:"Bureau dispo",cur:"DA",fd:"Livraison gratuite au bureau",fh:"Livraison gratuite à domicile",req:"Remplissez tous les champs obligatoires",badph:"Numéro de téléphone invalide",okT:"Commande reçue ✅",okP:"Numéro de commande",okS:"Nous vous appellerons bientôt pour confirmer. Paiement à la livraison.",wa:"Contacter sur WhatsApp",nodesk:"Aucun bureau de livraison dans cette wilaya pour le moment",err:"Impossible de charger la boutique, réessayez plus tard",none:"Aucun produit dans cette catégorie",loading:"Chargement…",close:"Fermer",
  m_home:"Accueil",m_shop:"Boutique",m_fav:"Favoris",m_track:"Suivre ma commande",m_contact:"Contact",srch:"Rechercher des produits…",cth:"Acheter par catégorie",noRes:"Aucun résultat",favE:"Aucun produit en favori pour l'instant",favA:"Ajouté aux favoris ❤️",favR:"Retiré des favoris",details:"Détails",addS:"Ajouter",added:"Ajouté au panier ✅",
  trT:"Suivre ma commande",trN:"Numéro de commande",trP:"Téléphone utilisé pour la commande",trB:"Suivre",trNo:"Aucune commande trouvée avec ce numéro et ce téléphone",trErr:"Le suivi n'est pas disponible pour le moment",trk:"N° de suivi",ordOn:"le",
  s_new:"Commande reçue",s_confirming:"En confirmation",s_preparing:"En préparation",s_shipped:"Commande confirmée ✅",s_store_cancelled:"Annulée",s_delivered:"Livrée",s_cancelled:"Annulée",s_returned:"Retournée",
- ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)",netErr:"Pas de connexion. Réessayez — votre commande ne sera pas dupliquée.",swipeH:"Glissez pour voir la suivante",zoomH:"Touchez l'image pour zoomer",save:"Économisez",sizeG:"Guide des tailles",buyNow:"Commander",trust2:"Livraison 58 wilayas",trust3:"Livraison rapide",descT:"Détails du produit",orderT:"Commander — paiement à la livraison",orderS:"Remplissez vos infos, nous vous appellerons pour confirmer",relT:"Vous aimerez aussi",again:"Nouvelle commande"}};
+ ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)",lpCall:"Appel de confirmation",lpBuild:"Composer le mien",lpEnds:"L'offre se termine dans",lpStudio:"Composez votre pack",lpChoose:"Couleur et taille",lpStudioS:"Choisissez la couleur et la taille de chaque pièce, ou glissez l'image.",lpWhy:"Pourquoi cette offre ?",lpPrice:"Prix",lpBefore:"Prix normal",lpDeskD:"Livraison au bureau",lpHomeD:"Livraison à domicile",lpPackP:"Prix du pack",lpPriceNow:"Prix actuel",lpWin:"Vous gagnez",lpDeskFee:"les frais de livraison au bureau",lpTrust:"Achetez en toute confiance",lpQty:"Quantité",lpPick:"Choisir",lpEdit:"Modifier",lpPrev:"Précédente",lpNext:"Suivante",lpSee:"Voir ma sélection",lpReady:"Votre sélection est prête",lpReadyN:"pièces prêtes",lpEnded:"Offre terminée",lpD:"jours",lpH:"heures",lpM:"min",lpS:"sec",netErr:"Pas de connexion. Réessayez — votre commande ne sera pas dupliquée.",swipeH:"Glissez pour voir la suivante",zoomH:"Touchez l'image pour zoomer",save:"Économisez",sizeG:"Guide des tailles",buyNow:"Commander",trust2:"Livraison 58 wilayas",trust3:"Livraison rapide",descT:"Détails du produit",orderT:"Commander — paiement à la livraison",orderS:"Remplissez vos infos, nous vous appellerons pour confirmer",relT:"Vous aimerez aussi",again:"Nouvelle commande"}};
 let L=localStorage.getItem("hm_lang")||"ar",cat="all",D={cats:[],prods:[],wil:[],set:{},txt:{},hero:[]},cart=[],fav=[],cur=null,sel={col:null,s:null,i:0},step=0,ck={w:"",t:"home"},fv={},COM={},busy=false,done=null,tileLang=null,loaded=false,gsMode=null,trk={n:"",p:"",r:null,busy:false};
 try{cart=JSON.parse(localStorage.getItem("hm_cart")||"[]")}catch(e){cart=[]}
 try{fav=JSON.parse(localStorage.getItem("hm_fav")||"[]")}catch(e){fav=[]}
@@ -70,18 +70,19 @@ function op(id){PANELS.forEach(x=>$(x).classList.toggle("on",x==id));$("ov").cla
 /* ---------- load ---------- */
 async function load(){
  try{
-  const [c,p,w,s,x,hi]=await Promise.all([
+  const [c,p,w,s,x,hi,pk]=await Promise.all([
    sb.from("categories").select("*").eq("is_active",true).order("position"),
    sb.from("products").select("*,product_variants(*),product_images(*)").eq("is_active",true).order("created_at",{ascending:false}),
    sb.from("wilayas").select("*").eq("is_active",true).order("code"),
    sb.from("settings").select("*"),
    sb.from("site_content").select("*"),
-   sb.from("hero_images").select("*").eq("is_active",true).order("position").order("id")]);
+   sb.from("hero_images").select("*").eq("is_active",true).order("position").order("id"),
+   sb.from("product_pack_items").select("*").order("position")]);
   if(c.error||p.error||w.error)throw (c.error||p.error||w.error);
   D.cats=c.data||[];D.prods=p.data||[];D.wil=w.data||[];
   (s.data||[]).forEach(r=>D.set[r.key]=r.value);
   (x.data||[]).forEach(r=>D.txt[r.key]=r);
-  D.hero=hi&&!hi.error?(hi.data||[]):[];
+  D.hero=hi&&!hi.error?(hi.data||[]):[];D.packItems=pk&&!pk.error?(pk.data||[]):[];pxInit();
   welcomeSync();
   cart=cart.filter(i=>{const q=prod(i.pid);return q&&q.product_variants.some(v=>v.id==i.v)});save();
   loaded=true;
@@ -115,7 +116,7 @@ function paint(){
  $("pc").textContent=list.length+" "+t("prod");
  $("grid").innerHTML=list.length?list.map(cardH).join(""):`<p class="empty">${t("none")}</p>`;
  io();badges();
- if(cur&&document.body.classList.contains("pvm"))pvDraw();
+ if(cur&&document.body.classList.contains("pvm")){if(LP)lpDraw(false);else pvDraw()}
  if($("cs").classList.contains("on"))draw();
  if(gsMode&&$("gs").classList.contains("on"))openG(gsMode,1);
 }
@@ -165,12 +166,12 @@ const maxQ=(p,v)=>trk_(p)?v.stock:50;
 const soldOut=p=>trk_(p)&&stockOf(p)<1;
 
 /* ---------- quick add: adds directly if only one choice, otherwise opens the product ---------- */
-function quick(id){const p=prod(id);if(!p)return;const av=p.product_variants.filter(v=>inSt(p,v));
+function quick(id){const p=prod(id);if(!p)return;if(p.is_pack||p.landing_on){show(id);return}const av=p.product_variants.filter(v=>inSt(p,v));
  if(av.length==1){cur=p;sel={col:av[0].color_name,s:av[0].size,i:0};addV(av[0],false,1);return}
  show(id)}
 function addV(v,openCart,n){n=n||1;const p=prod(v.product_id)||cur;
  const k=cart.find(i=>i.v==v.id);if(k){if(k.q+n>maxQ(p,v))return toast(t("out"));k.q+=n}else{if(n>maxQ(p,v))return toast(t("out"));cart.push({v:v.id,pid:p.id,q:n})}
- save();done=null;step=0;badges();bump();
+ save();done=null;step=0;badges();bump();px("AddToCart",{content_ids:[String(p.id)],content_name:p.name,value:p.sale_price*n,currency:"DZD"});
  if(openCart){CKM="cart";draw()}else toast(t("added"))}
 
 /* ---------- product page (#p/<id>) ---------- */
@@ -180,8 +181,10 @@ function closePV(){clearInterval(GT);if(history.length>1&&PV_FROM_LIST)history.b
 let PV_FROM_LIST=false;
 function route(){const m_=location.hash.match(/^#p\/(\d+)/);
  if(m_&&loaded){const p=prod(+m_[1]);if(p){openPV(p);return}}
- if(document.body.classList.contains("pvm")){PV_FROM_LIST=false;document.body.classList.remove("pvm");$("pv").hidden=true;$("pv").innerHTML="";cur=null;if(CKM=="page")CKM="cart";const y=+(sessionStorage.getItem("hm_y")||0);requestAnimationFrame(()=>scrollTo(0,y))}}
+ if(document.body.classList.contains("pvm")){PV_FROM_LIST=false;LP=null;clearTimeout(lpT);$("pv").classList.remove("lp");document.body.classList.remove("pvm");$("pv").hidden=true;$("pv").innerHTML="";cur=null;if(CKM=="page")CKM="cart";const y=+(sessionStorage.getItem("hm_y")||0);requestAnimationFrame(()=>scrollTo(0,y))}}
 function openPV(p){
+ if(p.landing_on){openLP(p);return}
+ LP=null;$("pv").classList.remove("lp");
  const fresh=!cur||cur.id!=p.id;
  if(fresh){if(!document.body.classList.contains("pvm"))sessionStorage.setItem("hm_y",String(scrollY));
   const fc=colors(p).find(c=>p.product_variants.some(v=>v.color_name==c[0]&&inSt(p,v)))||colors(p)[0]||[null];
@@ -222,9 +225,11 @@ function pvDraw(fresh){
  galInit()}
 function pvCol(c){if(c==cur&&0)return;sel.col=c;sel.i=0;const av=sizes(cur).filter(z=>inSt(cur,vOf(cur,c,z)));sel.s=sel.s&&av.includes(sel.s)?sel.s:av.length==1?av[0]:null;pvDraw();const g=document.querySelector(".gal");g&&g.classList.add("sw_")}
 function pvQ(d){const v=sel.s?vOf(cur,sel.col,sel.s):null,mx=v?maxQ(cur,v):50;NQ=Math.max(1,Math.min(mx,NQ+d));if(NQ==mx&&d>0)toast(t("out"));pvDraw()}
+function pvRe(){if(!LP)pvDraw()}
+function pvBuyLP(){if(lpNeed())return;$("pos").scrollIntoView({behavior:"smooth",block:"start"})}
 function needSize(){if(sel.s)return false;toast(t("pick"));const e=$("szl");e&&e.scrollIntoView({behavior:"smooth",block:"center"});document.querySelectorAll(".pvi .sz").forEach(b=>{b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")});return true}
 function pvAdd(){if(needSize())return;const v=vOf(cur,sel.col,sel.s);if(!inSt(cur,v))return;addV(v,false,NQ)}
-function pvBuy(){if(needSize())return;$("pos").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const e=document.querySelector("#po input");e&&!e.value&&e.focus({preventScroll:true})},600)}
+function pvBuy(){if(LP){pvBuyLP();return}if(needSize())return;$("pos").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const e=document.querySelector("#po input");e&&!e.value&&e.focus({preventScroll:true})},600)}
 /* ---------- product gallery: style chosen in admin (or per product) ---------- */
 const GSTY=["coverflow","slider","grid","stories","stack","float"];
 const gStyle=()=>{const s=(cur&&cur.gallery_style)||D.set.pv_style||"coverflow";return GSTY.includes(s)?s:"coverflow"};
@@ -297,6 +302,110 @@ function lbClose(){$("lb").classList.remove("on");document.documentElement.style
 function lbDraw(){const a=imgs(cur,sel.col),x=a[LB];if(!x)return;$("lb").innerHTML=`<button class="x lbx" onclick="lbClose()">${I.x}</button><div class="lbi ${LZ?"z":""}" onclick="lbZoom(event)"><img src="${esc(x.url)}" alt=""></div>${a.length>1?`<button class="gnav pr" onclick="LB=(LB-1+${a.length})%${a.length};LZ=false;lbDraw()">${I.down}</button><button class="gnav nx" onclick="LB=(LB+1)%${a.length};LZ=false;lbDraw()">${I.down}</button><div class="lbn">${LB+1} / ${a.length}</div>`:""}`}
 function lbZoom(e){const d=e.currentTarget,im=d.querySelector("img"),r=im.getBoundingClientRect();LZ=!LZ;d.classList.toggle("z",LZ);im.style.transformOrigin=LZ?`${((e.clientX-r.left)/r.width*100).toFixed(1)}% ${((e.clientY-r.top)/r.height*100).toFixed(1)}%`:"50% 50%"}
 
+/* ================= Landing pages (صفحة هبوط) — controlled from admin ================= */
+let LP=null;
+const lpData=p=>{const d=p&&p.landing&&typeof p.landing=="object"?p.landing:{};return d};
+const lpLines=v=>Array.isArray(v)?v:String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
+function lpPieces(p){if(!p.is_pack)return[p];return (D.packItems||[]).filter(x=>x.pack_id==p.id).sort((a,b)=>a.position-b.position).map(x=>prod(x.product_id)).filter(Boolean)}
+const lpCols=q=>colors(q);
+const lpImg=(q,c)=>{const a=imgs(q,c);return a.length?a[0].url:""};
+function lpFirstColor(q){const cs=lpCols(q);const i=cs.findIndex(c=>q.product_variants.some(v=>v.color_name==c[0]&&inSt(q,v)));return i<0?0:i}
+function openLP(p){
+ const fresh=!LP||LP.p.id!=p.id;
+ if(fresh){const pcs=lpPieces(p);LP={p,pcs,st:pcs.map(q=>{const c=lpFirstColor(q),cn=(lpCols(q)[c]||[])[0],av=sizes(q).filter(z=>inSt(q,vOf(q,cn,z)));return{c,s:av.length==1?av[0]:null}}),cur:0,done:false,q:1};PDONE=null;
+  if(!document.body.classList.contains("pvm"))sessionStorage.setItem("hm_y",String(scrollY))}
+ cur=p;op();CKM="page";$("cs").innerHTML="";document.body.classList.add("pvm");$("pv").hidden=false;$("pv").classList.add("lp");$("pv").classList.remove("lt");
+ lpDraw(fresh);if(fresh){scrollTo(0,0);px("ViewContent",{content_name:p.name,content_ids:[String(p.id)],value:p.sale_price,currency:"DZD"})}}
+const lpSrc=i=>{const q=LP.pcs[i],c=lpCols(q)[LP.st[i].c];return lpImg(q,c?c[0]:null)};
+const lpCN=i=>{const c=lpCols(LP.pcs[i])[LP.st[i].c];return c?c[0]:""};
+function lpEnded(){const e=lpData(LP.p).end;return e&&new Date(e).getTime()<=Date.now()}
+function lpDraw(fresh){
+ const p=LP.p,d=lpData(LP.p),n=LP.pcs.length,sum=LP.pcs.reduce((a,q)=>a+q.sale_price,0),pack=p.is_pack,old=pack?Math.max(sum,p.old_price||0):(p.old_price>p.sale_price?p.old_price:0);
+ const chips=lpLines(d.chips);if(!chips.length){if(old>p.sale_price)chips.push(t("save")+" "+m(old-p.sale_price));if(p.free_delivery_desk)chips.push("🏢 "+t("fd"));if(p.free_delivery_home)chips.push("🏠 "+t("fh"));chips.push("💵 "+t("u1"))}
+ const trust=lpLines(d.trust).map(x=>x.split("|").map(y=>y.trim()));const TR=trust.length?trust:[[t("u1"),""],[t("trust2"),p.free_delivery_desk?t("fd"):""],[t("lpCall"),""]];
+ const ic=['<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>','<path d="M1 5h13v11H1zM14 9h4l4 4v3h-8"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>','<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>','<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>','<path d="M12 2l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 9l6-1z"/>'];
+ const ord=[1,0,2].filter(i=>i<n);const cls=n==1?["b"]:n==2?["a","c"]:["a","b","c"];
+ $("pv").innerHTML=`<div class="lpw">
+ <section class="l-hero"><button class="pvb l-back" onclick="closePV()">${I.back} ${t("back")}</button><button class="l-rep" onclick="lpReplay()" aria-label="replay">↺</button>
+  <div><div class="l-stage" id="lst">${(n<=3?LP.pcs.map((q,i)=>i):[0,1,2]).map((i,k)=>`<div class="l-g ${cls[k]||"c"}" data-i="${i}"><img src="${esc(lpSrc(i))}" alt=""></div>`).join("")}</div>
+  <div class="l-ht"><h1>${esc(d.title||p.name)}</h1>${d.sub?`<p class="l-sub">${esc(d.sub)}</p>`:""}
+   <div class="l-price"><b id="lcnt" class="nn">0</b><small>${t("cur")}</small>${old>p.sale_price?`<s class="nn">${Number(old).toLocaleString("fr-FR")}</s>`:""}</div>
+   <div class="l-chips">${chips.map((c,i)=>`<span class="l-chip ${i==0&&old>p.sale_price&&!lpLines(d.chips).length?"y":""}">${esc(c)}</span>`).join("")}</div>
+   <a class="l-cta" href="javascript:void 0" onclick="$('lstd').scrollIntoView({behavior:'smooth'})">${esc(d.cta||t("lpBuild"))} ↓</a></div></div></section>
+ ${d.end?`<div class="l-cd" id="lcd"><span id="lcdt">⏳ ${t("lpEnds")}</span><span class="l-u" id="lcdu"></span></div>`:""}
+ <section class="l-studio" id="lstd"><div class="l-wrap"><h2>${pack?t("lpStudio"):t("lpChoose")}</h2><p class="mute_">${t("lpStudioS")}</p></div>
+  ${n>1?`<div class="l-tabs" id="ltabs"></div>`:""}<div class="l-lane" id="llane"></div><div class="l-ctl" id="lctl"></div></section>
+ <section class="l-band"><div class="l-wrap l-pr"><div><h2>${pack?t("lpWhy"):t("lpPrice")}</h2><div class="l-tbl">
+  ${pack?LP.pcs.map(q=>`<div class="l-row"><span>${esc(q.name)}</span><s>${m(q.sale_price)}</s></div>`).join(""):old>p.sale_price?`<div class="l-row"><span>${t("lpBefore")}</span><s>${m(old)}</s></div>`:""}
+  ${p.free_delivery_desk||p.free_delivery_home?`<div class="l-row"><span>${p.free_delivery_desk?t("lpDeskD"):t("lpHomeD")}</span><b style="color:#22c55e">${t("free")}</b></div>`:""}
+  <div class="l-row t"><span>${pack?t("lpPackP"):t("lpPriceNow")}</span><b>${m(p.sale_price)}</b></div></div></div>
+  ${old>p.sale_price?`<div class="l-save"><span class="mute_">${t("lpWin")}</span><b><span id="lsv" class="nn">0</span> ${t("cur")}</b>${p.free_delivery_desk?`<span class="mute_">+ ${t("lpDeskFee")}</span>`:""}</div>`:""}</div></section>
+ <section class="l-band l-dark"><div class="l-wrap"><h2>${t("lpTrust")}</h2><div class="l-tr">${TR.map((x,i)=>`<div class="l-ti"><svg viewBox="0 0 24 24">${ic[i%ic.length]}</svg><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:""}</div>`).join("")}</div></div></section>
+ ${p.description?`<section class="l-band"><div class="l-wrap"><div class="desc"><h4>${t("descT")}</h4><p>${esc(p.description)}</p></div></div></section>`:""}
+ <section class="l-band" id="pos"><div class="po" style="margin-top:0"><h2>⚡ ${t("orderT")}</h2><div class="l-sum" id="lsum"></div>
+  ${!pack?`<div class="l-q"><span>${t("lpQty")}</span><div class="qt big"><button onclick="lpQ(-1)">−</button><span id="lq">${LP.q}</span><button onclick="lpQ(1)">+</button></div></div>`:""}
+  <div id="po"></div></div></section>
+ </div>
+ <div class="pbar"><span class="l-bt" id="lbt"></span><div><small id="lbs"></small><b id="lbp">${m(p.sale_price*LP.q)}</b></div><button class="btn glow" onclick="pvBuy()">⚡ ${t("buyNow")}</button></div>`;
+ if(LP.done)lpAssemble(true);else lpShow(LP.cur,0);lpSync();rck();lpCD();
+ const sv=$("lsv");if(sv){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){lpCount(sv,old-p.sale_price,1100,0);o.disconnect()}},{threshold:.4});o.observe(sv)}
+ lpCount($("lcnt"),p.sale_price,1400,fresh?2000:0);
+ const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io2.unobserve(x.target)}}),{threshold:.2});document.querySelectorAll(".l-ti").forEach((el,k)=>{el.style.transitionDelay=k*110+"ms";io2.observe(el)})}
+function lpCount(el,to,ms,delay){if(!el)return;setTimeout(()=>{const t0=performance.now();const f=tt=>{const k=Math.min(1,(tt-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString("fr-FR");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay)}
+function lpReplay(){const st=$("lst"),c=st.innerHTML;st.innerHTML="";requestAnimationFrame(()=>{st.innerHTML=c});document.querySelectorAll(".l-ht>*").forEach(e=>{e.style.animation="none";void e.offsetWidth;e.style.animation=""});$("lcnt").textContent="0";lpCount($("lcnt"),LP.p.sale_price,1400,2000)}
+function lpTabs(){const e=$("ltabs");if(!e)return;e.innerHTML=LP.pcs.map((q,i)=>`<button class="l-tab ${i==LP.cur&&!LP.done?"on":""} ${LP.st[i].s?"dn_":""}" onclick="lpTab(${i})"><span class="l-ti_"><img src="${esc(lpSrc(i))}" alt=""></span>${esc(q.name)}<small>${LP.st[i].s?esc(lpCN(i))+" · "+esc(LP.st[i].s):t("lpPick")}</small></button>`).join("")}
+function lpPiece(i,cls){const s=LP.st[i];return`<div class="l-pc ${cls||""}"><span class="l-ped"></span><div class="l-lay"><img src="${esc(lpSrc(i))}" alt="${esc(LP.pcs[i].name)}" id="lpimg">${s.s?`<span class="l-stamp">✓ ${esc(s.s)}</span>`:""}</div></div>`}
+function lpCtl(){const e=$("lctl");if(LP.done){e.innerHTML=`<button class="btn glow" onclick="pvBuy()">⚡ ${t("buyNow")} — ${m(LP.p.sale_price*LP.q)}</button><div class="l-nav"><button onclick="lpEdit()">✏️ ${t("lpEdit")}</button></div>`;return}
+ const i=LP.cur,q=LP.pcs[i],s=LP.st[i],cn=lpCN(i),n=LP.pcs.length;
+ e.innerHTML=`<h3>${esc(q.name)}${LP.p.is_pack?` <s>${m(q.sale_price)}</s>`:""}</h3>
+ <div class="l-cols">${lpCols(q).map((c,j)=>`<button class="orb_ ${j==s.c?"on":""}" style="--c:${esc(c[1])}" onclick="lpCol(${j},this)"><i></i>${esc(c[0])}</button>`).join("")}</div>
+ <div class="l-szs" id="lszs">${sizes(q).map(z=>`<button class="sz ${s.s==z?"on":""}" ${inSt(q,vOf(q,cn,z))?"":"disabled"} onclick="lpSz('${esc(z)}')">${esc(z)}</button>`).join("")}</div>
+ ${n>1?`<div class="l-nav">${i>0?`<button onclick="lpShow(${i-1},-1)">→ ${t("lpPrev")}</button>`:""}${i<n-1?`<button onclick="lpShow(${i+1},1)">${t("lpNext")} ←</button>`:LP.st.every(x=>x.s)?`<button onclick="lpAssemble()">${t("lpSee")} ✓</button>`:""}</div>`:""}`}
+function lpGlow(){const c=(lpCols(LP.pcs[LP.cur])[LP.st[LP.cur].c]||[0,"#14161c"])[1],st=$("lstd");if(st)st.style.setProperty("--glow",LP.done?"#123a73":"color-mix(in srgb,"+c+" 35%,#123a73)")}
+function lpShow(i,dir){const lane=$("llane");if(!lane)return;const old=lane.firstElementChild,back=dir<0;
+ if(old&&dir){old.classList.add("out");if(back)old.classList.add("bk");setTimeout(()=>old.remove(),560)}else lane.innerHTML="";
+ LP.cur=i;lane.insertAdjacentHTML("beforeend",lpPiece(i,dir?"inn"+(back?" bk":""):""));lpTabs();lpCtl();lpGlow()}
+function lpTab(i){if(LP.done){LP.done=false;$("llane").innerHTML="";lpShow(i,0);return}if(i!=LP.cur)lpShow(i,i>LP.cur?1:-1)}
+function lpEdit(){LP.done=false;$("llane").innerHTML="";lpShow(0,0)}
+function lpAssemble(quiet){LP.done=true;const lane=$("llane");if(!lane)return;const old=lane.firstElementChild;if(old&&!quiet){old.classList.add("out");setTimeout(()=>old.remove(),560)}else lane.innerHTML="";
+ const n=LP.pcs.length,cls=n==1?["b"]:n==2?["a","c"]:["a","b","c"];
+ setTimeout(()=>{lane.insertAdjacentHTML("beforeend",`<div class="l-done"><div class="l-ready">${t("lpReady")} ✓<small>${LP.pcs.map((q,i)=>esc(q.name)+" "+esc(lpCN(i))+" "+esc(LP.st[i].s)).join(" · ")}</small></div><span class="l-ped" style="width:min(90vw,520px)"></span>
+  ${LP.pcs.slice(0,3).map((q,i)=>`<div class="l-g ${cls[i]}" style="width:${n==1?50:36}%"><img src="${esc(lpSrc(i))}" alt=""></div>`).join("")}</div>`);if(!quiet)lpBurst()},quiet?0:380);
+ lpTabs();lpCtl();lpGlow();if(!quiet)px("AddToCart",{content_name:LP.p.name,content_ids:[String(LP.p.id)],value:LP.p.sale_price*LP.q,currency:"DZD"})}
+function lpCol(j,b){const i=LP.cur,s=LP.st[i];if(j==s.c)return;const lay=document.querySelector("#llane .l-pc:last-child .l-lay");s.c=j;
+ const q=LP.pcs[i],cn=lpCN(i);if(s.s&&!inSt(q,vOf(q,cn,s.s)))s.s=null;
+ if(lay){const r=b.getBoundingClientRect(),lr=lay.getBoundingClientRect(),nx=new Image();nx.src=lpSrc(i);nx.className="nx";nx.alt="";lay.style.setProperty("--ox",((r.left+r.width/2-lr.left)/lr.width*100)+"%");lay.appendChild(nx);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>nx.classList.add("go")));setTimeout(()=>{const pi=$("lpimg");if(pi)pi.src=nx.src;nx.remove()},780)}
+ lpCtl();lpTabs();lpGlow();lpSync()}
+function lpSz(z){const i=LP.cur;LP.st[i].s=z;const lay=document.querySelector("#llane .l-pc:last-child .l-lay");if(lay){const o=lay.querySelector(".l-stamp");o&&o.remove();lay.insertAdjacentHTML("beforeend",`<span class="l-stamp">✓ ${esc(z)}</span>`)}
+ lpCtl();lpTabs();lpSync();setTimeout(()=>{if(!LP||LP.done)return;const nx=LP.st.findIndex(x=>!x.s);if(nx<0)lpAssemble();else if(nx!=LP.cur)lpShow(nx,nx>LP.cur?1:-1)},650)}
+function lpQ(d){LP.q=Math.max(1,Math.min(20,LP.q+d));const e=$("lq");if(e)e.textContent=LP.q;lpSync();rck()}
+function lpSync(){if(!LP)return;const n=LP.st.filter(x=>x.s).length;
+ const sm=$("lsum");if(sm)sm.innerHTML=LP.pcs.map((q,i)=>LP.st[i].s?`<span>${esc(q.name)} ${esc(lpCN(i))} ${esc(LP.st[i].s)}</span>`:`<span class="miss">${esc(q.name)}: ${t("pick")}</span>`).join("");
+ const bt=$("lbt");if(bt)bt.innerHTML=LP.pcs.slice(0,3).map((q,i)=>`<img src="${esc(lpSrc(i))}" alt="">`).join("");
+ const bs=$("lbs");if(bs)bs.textContent=n==LP.pcs.length?LP.pcs.map((q,i)=>lpCN(i)+" "+LP.st[i].s).join(" · "):`${n} / ${LP.pcs.length} ${t("lpReadyN")}`;
+ const bp=$("lbp");if(bp)bp.textContent=m(LP.p.sale_price*LP.q);
+ document.querySelectorAll("#lst .l-g").forEach(el=>{const im=el.querySelector("img"),s=lpSrc(+el.dataset.i);if(s&&!im.src.endsWith(s)){im.style.opacity=0;setTimeout(()=>{im.src=s;im.style.opacity=1},200)}})}
+function lpNeed(){const i=LP.st.findIndex(x=>!x.s);if(i<0)return false;toast(t("pick"));$("lstd").scrollIntoView({behavior:"smooth"});if(LP.done){LP.done=false;$("llane").innerHTML=""}lpShow(i,0);
+ setTimeout(()=>document.querySelectorAll("#lszs .sz").forEach(b=>{b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")}),500);return true}
+function lpItems(){if(LP.st.some(x=>!x.s))return[];const vs=LP.pcs.map((q,i)=>vOf(q,lpCN(i),LP.st[i].s));if(vs.some(v=>!v))return[];
+ return LP.p.is_pack?[{pack:LP.p.id,vs:vs.map(v=>v.id),q:LP.q}]:[{v:vs[0].id,pid:LP.p.id,q:LP.q}]}
+let lpT=null;function lpCD(){clearTimeout(lpT);const d=LP&&lpData(LP.p);if(!d||!d.end||!$("lcd"))return;const ms=new Date(d.end).getTime()-Date.now();
+ if(!(ms>0)){$("lcd").classList.add("end");$("lcdt").textContent=t("lpEnded");$("lcdu").innerHTML="";document.querySelectorAll("#pv .pbar .btn,#lctl .btn,#sb").forEach(b=>b.disabled=true);return}
+ const u=[[Math.floor(ms/864e5),t("lpD")],[Math.floor(ms/36e5)%24,t("lpH")],[Math.floor(ms/6e4)%60,t("lpM")],[Math.floor(ms/1e3)%60,t("lpS")]],el=$("lcdu");
+ if(!el.children.length)el.innerHTML=u.map(x=>`<span><b></b><small>${x[1]}</small></span>`).join("");
+ [...el.querySelectorAll("b")].forEach((b,k)=>{const v=String(u[k][0]).padStart(2,"0");if(b.textContent!=v){b.textContent=v;b.classList.remove("tk");void b.offsetWidth;b.classList.add("tk")}});lpT=setTimeout(lpCD,1000)}
+function lpBurst(){let cf=$("lcf");if(!cf){cf=document.createElement("div");cf.id="lcf";cf.className="l-cf";document.body.appendChild(cf)}const cols=["#1e90ff","#6cc0ff","#ffffff","#ffd24d","#22c55e"];
+ cf.innerHTML=Array.from({length:40},(_,i)=>{const a=Math.random()*Math.PI*2,r=140+Math.random()*240;return`<i style="background:${cols[i%5]};--tx:${Math.cos(a)*r}px;--ty:${Math.sin(a)*r-80}px;--tr:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s"></i>`}).join("");setTimeout(()=>cf.innerHTML="",1800)}
+/* swipe between pieces */
+document.addEventListener("pointerdown",e=>{const l=e.target.closest&&e.target.closest("#llane");if(!l||!LP||LP.done)return;const x0=e.clientX;const up=ev=>{document.removeEventListener("pointerup",up);const dx=ev.clientX-x0;if(Math.abs(dx)<50)return;const st=(dx<0?-1:1)*(document.dir=="rtl"?1:-1),n=LP.cur+st;if(n>=0&&n<LP.pcs.length)lpShow(n,st)};document.addEventListener("pointerup",up)});
+
+/* ---------- Facebook / TikTok Pixel (IDs from admin) ---------- */
+function pxInit(){const fb=String(D.set.fb_pixel||"").replace(/\D/g,""),tt=String(D.set.tt_pixel||"").replace(/[^A-Za-z0-9]/g,"");
+ if(fb&&!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",fb);fbq("track","PageView")}
+ if(tt&&!window.ttq){!function(w,d,t){w.TiktokAnalyticsObject=t;var q=w[t]=w[t]||[];q.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];q.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<q.methods.length;i++)q.setAndDefer(q,q.methods[i]);q.instance=function(t){for(var e=q._i[t]||[],n=0;n<q.methods.length;n++)q.setAndDefer(e,q.methods[n]);return e};q.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";q._i=q._i||{};q._i[e]=[];q._i[e]._u=i;q._t=q._t||{};q._t[e]=+new Date;q._o=q._o||{};q._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};q.load(tt);q.page()}(window,document,"ttq")}}
+function px(ev,d){try{if(window.fbq)fbq("track",ev,d);if(window.ttq){const k={ViewContent:"ViewContent",AddToCart:"AddToCart",InitiateCheckout:"InitiateCheckout",Purchase:"CompletePayment"}[ev];if(k)ttq.track(k,d)}}catch(e){}}
+
 /* ---------- generic sheet: search / favorites / tracking / contact ---------- */
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ًͯ-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
 function hay(p){const c=D.cats.find(x=>x.id==p.category_id)||{};return norm([p.name,p.description,c.name_ar,c.name_fr,c.slug,colors(p).map(x=>x[0]).join(" "),sizes(p).join(" ")].join(" "))}
@@ -339,13 +448,13 @@ let CKM="cart",ORDREF=null,ORDKEY=null;
 const line=i=>{const p=prod(i.pid),v=p&&p.product_variants.find(x=>x.id==i.v);return p&&v?{p,v}:null};
 function qty(x,d){const i=cart[x],l=line(i);if(!l)return;const n=i.q+d;if(n<1)cart.splice(x,1);else if(n<=maxQ(l.p,l.v))i.q=n;else toast(t("out"));save();badges();draw()}
 /* items being ordered: the cart, or the product open on its page */
-function ckItems(){if(CKM=="page"){const v=cur&&sel.s?vOf(cur,sel.col,sel.s):null;return v?[{v:v.id,pid:cur.id,q:NQ}]:[]}return cart}
-function ckSub(){if(CKM=="page")return cur?cur.sale_price*NQ:0;return cart.reduce((a,i)=>{const l=line(i);return a+(l?l.p.sale_price*i.q:0)},0)}
+function ckItems(){if(CKM=="page"&&LP)return lpItems();if(CKM=="page"){const v=cur&&sel.s?vOf(cur,sel.col,sel.s):null;return v?[{v:v.id,pid:cur.id,q:NQ}]:[]}return cart}
+function ckSub(){if(CKM=="page"&&LP)return LP.p.sale_price*LP.q;if(CKM=="page")return cur?cur.sale_price*NQ:0;return cart.reduce((a,i)=>{const l=line(i);return a+(l?l.p.sale_price*i.q:0)},0)}
 const dlv=()=>{const w=D.wil.find(x=>x.code==ck.w);if(!w)return null;const ps=CKM=="page"?(cur?[cur]:[]):cart.map(i=>{const l=line(i);return l&&l.p}).filter(Boolean);const f=ps.some(p=>ck.t=="desk"?p.free_delivery_desk:p.free_delivery_home);return f?0:ck.t=="desk"?w.desk_price:w.home_price};
 const inp=(k,ph,ex="")=>`<input value="${esc(fv[k])}" placeholder="${ph}" oninput="fv.${k}=this.value" ${ex}>`;
 const wHasDesk=w=>w&&w.has_desk!==false;
 function rck(){if(CKM=="page"){const e=$("po");if(e)e.innerHTML=PDONE?doneH(PDONE,true):ckForm()}else draw()}
-async function setW(c){ck.w=c;fv.commune="";fv.cq="";cOpen=false;if(c&&!COM[c]){const r=await sb.from("communes").select("*").eq("wilaya_code",c).order("name_fr");COM[c]=r.data||[]}const w=D.wil.find(x=>x.code==c);if(w&&!wHasDesk(w)&&ck.t=="desk")ck.t="home";if(CKM=="page")pvDraw();else draw()}
+async function setW(c){ck.w=c;fv.commune="";fv.cq="";cOpen=false;if(c&&!COM[c]){const r=await sb.from("communes").select("*").eq("wilaya_code",c).order("name_fr");COM[c]=r.data||[]}const w=D.wil.find(x=>x.code==c);if(w&&!wHasDesk(w)&&ck.t=="desk")ck.t="home";if(CKM=="page"){if(LP)rck();else pvDraw()}else draw()}
 /* communes available for the current delivery type (same rule as the database) */
 function comOpts(){const cm=COM[ck.w]||[];if(ck.t!="desk")return cm;const d=cm.filter(c=>c.has_desk);return d.length?d:cm}
 const cNm=c=>L=="ar"?c.name_ar:c.name_fr;
@@ -358,7 +467,7 @@ function ckForm(){
  const w=D.wil.find(x=>x.code==ck.w),cm=COM[ck.w]||[],d=dlv(),sub=ckSub(),pg=CKM=="page";
  return `${inp("name",t("name"),'autocomplete="name"')}${inp("ph",t("ph"),'inputmode="tel" autocomplete="tel" dir="ltr"')}${inp("ph2",t("ph2"),'inputmode="tel" dir="ltr"')}
   <select aria-label="${t("wil")}" onchange="setW(this.value)"><option value="">${t("pickW")}</option>${D.wil.map(x=>`<option value="${x.code}" ${ck.w==x.code?"selected":""}>${String(x.code).padStart(2,"0")} - ${esc(L=="ar"?x.name_ar:x.name_fr)}</option>`).join("")}</select>
-  <div class="tg"><button class="${ck.t=="home"?"on":""}" onclick="ck.t='home';rck();${pg?"pvDraw()":""}">🏠 ${t("home")}</button><button class="${ck.t=="desk"?"on":""}" ${w&&!wHasDesk(w)?"disabled":""} onclick="ck.t='desk';if(!comOpts().some(c=>cNm(c)==fv.commune))fv.commune='';rck();${pg?"pvDraw()":""}">🏢 ${t("desk")}</button></div>
+  <div class="tg"><button class="${ck.t=="home"?"on":""}" onclick="ck.t='home';rck();${pg?"pvRe()":""}">🏠 ${t("home")}</button><button class="${ck.t=="desk"?"on":""}" ${w&&!wHasDesk(w)?"disabled":""} onclick="ck.t='desk';if(!comOpts().some(c=>cNm(c)==fv.commune))fv.commune='';rck();${pg?"pvRe()":""}">🏢 ${t("desk")}</button></div>
   ${w&&!wHasDesk(w)?`<p class="hint">${t("nodesk")}</p>`:""}
   ${ck.w&&cm.length?`<div class="cbx">${cOpen?`<input id="cq" type="search" autocomplete="off" placeholder="${t("pickCs")}" value="${esc(fv.cq)}" oninput="fv.cq=this.value;$('cl').innerHTML=comList()"><ul id="cl">${comList()}</ul>`:`<button class="sel ${fv.commune?"":"ph"}" onclick="openC()"><span>${esc(fv.commune||t("pickC"))}</span>${I.down}</button>`}</div>`:ck.w?inp("commune",t("com")):""}
   ${inp("addr",t("addr"),'autocomplete="street-address"')}${inp("ig",t("ig"),'dir="ltr" autocapitalize="none"')}<textarea placeholder="${t("note")}" oninput="fv.note=this.value">${esc(fv.note)}</textarea>
@@ -379,7 +488,7 @@ function draw(){
  const sc=$("cs").scrollTop;$("cs").innerHTML=h;$("cs").scrollTop=sc;op("cs")}
 async function send(){
  if(busy)return;
- if(CKM=="page"&&needSize())return;
+ if(CKM=="page"&&(LP?lpNeed():needSize()))return;
  const items=ckItems();if(!items.length)return toast(t("empty"));
  const ph=(fv.ph||"").replace(/[\s.-]/g,"");
  if(!(fv.name||"").trim()||!ck.w||!(fv.commune||"").trim()||!(fv.addr||"").trim()||!ph)return toast(t("req"));
@@ -387,7 +496,7 @@ async function send(){
  if(!/^(0|\+?213)?[567]\d{8}$/.test(ph))return toast(t("badph"));
  busy=true;const b=$("sb");b.disabled=true;b.textContent=t("sending");
  const key=JSON.stringify(items)+"|"+ph+"|"+ck.w+"|"+ck.t;if(key!=ORDKEY){ORDKEY=key;ORDREF="hm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)}
- const args={p_ref:ORDREF,p_name:fv.name,p_phone:ph,p_wilaya:+ck.w,p_commune:fv.commune,p_address:fv.addr,p_delivery_type:ck.t,p_items:items.map(i=>({variant_id:i.v,qty:i.q})),p_phone2:fv.ph2||null,p_instagram:fv.ig||null,p_note:fv.note||null};
+ const args={p_ref:ORDREF,p_name:fv.name,p_phone:ph,p_wilaya:+ck.w,p_commune:fv.commune,p_address:fv.addr,p_delivery_type:ck.t,p_items:items.map(i=>i.pack?{pack_id:i.pack,variants:i.vs,qty:i.q}:{variant_id:i.v,qty:i.q}),p_phone2:fv.ph2||null,p_instagram:fv.ig||null,p_note:fv.note||null};
  let {data,error}=await sb.rpc("place_order",args);
  /* if the database was not updated yet (old place_order without p_ref), send the order the old way */
  if(error&&/PGRST202|p_ref|Could not find the function/i.test((error.code||"")+" "+(error.message||""))){delete args.p_ref;({data,error}=await sb.rpc("place_order",args))}
@@ -395,7 +504,8 @@ async function send(){
  if(error){const net=/Failed to fetch|NetworkError|Load failed|network/i.test(error.message||"");toast(net?t("netErr"):(error.message||t("err")));b.disabled=false;b.textContent=t("send");return}
  ORDREF=null;ORDKEY=null;
  trk.p=ph;
- if(CKM=="page"){PDONE=data;NQ=1;rck();$("pos").scrollIntoView({behavior:"smooth",block:"start"});load();return}
+ px("Purchase",{value:ckSub(),currency:"DZD",content_ids:items.map(i=>String(i.pack||i.pid||i.v))});
+ if(CKM=="page"){PDONE=data;NQ=1;if(LP){LP.q=1}rck();$("pos").scrollIntoView({behavior:"smooth",block:"start"});load();return}
  done=data;cart=[];save();step=0;paint();draw()}
 
 /* ---------- welcome screen: remember the admin settings for the next visit ---------- */
