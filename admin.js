@@ -137,7 +137,7 @@ const shipRefresh=guard(async()=>{toast("جارٍ تحديث حالات الشح
 const shipCheck=guard(async()=>{$("ecs").innerHTML='<span class="mu">جارٍ الفحص…</span>';let r;try{r=await ECO("check")}catch(e){r={ok:false,message:e.message}}$("ecs").innerHTML=`<b class="${r.ok?"ok":"no"}">${esc(r.message)}</b>${r.base?` <small class="mu" dir="ltr">${esc(r.base)}</small>`:""}`});
 
 /* ---------- Orders ---------- */
-let ORD=[],OF={s:"all",q:"",lim:300,d:"all"};
+let ORD=[],OF={s:"all",q:"",lim:300,d:"all",bulk:false},BSEL=new Set(),BRUN=false;
 let VIMG={};
 async function loadVImg(orders){const ids=[...new Set(orders.flatMap(o=>o.order_items.map(i=>i.variant_id)).filter(x=>x&&!(x in VIMG)))];
  for(let k=0;k<ids.length;k+=150){const sl=ids.slice(k,k+150);let r=await sb.from("product_variants").select("id,color_name,part,products(product_images(url,color_name,position,part))").in("id",sl);if(r.error)r=await sb.from("product_variants").select("id,color_name,products(product_images(url,color_name,position))").in("id",sl);
@@ -212,17 +212,55 @@ const blk=guard(async(id,on)=>{const o=ORD.find(x=>x.id==id),t=tail(o.phone);if(
  if(PS[t])PS[t].blocked=on;toast(on?"تم حظر الرقم 🚫":"تم رفع الحظر ✅");ordM(id);ordList()});
 function oInDate(o){if(OF.d=="all")return true;const t=new Date(o.created_at).getTime(),n=new Date();n.setHours(0,0,0,0);return OF.d=="today"?t>=n.getTime():t>=n.getTime()-6*864e5}
 function ordList(){
+ if(OF.bulk)return bulkList();
  const q=OF.q.trim().toLowerCase(),qd=q.replace(/\D/g,""),grp={g:["new","confirming","preparing"]};
  const l=ORD.filter(o=>oInDate(o)&&(OF.s=="all"||(OF.s=="call"?grp.g.includes(o.status):OF.s=="toship"?o.status=="shipped"&&!(o.tracking_number&&o.ship_state=="sent"):o.status==OF.s))&&(!q||(o.customer_name+" "+o.commune+" "+o.order_number+" "+(o.tracking_number||"")).toLowerCase().includes(q)||(qd.length>=3&&String(o.phone).replace(/\D/g,"").includes(qd))));
  if(!l.length){$("ol").innerHTML=`<div class="oemp"><b>📭</b>لا توجد طلبات هنا</div>`;return}
  let h="",last="";l.forEach(o=>{const k=dkey(o.created_at);if(k!=last){last=k;const n=l.filter(x=>dkey(x.created_at)==k);h+=`<div class="odh">${dlabel(o.created_at)}<span>${n.length} طلب · ${DA(n.filter(x=>!FINAL.includes(x.status)).reduce((a,x)=>a+x.total,0))}</span></div>`}h+=oCard(o)});$("ol").innerHTML=h}
+/* ---------- الشحن الجماعي: نختار الطلبات المؤكدة ونبعثهم مرة وحدة ---------- */
+if(!document.getElementById("bcss"))document.head.insertAdjacentHTML("beforeend",`<style id="bcss">
+.bhd{background:linear-gradient(135deg,#0b5bd3,#1e90ff);color:#fff;border-radius:18px;padding:14px;margin:4px 0 12px}.bhd h3{margin:0 0 4px;font-size:18px}.bhd p{margin:0;font-size:13px;opacity:.9}
+.bsel{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:14px;font-weight:800}.bsel label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.bc{display:flex;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.bc.on{border-color:var(--b);background:rgba(30,144,255,.07);box-shadow:0 0 0 3px rgba(30,144,255,.12)}
+.bc .bx{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:900;color:#fff;transition:.15s}.bc.on .bx{background:var(--b);border-color:var(--b)}
+.bc .fx small{display:block;color:var(--mute);font-size:12.5px}
+.bc .rs{font-size:12.5px;font-weight:800;margin-top:3px}.rs.ok{color:#15803d}.rs.no{color:#b91c1c}.rs.wt{color:#c2410c}
+.bbar{position:sticky;bottom:10px;z-index:5;display:flex;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 12px 30px -12px rgba(11,27,51,.45);margin-top:10px}
+.bbar .bt{flex:1;margin:0}.bbar .g{flex:0 0 auto}
+.bprog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}.bprog i{display:block;height:100%;background:#16a34a;width:0;transition:width .3s}
+</style>`);
+const bOK=o=>o.status=="shipped"&&!String(o.tracking_number||"").trim()&&!["uncertain","sending","sent"].includes(o.ship_state);
+const BRES={};
+function bulkTog(){if(BRUN)return;OF.bulk=!OF.bulk;BSEL=new Set(OF.bulk?ORD.filter(bOK).map(o=>o.id):[]);Object.keys(BRES).forEach(k=>delete BRES[k]);R.orders(1)}
+function bulkList(){const l=ORD.filter(o=>bOK(o)||BRES[o.id]),n=[...BSEL].filter(id=>l.some(o=>o.id==id)).length;
+ if(!l.length){$("ol").innerHTML=`<div class="bhd"><h3>🚚 الشحن لشركة التوصيل</h3><p>ما كاين حتى طلب مؤكد ينتظر الشحن.</p></div><div class="oemp"><b>✅</b>كل الطلبات المؤكدة تبعثت</div><button class="bt g" style="width:100%" onclick="bulkTog()">رجوع للطلبات</button>`;return}
+ $("ol").innerHTML=`<div class="bhd" style="grid-column:1/-1"><h3>🚚 الشحن لشركة التوصيل</h3><p>هذي الطلبات «مؤكدة» وما تبعثتش. حدّد واش تحب تبعث، واضغط إرسال. البلدية تتختار وحدها، والطلب اللي ما تتعرفش بلديتو يبقى وتبعثو وحدك.</p></div>
+ <div class="bsel" style="grid-column:1/-1"><label><input type="checkbox" ${n==l.filter(bOK).length&&n?"checked":""} ${BRUN?"disabled":""} onchange="bAll(this.checked)"> تحديد الكل (${l.filter(bOK).length})</label><span>المحدد: ${n} · ${DA(l.filter(o=>BSEL.has(o.id)).reduce((a,o)=>a+o.total,0))}</span></div>
+ ${l.map(o=>{const r=BRES[o.id],on=BSEL.has(o.id);return`<div class="bc ${on?"on":""}" onclick="bPick(${o.id})"><span class="bx">${on?"✓":""}</span><span class="ois">${o.order_items.slice(0,2).map(i=>iImg(i)).join("")}</span><div class="fx"><b>#${o.order_number} · ${esc(o.customer_name)}</b><small>📍 ${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"}</small><small>${esc(itemsTxt(o))}</small>${r?`<div class="rs ${r.c}">${esc(r.m)}</div>`:""}</div><b style="white-space:nowrap">${DA(o.total)}</b></div>`}).join("")}
+ <div class="bbar" style="grid-column:1/-1"><button class="bt g" ${BRUN?"disabled":""} onclick="bulkTog()">رجوع</button><button class="bt" id="bgo" ${!n||BRUN?"disabled":""} onclick="bulkSend()">${BRUN?"⏳ جارٍ الإرسال…":`🚚 إرسال ${n} طلب لشركة التوصيل`}</button></div>`}
+function bPick(id){if(BRUN)return;const o=ORD.find(x=>x.id==id);if(!o||!bOK(o))return;BSEL.has(id)?BSEL.delete(id):BSEL.add(id);bulkList()}
+function bAll(v){BSEL=new Set(v?ORD.filter(bOK).map(o=>o.id):[]);bulkList()}
+async function bulkSend(){const ids=ORD.filter(o=>BSEL.has(o.id)&&bOK(o)).map(o=>o.id);if(!ids.length||BRUN)return;
+ if(!confirm(`إرسال ${ids.length} طلب لشركة التوصيل؟`))return;BRUN=true;let ok_=0,bad=0;
+ for(const id of ids){const o=ORD.find(x=>x.id==id);BRES[id]={c:"wt",m:"⏳ جارٍ…"};bulkList();
+  try{const p=await ECO("prepare",{order_id:id});
+   if(!p.ok)BRES[id]={c:"no",m:"❌ "+(p.message||"خطأ")};
+   else if(!p.suggested)BRES[id]={c:"wt",m:"⚠️ البلدية «"+o.commune+"» ما تعرفتش عند الشركة — افتح الطلب وابعثو وحدك"};
+   else{const d=p.defaults||{},r=await ECO("send",{order_id:id,commune:p.suggested,montant:+d.montant||o.total,produit:itemsTxt(o)||d.produit,remarque:d.remarque||"",stop_desk:!!d.stop_desk});
+    BRES[id]=r.ok?{c:"ok",m:"✅ "+(r.message||"تبعث")}:{c:"no",m:"❌ "+(r.message||"خطأ")}}}
+  catch(e){BRES[id]={c:"no",m:"❌ "+e.message}}
+  if(BRES[id].c=="ok"){ok_++;BSEL.delete(id)}else bad++;bulkList()}
+ BRUN=false;toast(`تبعث ${ok_} طلب ✅${bad?` · ${bad} يحتاجو مراجعة`:""}`);
+ const{data}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(OF.lim);if(data){ORD=data}R.orders(1)}
 function ordHead(){const D0=ORD.filter(oInDate),c=f=>D0.filter(f).length,t0=new Date();t0.setHours(0,0,0,0);
  const tiles=[["k1","new","🆕 جديدة",c(o=>o.status=="new")],["k2","call","📞 تنتظر الاتصال",c(o=>["confirming","preparing"].includes(o.status))],["k3","toship","🚚 مؤكدة للشحن",c(o=>o.status=="shipped"&&!(o.tracking_number&&o.ship_state=="sent"))],["k4","all","💰 مبيعات اليوم",DA(ORD.filter(o=>new Date(o.created_at)>=t0&&!FINAL.includes(o.status)).reduce((a,o)=>a+o.total,0))]];
  return`<div class="ost">${tiles.map(([k,f,n,v])=>`<button class="${k} ${OF.s==f&&f!="all"?"on":""}" onclick="OF.s='${f}';R.orders(1)"><b>${v}</b><span>${n}</span></button>`).join("")}</div>
  <div class="otb"><div class="osr"><i>🔍</i><input placeholder="بحث: اسم، هاتف، رقم طلب، بلدية…" value="${esc(OF.q)}" oninput="OF.q=this.value;ordList()"></div>
  <div class="oseg">${[["all","الكل"],["today","اليوم"],["7","7 أيام"]].map(([k,n])=>`<button class="${OF.d==k?"on":""}" onclick="OF.d='${k}';R.orders(1)">${n}</button>`).join("")}</div>
- <button class="bt s g" title="تحديث حالات الشحن من الشركة" onclick="shipRefresh()">🔄 الشحن</button></div>
- <div class="ofl"><button style="--sc:var(--b)" class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders(1)">الكل <em>${D0.length}</em></button>${Object.keys(ST).map(s=>`<button style="--sc:${SC[s]}" class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders(1)"><i></i>${ST[s]} <em>${c(o=>o.status==s)}</em></button>`).join("")}</div>`}
+ <button class="bt s ${OF.bulk?"":"g"}" onclick="bulkTog()">🚚 الشحن لشركة التوصيل</button>
+ <button class="bt s g" title="تحديث حالات الشحن من الشركة" onclick="shipRefresh()">🔄</button></div>
+ <div class="ofl" ${OF.bulk?'style="display:none"':""}><button style="--sc:var(--b)" class="${OF.s=="all"?"on":""}" onclick="OF.s='all';R.orders(1)">الكل <em>${D0.length}</em></button>${Object.keys(ST).map(s=>`<button style="--sc:${SC[s]}" class="${OF.s==s?"on":""}" onclick="OF.s='${s}';R.orders(1)"><i></i>${ST[s]} <em>${c(o=>o.status==s)}</em></button>`).join("")}</div>`}
 R.orders=async keep=>{
  if(!keep||!ORD.length){const{data,error}=await sb.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(OF.lim);if(error)throw error;ORD=data;await Promise.all([loadVImg(ORD),loadPS(ORD)])}
  const had=!!$("ol"),y=scrollY;main(`${ordHead()}<div id="ol"></div>${ORD.length>=OF.lim?`<button class="bt g" style="width:100%" onclick="OF.lim+=300;R.orders()">تحميل طلبات أقدم (آخر ${OF.lim} معروضة)</button>`:""}`);ordList();if(had)scrollTo(0,y)};
