@@ -38,7 +38,7 @@ async function enter(){
  const r=await sb.from("admins").select("user_id").eq("user_id",u.id);
  if(r.error){await sb.auth.signOut();return showLogin("خطأ في قاعدة البيانات: "+r.error.message)}
  if(!r.data||!r.data.length){await sb.auth.signOut();return showLogin("هذا الحساب ليس حساب إدارة")}
- await baseData();$("login").hidden=true;$("app").hidden=false;buildTabs();go("today");badges()}
+ await baseData();$("login").hidden=true;$("app").hidden=false;buildTabs();go("today");badges();setTimeout(autoShip,4000)}
 async function logout(){await sb.auth.signOut();showLogin()}
 async function baseData(){
  const[w,c]=await Promise.all([sb.from("wilayas").select("*").order("code"),sb.from("categories").select("*").order("position")]);
@@ -144,11 +144,19 @@ const shipVal=guard(async id=>{const ask=confirm("بعد المصادقة لا �
  const r=await ECO("validate",{order_id:id,ask_collection:true});toast(r.message);if(r.ok){closeM();await R.orders();ordM(id)}});
 const shipHist=guard(async id=>{$("shx").innerHTML='<p class="mu">جارٍ التحميل…</p>';const r=await ECO("history",{order_id:id});
  if(!r.ok){$("shx").innerHTML=`<div class="warn">${esc(r.message)}</div>`;return}
- $("shx").innerHTML=`<h4>سجل التتبع${r.station?" — "+esc(r.station):""}</h4><div class="tb">${(r.activity||[]).slice().reverse().map(a=>`<div><span>${esc(ecs(a.status))}${a.station?" · "+esc(a.station):""}</span><b dir="ltr" style="font-weight:400;font-size:12px">${esc(a.date||"")} ${esc(a.time||"")}</b></div>`).join("")||'<div class="mu">لا توجد أحداث بعد</div>'}</div>`;
+ $("shx").innerHTML=`<h4>سجل التتبع${r.station?" — "+esc(r.station):""}</h4><div class="tb">${(r.activity||[]).slice().reverse().map(a=>`<div><span>${esc(ecs(a.status))}${a.station?" · "+esc(a.station):""}</span><b dir="ltr" style="font-weight:400;font-size:12px">${esc(a.date||"")} ${esc(a.time||"")}</b></div>`).join("")||'<div class="mu">لا توجد أحداث بعد</div>'}</div>`;if(r.changed){toast(r.changed=="delivered"?"✅ الطلب تسلّم — الحالة تبدّلت لـ «تم التسليم»":"🔁 الطلب رجع — الحالة تبدّلت لـ «روتور»");const o=ORD.find(x=>x.id==id);if(o){o.status=r.changed;ordM(id)}badges()}
  const o=ORD.find(x=>x.id==id),l=(r.activity||[]).slice(-1)[0];if(o&&l)o.carrier_status=l.status;ordList()});
 const shipLogs=guard(async id=>{const{data,error}=await sb.from("shipment_logs").select("*").eq("order_id",id).order("created_at",{ascending:false}).limit(20);if(error)throw new Error(error.message.includes("shipment_logs")?"شغّل ملف SQL الخاص بالشحن أولًا":error.message);
  $("shx").innerHTML=`<h4>سجل الإرسال</h4><div class="tb">${data.map(l=>`<div><span>${l.ok?"✅":"❌"} ${esc({send:"إرسال",validate:"مصادقة"}[l.action]||l.action)}${l.message?" — "+esc(l.message):""}</span><b dir="ltr" style="font-weight:400;font-size:12px">${new Date(l.created_at).toLocaleString("fr-FR")}</b></div>`).join("")||'<div class="mu">لا توجد عمليات</div>'}</div>`});
-const shipRefresh=guard(async()=>{toast("جارٍ تحديث حالات الشحن…");const r=await ECO("refresh",{});toast(r.message||"تم");if(TAB=="orders")R.orders()});
+const shipRefresh=guard(async()=>{toast("جارٍ تحديث حالات الشحن…");const r=await ECO("refresh",{});toast(r.message||"تم");try{localStorage.setItem("hm_ship_t",Date.now())}catch(e){}afterShip(r)});
+function afterShip(r){if(!r||!r.ok)return;if(TAB=="orders"){ORD=[];R.orders()}else if(TAB=="today")go("today");if(r.delivered||r.returned)badges()}
+/* تحديث تلقائي من شركة التوصيل: كي تفتح الإدارة، ومن بعد كل 10 دقائق (والطلب اللي تسلّم يولي «تم التسليم» وحدو) */
+let SHIPT=null;
+async function autoShip(){clearTimeout(SHIPT);SHIPT=setTimeout(autoShip,10*60e3);if(document.hidden||BRUN)return;
+ let last=0;try{last=+localStorage.getItem("hm_ship_t")||0}catch(e){}if(Date.now()-last<9*60e3)return;
+ try{localStorage.setItem("hm_ship_t",Date.now())}catch(e){}
+ try{const r=await ECO("refresh",{});if(r&&r.ok&&(r.delivered||r.returned)){toast(`🚚 من شركة التوصيل:${r.delivered?` ✅ ${r.delivered} تسلّمت`:""}${r.returned?` · 🔁 ${r.returned} روتور`:""}`);if(!$("md").classList.contains("on"))afterShip(r);else badges()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&SHIPT)autoShip()});
 const shipCheck=guard(async()=>{$("ecs").innerHTML='<span class="mu">جارٍ الفحص…</span>';let r;try{r=await ECO("check")}catch(e){r={ok:false,message:e.message}}$("ecs").innerHTML=`<b class="${r.ok?"ok":"no"}">${esc(r.message)}</b>${r.base?` <small class="mu" dir="ltr">${esc(r.base)}</small>`:""}`});
 
 /* ---------- Orders ---------- */
