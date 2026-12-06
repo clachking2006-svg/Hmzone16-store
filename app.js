@@ -82,7 +82,7 @@ async function load(){
   D.cats=c.data||[];D.prods=p.data||[];D.wil=w.data||[];
   (s.data||[]).forEach(r=>D.set[r.key]=r.value);
   (x.data||[]).forEach(r=>D.txt[r.key]=r);
-  D.hero=hi&&!hi.error?(hi.data||[]):[];D.packItems=pk&&!pk.error?(pk.data||[]):[];pxInit();
+  D.hero=hi&&!hi.error?(hi.data||[]):[];D.packItems=pk&&!pk.error?(pk.data||[]):[];lpPrep();pxInit();
   welcomeSync();
   cart=cart.filter(i=>{const q=prod(i.pid);return q&&q.product_variants.some(v=>v.id==i.v)});save();
   loaded=true;
@@ -306,9 +306,17 @@ function lbZoom(e){const d=e.currentTarget,im=d.querySelector("img"),r=im.getBou
 let LP=null;
 const lpData=p=>{const d=p&&p.landing&&typeof p.landing=="object"?p.landing:{};return d};
 const lpLines=v=>Array.isArray(v)?v:String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
-function lpPieces(p){if(!p.is_pack)return[p];return (D.packItems||[]).filter(x=>x.pack_id==p.id).sort((a,b)=>a.position-b.position).map(x=>prod(x.product_id)).filter(Boolean)}
+/* صورة الواجهة: إذا حطيتها في الإدارة تظهر هي الأولى في المتجر. صور القطع تبقى في _all */
+function lpPrep(){D.prods.forEach(p=>{if(!p.landing_on||p._all)return;p._all=p.product_images;const cv=lpData(p).cover;
+ if(cv)p.product_images=[{url:cv,position:-1,color_name:null}];else{const a=p._all.filter(i=>!(i.part>0));p.product_images=a.length?a:p._all}})}
+function lpPieces(p){
+ if(p.is_pack&&(D.packItems||[]).some(x=>x.pack_id==p.id))return (D.packItems||[]).filter(x=>x.pack_id==p.id).sort((a,b)=>a.position-b.position).map(x=>prod(x.product_id)).filter(Boolean);
+ const P=Array.isArray(lpData(p).pieces)?lpData(p).pieces:[],all=p._all||p.product_images,ks=[...new Set(p.product_variants.map(v=>v.part||0))].sort((a,b)=>a-b);
+ if(ks.length<2)return[Object.assign({},p,{product_images:all,name:(P[0]&&P[0].name)||p.name})];
+ return ks.map(k=>({id:p.id,part:k,name:(P[k]&&P[k].name)||p.name,sale_price:(P[k]&&+P[k].price)||0,track_stock:p.track_stock,product_variants:p.product_variants.filter(v=>(v.part||0)==k),product_images:all.filter(i=>(i.part||0)==k)}))}
+const lpMulti=()=>LP&&LP.pcs.length>1;
 const lpCols=q=>colors(q);
-const lpImg=(q,c)=>{const a=imgs(q,c);return a.length?a[0].url:""};
+const lpImg=(q,c)=>{const e=q.product_images.filter(i=>c&&i.color_name==c).sort((x,y)=>x.position-y.position);if(e.length)return e[0].url;const a=imgs(q,c);return a.length?a[0].url:""};
 function lpFirstColor(q){const cs=lpCols(q);const i=cs.findIndex(c=>q.product_variants.some(v=>v.color_name==c[0]&&inSt(q,v)));return i<0?0:i}
 function openLP(p){
  const fresh=!LP||LP.p.id!=p.id;
@@ -320,7 +328,7 @@ const lpSrc=i=>{const q=LP.pcs[i],c=lpCols(q)[LP.st[i].c];return lpImg(q,c?c[0]:
 const lpCN=i=>{const c=lpCols(LP.pcs[i])[LP.st[i].c];return c?c[0]:""};
 function lpEnded(){const e=lpData(LP.p).end;return e&&new Date(e).getTime()<=Date.now()}
 function lpDraw(fresh){
- const p=LP.p,d=lpData(LP.p),n=LP.pcs.length,sum=LP.pcs.reduce((a,q)=>a+q.sale_price,0),pack=p.is_pack,old=pack?Math.max(sum,p.old_price||0):(p.old_price>p.sale_price?p.old_price:0);
+ const p=LP.p,d=lpData(LP.p),n=LP.pcs.length,sum=LP.pcs.reduce((a,q)=>a+q.sale_price,0),pack=LP.pcs.length>1,old=pack?Math.max(sum,p.old_price||0):(p.old_price>p.sale_price?p.old_price:0);
  const chips=lpLines(d.chips);if(!chips.length){if(old>p.sale_price)chips.push(t("save")+" "+m(old-p.sale_price));if(p.free_delivery_desk)chips.push("🏢 "+t("fd"));if(p.free_delivery_home)chips.push("🏠 "+t("fh"));chips.push("💵 "+t("u1"))}
  const trust=lpLines(d.trust).map(x=>x.split("|").map(y=>y.trim()));const TR=trust.length?trust:[[t("u1"),""],[t("trust2"),p.free_delivery_desk?t("fd"):""],[t("lpCall"),""]];
  const ic=['<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>','<path d="M1 5h13v11H1zM14 9h4l4 4v3h-8"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>','<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>','<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>','<path d="M12 2l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 9l6-1z"/>'];
@@ -357,7 +365,7 @@ function lpTabs(){const e=$("ltabs");if(!e)return;e.innerHTML=LP.pcs.map((q,i)=>
 function lpPiece(i,cls){const s=LP.st[i];return`<div class="l-pc ${cls||""}"><span class="l-ped"></span><div class="l-lay"><img src="${esc(lpSrc(i))}" alt="${esc(LP.pcs[i].name)}" id="lpimg">${s.s?`<span class="l-stamp">✓ ${esc(s.s)}</span>`:""}</div></div>`}
 function lpCtl(){const e=$("lctl");if(LP.done){e.innerHTML=`<button class="btn glow" onclick="pvBuy()">⚡ ${t("buyNow")} — ${m(LP.p.sale_price*LP.q)}</button><div class="l-nav"><button onclick="lpEdit()">✏️ ${t("lpEdit")}</button></div>`;return}
  const i=LP.cur,q=LP.pcs[i],s=LP.st[i],cn=lpCN(i),n=LP.pcs.length;
- e.innerHTML=`<h3>${esc(q.name)}${LP.p.is_pack?` <s>${m(q.sale_price)}</s>`:""}</h3>
+ e.innerHTML=`<h3>${esc(q.name)}${lpMulti()&&q.sale_price?` <s>${m(q.sale_price)}</s>`:""}</h3>
  <div class="l-cols">${lpCols(q).map((c,j)=>`<button class="orb_ ${j==s.c?"on":""}" style="--c:${esc(c[1])}" onclick="lpCol(${j},this)"><i></i>${esc(c[0])}</button>`).join("")}</div>
  <div class="l-szs" id="lszs">${sizes(q).map(z=>`<button class="sz ${s.s==z?"on":""}" ${inSt(q,vOf(q,cn,z))?"":"disabled"} onclick="lpSz('${esc(z)}')">${esc(z)}</button>`).join("")}</div>
  ${n>1?`<div class="l-nav">${i>0?`<button onclick="lpShow(${i-1},-1)">→ ${t("lpPrev")}</button>`:""}${i<n-1?`<button onclick="lpShow(${i+1},1)">${t("lpNext")} ←</button>`:LP.st.every(x=>x.s)?`<button onclick="lpAssemble()">${t("lpSee")} ✓</button>`:""}</div>`:""}`}
@@ -369,7 +377,7 @@ function lpTab(i){if(LP.done){LP.done=false;$("llane").innerHTML="";lpShow(i,0);
 function lpEdit(){LP.done=false;$("llane").innerHTML="";lpShow(0,0)}
 function lpAssemble(quiet){LP.done=true;const lane=$("llane");if(!lane)return;const old=lane.firstElementChild;if(old&&!quiet){old.classList.add("out");setTimeout(()=>old.remove(),560)}else lane.innerHTML="";
  const n=LP.pcs.length,cls=n==1?["b"]:n==2?["a","c"]:["a","b","c"];
- setTimeout(()=>{lane.insertAdjacentHTML("beforeend",`<div class="l-done"><div class="l-ready">${t("lpReady")} ✓<small>${LP.pcs.map((q,i)=>esc(q.name)+" "+esc(lpCN(i))+" "+esc(LP.st[i].s)).join(" · ")}</small></div><span class="l-ped" style="width:min(90vw,520px)"></span>
+ setTimeout(()=>{if(!LP||!lane.isConnected)return;lane.insertAdjacentHTML("beforeend",`<div class="l-done"><div class="l-ready">${t("lpReady")} ✓<small>${LP.pcs.map((q,i)=>esc(q.name)+" "+esc(lpCN(i))+" "+esc(LP.st[i].s)).join(" · ")}</small></div><span class="l-ped" style="width:min(90vw,520px)"></span>
   ${LP.pcs.slice(0,3).map((q,i)=>`<div class="l-g ${cls[i]}" style="width:${n==1?50:36}%"><img src="${esc(lpSrc(i))}" alt=""></div>`).join("")}</div>`);if(!quiet)lpBurst()},quiet?0:380);
  lpTabs();lpCtl();lpGlow();if(!quiet)px("AddToCart",{content_name:LP.p.name,content_ids:[String(LP.p.id)],value:LP.p.sale_price*LP.q,currency:"DZD"})}
 function lpCol(j,b){const i=LP.cur,s=LP.st[i];if(j==s.c)return;const lay=document.querySelector("#llane .l-pc:last-child .l-lay");s.c=j;
@@ -389,7 +397,8 @@ function lpSync(){if(!LP)return;const n=LP.st.filter(x=>x.s).length;
 function lpNeed(){const i=LP.st.findIndex(x=>!x.s);if(i<0)return false;toast(t("pick"));$("lstd").scrollIntoView({behavior:"smooth"});if(LP.done){LP.done=false;$("llane").innerHTML=""}lpShow(i,0);
  setTimeout(()=>document.querySelectorAll("#lszs .sz").forEach(b=>{b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")}),500);return true}
 function lpItems(){if(LP.st.some(x=>!x.s))return[];const vs=LP.pcs.map((q,i)=>vOf(q,lpCN(i),LP.st[i].s));if(vs.some(v=>!v))return[];
- return LP.p.is_pack?[{pack:LP.p.id,vs:vs.map(v=>v.id),q:LP.q}]:[{v:vs[0].id,pid:LP.p.id,q:LP.q}]}
+ if(LP.p.is_pack&&LP.pcs[0]&&LP.pcs[0].id!=LP.p.id)return[{pack:LP.p.id,vs:vs.map(v=>v.id),q:LP.q}];
+ return vs.length>1?[{lp:LP.p.id,vs:vs.map(v=>v.id),q:LP.q}]:[{v:vs[0].id,pid:LP.p.id,q:LP.q}]}
 let lpT=null;function lpCD(){clearTimeout(lpT);const d=LP&&lpData(LP.p);if(!d||!d.end||!$("lcd"))return;const ms=new Date(d.end).getTime()-Date.now();
  if(!(ms>0)){$("lcd").classList.add("end");$("lcdt").textContent=t("lpEnded");$("lcdu").innerHTML="";document.querySelectorAll("#pv .pbar .btn,#lctl .btn,#sb").forEach(b=>b.disabled=true);return}
  const u=[[Math.floor(ms/864e5),t("lpD")],[Math.floor(ms/36e5)%24,t("lpH")],[Math.floor(ms/6e4)%60,t("lpM")],[Math.floor(ms/1e3)%60,t("lpS")]],el=$("lcdu");
@@ -496,7 +505,7 @@ async function send(){
  if(!/^(0|\+?213)?[567]\d{8}$/.test(ph))return toast(t("badph"));
  busy=true;const b=$("sb");b.disabled=true;b.textContent=t("sending");
  const key=JSON.stringify(items)+"|"+ph+"|"+ck.w+"|"+ck.t;if(key!=ORDKEY){ORDKEY=key;ORDREF="hm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)}
- const args={p_ref:ORDREF,p_name:fv.name,p_phone:ph,p_wilaya:+ck.w,p_commune:fv.commune,p_address:fv.addr,p_delivery_type:ck.t,p_items:items.map(i=>i.pack?{pack_id:i.pack,variants:i.vs,qty:i.q}:{variant_id:i.v,qty:i.q}),p_phone2:fv.ph2||null,p_instagram:fv.ig||null,p_note:fv.note||null};
+ const args={p_ref:ORDREF,p_name:fv.name,p_phone:ph,p_wilaya:+ck.w,p_commune:fv.commune,p_address:fv.addr,p_delivery_type:ck.t,p_items:items.map(i=>i.lp?{lp_id:i.lp,variants:i.vs,qty:i.q}:i.pack?{pack_id:i.pack,variants:i.vs,qty:i.q}:{variant_id:i.v,qty:i.q}),p_phone2:fv.ph2||null,p_instagram:fv.ig||null,p_note:fv.note||null};
  let {data,error}=await sb.rpc("place_order",args);
  /* if the database was not updated yet (old place_order without p_ref), send the order the old way */
  if(error&&/PGRST202|p_ref|Could not find the function/i.test((error.code||"")+" "+(error.message||""))){delete args.p_ref;({data,error}=await sb.rpc("place_order",args))}
@@ -504,7 +513,7 @@ async function send(){
  if(error){const net=/Failed to fetch|NetworkError|Load failed|network/i.test(error.message||"");toast(net?t("netErr"):(error.message||t("err")));b.disabled=false;b.textContent=t("send");return}
  ORDREF=null;ORDKEY=null;
  trk.p=ph;
- px("Purchase",{value:ckSub(),currency:"DZD",content_ids:items.map(i=>String(i.pack||i.pid||i.v))});
+ px("Purchase",{value:ckSub(),currency:"DZD",content_ids:items.map(i=>String(i.lp||i.pack||i.pid||i.v))});
  if(CKM=="page"){PDONE=data;NQ=1;if(LP){LP.q=1}rck();$("pos").scrollIntoView({behavior:"smooth",block:"start"});load();return}
  done=data;cart=[];save();step=0;paint();draw()}
 
