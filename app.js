@@ -223,7 +223,13 @@ function pvDraw(fresh){
  <div class="pbar"><div><small>${esc(p.name)}</small><b>${m(p.sale_price*NQ)}</b></div><button class="btn glow" ${so_?"disabled":""} onclick="pvBuy()">⚡ ${t("buyNow")}</button></div>`;
  rck();
  galInit()}
-function pvCol(c){if(c==cur&&0)return;sel.col=c;sel.i=0;const av=sizes(cur).filter(z=>inSt(cur,vOf(cur,c,z)));sel.s=sel.s&&av.includes(sel.s)?sel.s:av.length==1?av[0]:null;pvDraw();const g=document.querySelector(".gal");g&&g.classList.add("sw_")}
+function pvCol(c){const st=gStyle(),w=document.querySelector("#gsw,#gshw"),ev=window.event,b=ev&&ev.target&&ev.target.closest&&ev.target.closest("button");
+ if(w&&c!=sel.col&&(st=="studio"||st=="show")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const a=imgs(cur,c);if(a.length){const r=w.getBoundingClientRect(),br=b?b.getBoundingClientRect():r,v=document.createElement("div");
+  v.className="grev"+(st=="show"?" ct":"");v.style.setProperty("--ox",((br.left+br.width/2-r.left)/r.width*100)+"%");v.innerHTML=`<img src="${esc(a[0].url)}" alt="">`;w.appendChild(v);
+  if(b){b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b))}requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("go")));
+  clearTimeout(pvCol.t);pvCol.t=setTimeout(()=>pvCol2(c),720);return}}
+ pvCol2(c)}
+function pvCol2(c){sel.col=c;sel.i=0;const av=sizes(cur).filter(z=>inSt(cur,vOf(cur,c,z)));sel.s=sel.s&&av.includes(sel.s)?sel.s:av.length==1?av[0]:null;pvDraw();const g=document.querySelector(".gal");g&&g.classList.add("sw_")}
 function pvQ(d){const v=sel.s?vOf(cur,sel.col,sel.s):null,mx=v?maxQ(cur,v):50;NQ=Math.max(1,Math.min(mx,NQ+d));if(NQ==mx&&d>0)toast(t("out"));pvDraw()}
 function pvRe(){if(!LP)pvDraw()}
 function pvBuyLP(){if(lpNeed())return;$("pos").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -231,8 +237,12 @@ function needSize(){if(sel.s)return false;toast(t("pick"));const e=$("szl");e&&e
 function pvAdd(){if(needSize())return;const v=vOf(cur,sel.col,sel.s);if(!inSt(cur,v))return;addV(v,false,NQ)}
 function pvBuy(){if(LP){pvBuyLP();return}if(needSize())return;$("pos").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const e=document.querySelector("#po input");e&&!e.value&&e.focus({preventScroll:true})},600)}
 /* ---------- product gallery: style chosen in admin (or per product) ---------- */
-const GSTY=["coverflow","slider","grid","stories","stack","float"];
-const gStyle=()=>{const s=(cur&&cur.gallery_style)||D.set.pv_style||"coverflow";return GSTY.includes(s)?s:"coverflow"};
+/* أشكال العرض: ستوديو (studio) و شوروم (show). أي قيمة قديمة تتحوّل لـ ستوديو */
+const GSTY=["studio","show"];
+const gStyle=()=>{const s=(cur&&cur.gallery_style)||D.set.pv_style||"studio";return GSTY.includes(s)?s:"studio"};
+let GSW=0;const gTap=()=>{if(Date.now()-GSW>350)lbOpen(sel.i)};
+const gAuto=()=>D.set.pv_autoplay!=="0"&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+const gSeg=n=>n>1?`<div class="gseg ${gAuto()?"au":""}">${Array.from({length:n},(_,k)=>`<i class="${k<sel.i?"dn":k==sel.i?"on":""}"><b></b></i>`).join("")}</div>`:"";
 const gAR=()=>({square:"1/1",tall:"3/4",portrait:"4/5"}[D.set.pv_frame]||"4/5");
 const gZoom=()=>D.set.pv_zoom!=="0";
 let GT=null,GRAF=0,GPAUSE=0;
@@ -246,6 +256,8 @@ function galH(p,a,old,so_){
  const hint=gZoom()&&n?`<p class="ghint">${t("zoomH")}</p>`:"";
  let h;
  if(!n)h=`<div class="tilt">${ph}${badges}</div>`;
+ else if(st=="studio")h=`<div class="gsw" id="gsw">${gSeg(n)}${a.map((x,i)=>`<div class="gly ${i==sel.i?"on":""}"><img src="${esc(x.url)}" alt="${esc(p.name)}" ${i?'loading="lazy"':'fetchpriority="high"'} onclick="gTap()" draggable="false"></div>`).join("")}${badges}${n>1?`<div class="gth grail">${a.map((x,i)=>`<button class="${i==sel.i?"on":""}" onclick="gGo(${i})" aria-label="${i+1}"><img src="${esc(x.url)}" alt="" loading="lazy"></button>`).join("")}</div><span class="gcn">${sel.i+1} / ${n}</span>`:""}</div>`;
+ else if(st=="show"){const u=esc((a[sel.i]||a[0]).url);h=`<div class="gshw" id="gshw"><span class="gped"></span><div class="grefl"><img src="${u}" alt=""></div><div class="gstg"><div class="git" id="git"><img src="${u}" alt="${esc(p.name)}" fetchpriority="high" onclick="gTap()" draggable="false"></div></div>${badges}${nav}</div>${dots}`}
  else if(st=="slider")h=`<div class="tilt" id="tilt"><div class="sl" id="sl" onscroll="gScroll()">${a.map((x,i)=>`<div class="sd"><div class="px">${im(x,i)}</div></div>`).join("")}</div><i class="shine"></i>${badges}${nav}</div>${dots}${thumbs}`;
  else if(st=="coverflow")h=`<div class="cvw">${badges}<div class="sl cf_" id="sl" onscroll="gScroll()">${a.map((x,i)=>`<div class="sd"><div class="cfi">${im(x,i)}<i class="rf"></i></div></div>`).join("")}</div>${nav}</div>${dots}`;
  else if(st=="grid")h=`<div class="gg">${badges}${a.map((x,i)=>`<div class="gi" style="--d:${i*90}ms">${im(x,i)}</div>`).join("")}</div>`;
@@ -257,10 +269,11 @@ function galInit(){
  clearInterval(GT);cancelAnimationFrame(GRAF);const st=gStyle(),a=cur?imgs(cur,sel.col):[];
  if(st=="slider"||st=="coverflow"){const s=$("sl");if(!s)return;if(sel.i)gCenter(s,sel.i,"auto");gFx();
   s.addEventListener("pointerdown",()=>GPAUSE=Date.now(),{passive:true});s.addEventListener("touchstart",()=>GPAUSE=Date.now(),{passive:true})}
+ if(st=="studio"||st=="show")gSwipe($(st=="studio"?"gsw":"gshw"));
  if(st=="grid"||st=="stories"){const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll(".gal .gi").forEach(g=>o.observe(g))}
  if(st=="stack")stkInit();
  if(st=="slider")tiltInit();
- if(D.set.pv_autoplay!=="0"&&a.length>1&&["slider","coverflow","stack","float"].includes(st)&&!matchMedia("(prefers-reduced-motion:reduce)").matches)
+ if(D.set.pv_autoplay!=="0"&&a.length>1&&["slider","coverflow","stack","float","studio","show"].includes(st)&&!matchMedia("(prefers-reduced-motion:reduce)").matches)
   GT=setInterval(()=>{if(!document.body.classList.contains("pvm")||document.hidden||Date.now()-GPAUSE<7000||!$("lb").hidden)return;gGo((sel.i+1)%a.length,1)},4200)}
 function gSet(i){const a=imgs(cur,sel.col);if(!a.length)return;i=(i+a.length)%a.length;sel.i=i;
  document.querySelectorAll(".gal .gdots i").forEach((d,k)=>d.classList.toggle("on",k==i));document.querySelectorAll(".gal .gth button").forEach((d,k)=>d.classList.toggle("on",k==i));
@@ -268,8 +281,16 @@ function gSet(i){const a=imgs(cur,sel.col);if(!a.length)return;i=(i+a.length)%a.
 function gGo(i,auto){if(!auto)GPAUSE=Date.now();const st=gStyle(),a=imgs(cur,sel.col);if(!a.length)return;i=(i+a.length)%a.length;
  if(st=="slider"||st=="coverflow"){const s=$("sl");if(s)gCenter(s,i,"smooth");return}
  if(st=="stack"){stkGo(i>sel.i||(i==0&&sel.i==a.length-1)?1:-1,i);return}
+ if(st=="studio"){if(i==sel.i)return;document.querySelectorAll("#gsw .gly").forEach((e,k)=>e.classList.toggle("on",k==i));gSet(i);const sg=document.querySelector("#gsw .gseg");if(sg)sg.outerHTML=gSeg(a.length);const c=document.querySelector("#gsw .gcn");if(c)c.textContent=(i+1)+" / "+a.length;return}
+ if(st=="show"){if(i==sel.i)return;const it=$("git");if(!it)return;const d=(i>sel.i?1:-1)*(document.dir=="rtl"?-1:1),im=it.querySelector("img"),rf=document.querySelector("#gshw .grefl img");gSet(i);
+  it.style.transform=`rotateY(${d*90}deg) translateZ(-60px)`;it.classList.add("out");
+  setTimeout(()=>{im.src=a[i].url;if(rf)rf.src=a[i].url;it.style.transition="none";it.style.transform=`rotateY(${-d*90}deg) translateZ(-60px)`;void it.offsetWidth;it.style.transition="";it.classList.remove("out");it.style.transform="none"},380);return}
  if(st=="float"){const f=$("flo");if(!f)return;const im=f.querySelector("img");f.classList.remove("swap");void f.offsetWidth;f.classList.add("swap");setTimeout(()=>{im.src=a[i].url},260);gSet(i);return}
  const g=document.querySelectorAll(".gal .gi")[i];g&&g.scrollIntoView({behavior:"smooth",block:"center"});gSet(i)}
+/* سحب الصورة بالصبع (ستوديو و شوروم) */
+function gSwipe(w){if(!w)return;let x0=null,y0=0;w.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;GPAUSE=Date.now()};
+ w.onpointerup=w.onpointercancel=e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)<45||Math.abs(dy)>Math.abs(dx))return;GSW=Date.now();
+  const n=imgs(cur,sel.col).length,st=dx<0?1:-1;gGo((sel.i+(document.dir=="rtl"?-st:st)+n)%n)}}
 /* center slide i (works in Arabic right-to-left and French left-to-right) */
 function gCenter(s,i,b){const c=s.querySelectorAll(".sd")[i];if(!c)return;const r=s.getBoundingClientRect(),q=c.getBoundingClientRect();s.scrollBy({left:(q.left+q.width/2)-(r.left+r.width/2),behavior:b})}
 function gScroll(){if(GRAF)return;GRAF=requestAnimationFrame(()=>{GRAF=0;gFx()})}

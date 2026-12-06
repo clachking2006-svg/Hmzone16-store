@@ -397,7 +397,7 @@ R.content=async()=>{
  <label class="fl">النص الصغير تحته<input value="${esc(SET.welcome_sub??"هذا بفضل الله")}" oninput="SET.welcome_sub=this.value"></label>
  <label class="fl">المدة (ثوانٍ)<input type="number" min="1" max="10" inputmode="numeric" value="${esc(SET.welcome_secs||3)}" oninput="SET.welcome_secs=this.value"></label>
  <h3>🖼️ عرض صور المنتج</h3><p class="mu" style="font-size:12px">الشكل الذي تظهر به الصور عندما يفتح الزبون منتجًا. يمكنك أيضًا اختيار شكل خاص لمنتج معيّن من استمارة المنتج.</p>
- <div class="gst">${GSOPT.map(([k,e,n,d])=>`<button class="${(SET.pv_style||"coverflow")==k?"on":""}" onclick="SET.pv_style='${k}';document.querySelectorAll('.gst button').forEach(b=>b.classList.toggle('on',b==this))"><span class="ge ge-${k}">${e}</span><b>${n}</b><small>${d}</small></button>`).join("")}</div>
+ <div class="gst">${GSOPT.map(([k,e,n,d])=>`<button class="${(GSOPT.some(o=>o[0]==SET.pv_style)?SET.pv_style:"studio")==k?"on":""}" onclick="SET.pv_style='${k}';document.querySelectorAll('.gst button').forEach(b=>b.classList.toggle('on',b==this))"><span class="ge ge-${k}">${e}</span><b>${n}</b><small>${d}</small></button>`).join("")}</div>
  <div class="g3"><label class="fl">شكل الإطار<select onchange="SET.pv_frame=this.value">${[["portrait","عمودي 4:5"],["tall","طويل 3:4"],["square","مربع 1:1"]].map(([k,n])=>`<option value="${k}" ${(SET.pv_frame||"portrait")==k?"selected":""}>${n}</option>`).join("")}</select></label>
  <label class="fl">خلفية الصفحة<select onchange="SET.pv_bg=this.value"><option value="dark" ${SET.pv_bg!="light"?"selected":""}>داكنة بلون المنتج</option><option value="light" ${SET.pv_bg=="light"?"selected":""}>فاتحة نظيفة</option></select></label></div>
  <label class="ck"><input type="checkbox" ${SET.pv_autoplay!=="0"?"checked":""} onchange="SET.pv_autoplay=this.checked?'1':'0'"> تحريك الصور تلقائيًا كل 4 ثوانٍ</label>
@@ -408,7 +408,7 @@ R.content=async()=>{
  <h3>🔔 إشعارات تيليغرام</h3><div class="fb" id="tgb"><p class="mu">جارٍ التحميل…</p></div>
  <h3>نصوص الصفحة الرئيسية</h3>${TK.map(([k,l])=>`<div class="fl"><b>${l}</b><textarea rows="2" placeholder="العربية" oninput="txc('${k}','ar',this.value)">${esc((TX[k]||{}).ar)}</textarea><textarea rows="2" dir="ltr" placeholder="Français" oninput="txc('${k}','fr',this.value)">${esc((TX[k]||{}).fr)}</textarea></div>`).join("")}
  <button class="bt" onclick="saveContent()">حفظ كل التغييرات</button><p class="mu" style="font-size:12px">أسماء التصنيفات وصورها من تبويب «التصنيفات».</p>`);tgLoad()};
-const GSOPT=[["coverflow","🎠","دوّارة 3D","الصور تدور بعمق، الوسطى كبيرة والجانبيات مائلة"],["slider","🖼️","سلايدر","صورة كبيرة تتحرك بانسيابية مع تأثير عمق"],["stack","🃏","كروت مكدّسة","الزبون يسحب الكرت فيظهر الذي تحته"],["float","🎈","طائرة","صور بدون خلفية تطفو بلطف (PNG)"],["grid","🧩","شبكة","كل الصور معًا كالمجلة، تظهر واحدة تلو الأخرى"],["stories","📜","عمودي","الصور تحت بعض وتكبر عند التمرير"]];
+const GSOPT=[["studio","🎬","ستوديو","الصورة تكبر بشوية وتتبدّل بانتقال ناعم، والصور الصغار على الجنب"],["show","💡","شوروم","القطعة فوق منصة مضوية وتدور كي تتبدّل — الأحسن بصور PNG بلا خلفية"]];
 /* ---------- Telegram notifications ---------- */
 async function tgLoad(){const b=$("tgb");if(!b)return;const{data,error}=await sb.rpc("admin_tg_status");
  if(error){b.innerHTML=`<p class="no" style="font-size:13px">${/admin_tg_status|function/i.test(error.message)?"شغّل ملف SQL «hmzone16_telegram.sql» أولًا":esc(error.message)}</p>`;return}

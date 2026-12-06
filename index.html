@@ -536,6 +536,43 @@ mark{background:color-mix(in srgb,var(--b) 25%,transparent);color:inherit;border
 .toast.on{opacity:1;transform:none}
 button[disabled]{opacity:.5}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.card,.rv,.fi,.hi{opacity:1;transform:none}}
+
+/* ===== عرض الصور: ستوديو + شوروم ===== */
+.gsw,.gshw{position:relative;aspect-ratio:var(--ar);border-radius:24px;overflow:hidden;background:#0a1120;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gsw .gly{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.gsw .gly.on{opacity:1;z-index:1}
+.gsw .gly img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);-webkit-user-drag:none}
+.gsw .gly.on img{animation:gkb 6.5s ease-out forwards}
+@keyframes gkb{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.gseg{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:4;direction:ltr}
+.gseg i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.gseg i b{display:block;height:100%;width:0;background:#fff}
+.gseg i.dn b,.gseg i.on b{width:100%}
+.gseg.au i.on b{width:0;animation:gfill 4.2s linear forwards}
+@keyframes gfill{to{width:100%}}
+.gth.grail{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);display:grid;gap:8px;z-index:4;padding:6px;border-radius:16px;background:rgba(0,0,0,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);max-height:86%;overflow-y:auto;overflow-x:hidden;justify-content:normal;margin:0}
+.gth.grail button{width:46px;height:58px;flex:none;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.55;transition:.25s;background:#111}
+.gth.grail button.on{border-color:#fff;opacity:1;transform:scale(1.06)}
+.gth.grail img{width:100%;height:100%;object-fit:cover}
+.gcn{position:absolute;bottom:12px;inset-inline-start:12px;z-index:4;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#fff;direction:ltr;unicode-bidi:isolate}
+.gshw{background:radial-gradient(70% 55% at 50% 38%,#1b4a8f 0%,#0b1a33 45%,#060a13 80%)}
+.gshw::before{content:"";position:absolute;left:50%;top:-10%;width:70%;height:75%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(159,208,255,.14) 180deg,transparent 200deg);filter:blur(6px);pointer-events:none}
+.gped{position:absolute;left:50%;bottom:8%;width:72%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(95,180,255,.42),rgba(30,144,255,.14) 60%,transparent);box-shadow:0 0 60px rgba(30,144,255,.28)}
+.gstg{position:absolute;inset:7% 9% 13%;perspective:1000px}
+.git{position:absolute;inset:0;display:grid;place-items:center;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .55s;transform-style:preserve-3d}
+.git.out{opacity:0}
+.git img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(0,0,0,.65));animation:gbob 4s ease-in-out infinite;-webkit-user-drag:none}
+@keyframes gbob{50%{transform:translateY(-8px)}}
+.grefl{position:absolute;left:16%;right:16%;bottom:0;height:15%;overflow:hidden;opacity:.18;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
+.grefl img{width:100%;transform:scaleY(-1);object-fit:contain;filter:blur(2px)}
+.grev{position:absolute;inset:0;z-index:5;clip-path:circle(0 at var(--ox,50%) 100%);transition:clip-path .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.grev.go{clip-path:circle(150% at var(--ox,50%) 100%)}
+.grev img{width:100%;height:100%;object-fit:cover}
+.grev.ct{background:radial-gradient(70% 55% at 50% 38%,#1b4a8f 0%,#0b1a33 45%,#060a13 80%)}
+.grev.ct img{object-fit:contain;padding:7% 9% 13%}
+.g-studio .tag,.g-show .tag,.g-studio .hrt,.g-show .hrt{z-index:4}
+.g-studio .tag,.g-studio .hrt{top:22px}
+@media (prefers-reduced-motion:reduce){.gsw .gly.on img,.git img{animation:none}}
 </style>
 </head>
 <body>
