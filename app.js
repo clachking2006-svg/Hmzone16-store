@@ -84,7 +84,7 @@ async function load(){
   D.cats=c.data||[];D.prods=p.data||[];D.wil=w.data||[];
   (s.data||[]).forEach(r=>D.set[r.key]=r.value);
   (x.data||[]).forEach(r=>D.txt[r.key]=r);
-  D.hero=hi&&!hi.error?(hi.data||[]):[];D.packItems=pk&&!pk.error?(pk.data||[]):[];lpPrep();pxInit();
+  D.hero=hi&&!hi.error?(hi.data||[]):[];neoInit();D.packItems=pk&&!pk.error?(pk.data||[]):[];lpPrep();pxInit();
   welcomeSync();
   cart=cart.filter(i=>{const q=prod(i.pid);return q&&q.product_variants.some(v=>v.id==i.v)});save();
   loaded=true;
@@ -543,6 +543,29 @@ async function send(){
  if(CKM=="page"){PDONE=data;NQ=1;if(LP){LP.q=1}rck();$("pos").scrollIntoView({behavior:"smooth",block:"start"});load();return}
  done=data;cart=[];save();step=0;paint();draw()}
 
+
+/* ---------- لافتة النيون في الواجهة (بلاصة المنتجات الطائرة) ---------- */
+let NZT=[];
+function neoInit(){const el=$("neo");if(!el||el.dataset.ok)return;el.dataset.ok=1;
+ const F=f=>`<text class="nz-t w" x="195" y="100" text-anchor="middle" font-size="88" stroke-width="3.2">HM</text><text class="nz-t b" x="180" y="176" text-anchor="middle" font-size="70" stroke-width="3">ZONE</text><text class="nz-t b" x="318" y="176" text-anchor="middle" font-size="38" stroke-width="2.6">16</text>`;
+ const S=st=>`<svg class="nz-ns" viewBox="0 0 390 330" preserveAspectRatio="xMidYMid meet" ${st||""} aria-hidden="true">${F()}</svg>`;
+ const rnd=Math.random;
+ el.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="nzgw" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="a"/><feGaussianBlur stdDeviation="7" result="b"/><feGaussianBlur stdDeviation="16" result="c"/><feFlood flood-color="#4aa8ff"/><feComposite in2="c" operator="in" result="cc"/><feMerge><feMergeNode in="cc"/><feMergeNode in="cc"/><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="nzgb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="a"/><feGaussianBlur stdDeviation="8" result="b"/><feGaussianBlur stdDeviation="18" result="c"/><feFlood flood-color="#1e90ff"/><feComposite in2="c" operator="in" result="cc"/><feFlood flood-color="#3aa0ff"/><feComposite in2="b" operator="in" result="bb"/><feMerge><feMergeNode in="cc"/><feMergeNode in="cc"/><feMergeNode in="bb"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+ <div class="nz-sky"></div><div class="nz-sp" id="nzsp"></div><div class="nz-p" id="nzmain">${S()}</div>
+ <div class="nz-eq" id="nzeq">${Array.from({length:17},(_,i)=>`<i style="--h:${8+Math.round(Math.abs(Math.sin(i*1.7))*22)}px;animation-delay:${-(i*.13)}s"></i>`).join("")}</div>
+ <div class="nz-wet"><div class="nz-p" id="nzwet">${S('style="position:absolute;left:0;top:-118px;width:100%;height:330px"')}</div></div>
+ <div class="nz-rain">${Array.from({length:34},()=>`<i style="left:${(rnd()*110).toFixed(1)}%;animation-duration:${(.5+rnd()*.5).toFixed(2)}s;animation-delay:${(-rnd()).toFixed(2)}s;opacity:${(.3+rnd()*.6).toFixed(2)}"></i>`).join("")}</div>`;
+ const T=[...$("nzmain").querySelectorAll(".nz-t")],W=[...$("nzwet").querySelectorAll(".nz-t")],later=(f,ms)=>NZT.push(setTimeout(f,ms));
+ const set=(i,on,off)=>{[T[i],W[i]].forEach(t=>{t.classList.toggle("on",on);t.classList.toggle("off",!!off)})};
+ const flick=(i,done)=>{const q=[60,70,40,120,50,200,60];let k=0,on=false;const f=()=>{on=!on;set(i,on);if(k<q.length)later(f,q[k++]);else{set(i,true);done&&done()}};f()};
+ const run=()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches){T.forEach((_,i)=>set(i,true));$("nzsp").classList.add("on");$("nzeq").classList.add("on");return}
+  T.forEach((_,i)=>later(()=>flick(i,()=>$("nzsp").classList.add("on")),300+i*600));later(()=>$("nzeq").classList.add("on"),2100);
+  const fault=()=>later(()=>{if(!document.hidden){set(2,true,1);later(()=>{set(2,true);later(()=>{set(2,true,1);later(()=>set(2,true),90)},70)},110)}fault()},2600+rnd()*3000);later(fault,3600)};
+ /* نبدا كي تبان الواجهة */
+ const go=()=>{const wl=$("wl");if(wl&&!wl.hidden){setTimeout(go,300);return}if(el.dataset.run)return;el.dataset.run=1;(document.fonts&&document.fonts.load?document.fonts.load('40px "Sedgwick Ave Display"',"HMZONE16").catch(()=>0):Promise.resolve()).then(()=>setTimeout(run,150))};
+ if("IntersectionObserver"in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.25});o.observe(el)}else go()}
 /* ---------- welcome screen: remember the admin settings for the next visit ---------- */
 function welcomeSync(){const s=D.set,c={on:s.welcome_on??"1",text:s.welcome_text??"",sub:s.welcome_sub??"",secs:s.welcome_secs??"3"};
  try{localStorage.setItem("hm_wl",JSON.stringify(c))}catch(e){}

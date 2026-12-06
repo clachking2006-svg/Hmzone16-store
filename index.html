@@ -9,6 +9,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&text=%EF%B7%BA" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&text=HMZONE16&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--b:#1e90ff;--bd:#0a5bd8;--bl:#5fb4ff;--ink:#0b1b33;--mute:#5d6f8c;--bg:#fff;--soft:#f2f7ff;--line:#dbe7fb;--card:#fff;--dk:#0b0f17;--dk2:#141a26;--r:18px;--sh:0 10px 30px -14px rgba(11,27,51,.28);--hh:64px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
@@ -539,6 +540,31 @@ button[disabled]{opacity:.5}
 
 
 .hpx{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;border:0!important;opacity:0!important;clip-path:inset(50%)!important;overflow:hidden!important;pointer-events:none}
+
+/* ===== لافتة النيون تحت «تسوق الآن» (مطر + نبض الموسيقى) ===== */
+.neo{position:relative;height:330px;max-width:560px;margin:18px auto -46px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.neo .nz-sky{position:absolute;inset:0;background:linear-gradient(transparent 0 62%,rgba(3,5,10,.75) 62%)}
+.neo .nz-ns{position:absolute;inset:0;width:100%;height:100%;direction:ltr;overflow:visible}
+.neo .nz-t{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.12;transition:opacity .08s;font-family:"Sedgwick Ave Display","Aref Ruqaa",cursive}
+.neo .nz-t.w{stroke:#fff}.neo .nz-t.b{stroke:#6cc0ff}
+.neo .nz-t.on{opacity:1}.neo .nz-t.w.on{filter:url(#nzgw)}.neo .nz-t.b.on{filter:url(#nzgb)}
+.neo .nz-t.off{opacity:.18!important;filter:none!important}
+.neo .nz-p .nz-t.b.on{animation:nzbr 3.2s ease-in-out infinite}
+@keyframes nzbr{50%{stroke:#b9e1ff}}
+.neo .nz-sp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 36%,rgba(30,144,255,.29),transparent 70%);opacity:0;transition:opacity .6s}.neo .nz-sp.on{opacity:1}
+.neo .nz-wet{position:absolute;left:0;right:0;top:62%;bottom:0;overflow:hidden;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.neo .nz-wet svg{transform:scaleY(-1);filter:blur(2.5px)}
+.neo .nz-wet::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(4,6,12,.33) 7px 9px);animation:nzrip 2s linear infinite}
+@keyframes nzrip{to{background-position:30px 0}}
+.neo .nz-rain{position:absolute;inset:0;pointer-events:none}
+.neo .nz-rain i{position:absolute;top:-30px;width:1px;height:26px;background:linear-gradient(transparent,rgba(159,198,255,.67));animation:nzfall linear infinite}
+@keyframes nzfall{to{transform:translate(-30px,380px)}}
+.neo .nz-eq{position:absolute;left:0;right:0;top:190px;height:30px;display:flex;justify-content:center;gap:5px;align-items:flex-end;direction:ltr;pointer-events:none}
+.neo .nz-eq i{width:6px;border-radius:3px;background:#1e90ff;box-shadow:0 0 10px #1e90ff;height:4px;opacity:0;transition:opacity .5s}
+.neo .nz-eq.on i{opacity:1;animation:nzeq 1s ease-in-out infinite alternate}
+@keyframes nzeq{from{height:6px}to{height:var(--h)}}
+
+@media (prefers-reduced-motion:reduce){.neo .nz-rain,.neo .nz-wet::after{display:none}.neo .nz-eq.on i{animation:none;height:var(--h)}}
 /* ===== ألوان المنتج (اسم + دائرة) و المقاس المختار ===== */
 .orbs{gap:10px}
 .orb2{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 16px 5px 6px;border-radius:99px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font-weight:800;font-size:15px;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
@@ -614,7 +640,8 @@ function hmSaw(t){return String(t).replace(/[&<>"]/g,function(x){return{"&":"&am
 <h1 id="h1"></h1><p id="hp"></p>
 <button class="btn" id="cta"></button>
 <div class="usp" id="usp"></div>
-<div class="feat" id="feat"></div>
+<div class="neo" id="neo" role="img" aria-label="HM_ZONE 16" onclick="navGo('shop')"></div>
+<div class="feat" id="feat" hidden></div>
 </section>
 
 <section class="sec rv" id="catsec">
