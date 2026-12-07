@@ -565,6 +565,15 @@ button[disabled]{opacity:.5}
 @keyframes nzeq{from{height:6px}to{height:var(--h)}}
 
 @media (prefers-reduced-motion:reduce){.neo .nz-rain,.neo .nz-wet::after{display:none}.neo .nz-eq.on i{animation:none;height:var(--h)}}
+
+/* ===== كود البرومو في الطلب ===== */
+.prm{display:flex;gap:8px;margin:10px 0 6px;align-items:stretch}
+.prm input{flex:1;margin:0!important;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.prm button{flex:none;padding:0 16px;border-radius:14px;border:1.5px solid var(--b);color:var(--b);background:transparent;font-weight:900;min-height:46px}
+.prm button:disabled{opacity:.6}
+.prm.on{justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;border:1.5px dashed #22c55e;background:rgba(34,197,94,.1);color:inherit}
+.prm.on button{border:0;color:inherit;min-height:32px;padding:0 8px;font-size:16px}
+.sum.dc span{color:#22c55e;font-weight:800}
 /* ===== ألوان المنتج (اسم + دائرة) و المقاس المختار ===== */
 .orbs{gap:10px}
 .orb2{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 16px 5px 6px;border-radius:99px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font-weight:800;font-size:15px;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}

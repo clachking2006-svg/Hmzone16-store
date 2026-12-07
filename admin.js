@@ -43,8 +43,8 @@ async function logout(){await sb.auth.signOut();showLogin()}
 async function baseData(){
  const[w,c]=await Promise.all([sb.from("wilayas").select("*").order("code"),sb.from("categories").select("*").order("position")]);
  WIL=w.data||[];WM={};WIL.forEach(x=>WM[x.code]=x);CATS=c.data||[]}
-const TABS=[["today","🏠 اليوم"],["dash","📊 المالية"],["orders","📦 الطلبات"],["products","👕 المنتجات"],["hero","🖼️ الواجهة"],["stock","🏷️ المخزون"],["expenses","💸 المصاريف"],["delivery","🚚 التوصيل"],["cats","🗂️ التصنيفات"],["content","✏️ النصوص"],["reports","📑 التقارير"]];
-const NGRP=[["البيع",["today","orders"]],["السلعة",["products","stock","hero"]],["المال",["dash","expenses","reports"]],["الإعدادات",["delivery","cats","content"]]];
+const TABS=[["today","🏠 اليوم"],["promo","🎟️ البرومو"],["dash","📊 المالية"],["orders","📦 الطلبات"],["products","👕 المنتجات"],["hero","🖼️ الواجهة"],["stock","🏷️ المخزون"],["expenses","💸 المصاريف"],["delivery","🚚 التوصيل"],["cats","🗂️ التصنيفات"],["content","✏️ النصوص"],["reports","📑 التقارير"]];
+const NGRP=[["البيع",["today","orders","promo"]],["السلعة",["products","stock","hero"]],["المال",["dash","expenses","reports"]],["الإعدادات",["delivery","cats","content"]]];
 const TL=k=>(TABS.find(t=>t[0]==k)||[k,k])[1];let NBADGE={};
 function buildTabs(){const nb=k=>NBADGE[k]?`<em>${NBADGE[k]}</em>`:"";
  $("tabs").innerHTML=NGRP.map(g=>`<div class="ngr">${g[0]}</div>`+g[1].map(k=>`<button data-t="${k}" onclick="go('${k}')">${TL(k)}${nb(k)}</button>`).join("")).join("");
@@ -210,7 +210,7 @@ function oItems(o){const grp=[],by={};(o.order_items||[]).forEach(i=>{const n=St
  if(k>0){const g=n.slice(0,k);if(!by[g]){by[g]={t:g,p:[],q:i.quantity};grp.push(by[g])}by[g].p.push(`<bdi>${esc(n.slice(k+3))}</bdi> ${z}`)}else grp.push({h:`<bdi>${esc(n)}</bdi> · ${z} <span class="mu">×${i.quantity}</span>`})});
  return grp.map(g=>g.h?`<div>${g.h}</div>`:`<div><b>📦 <bdi>${esc(g.t)}</bdi></b>${g.q>1?` <span class="mu">×${g.q}</span>`:""}: ${g.p.join(" + ")}</div>`).join("")}
 const oCard=o=>`<div class="oc2" style="--sc:${SC[o.status]||"#94a3b8"}" onclick="ordM(${o.id})"><div class="oh"><b>#${o.order_number}</b><span class="ot">${new Date(o.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><span class="sp_">${shipPill(o)}<span class="pill s-${o.status}">${ST[o.status]}</span></span></div>
- <div class="ob"><span class="ois">${o.order_items.slice(0,3).map(i=>iImg(i)).join("")}${o.order_items.length>3?`<span class="it more">+${o.order_items.length-3}</span>`:""}</span><div class="fx"><div class="onm">${esc(o.customer_name)} <span class="mu" dir="ltr" style="font-weight:700;font-size:13px">${esc(o.phone)}</span></div><div class="oloc">📍 ${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"}</div></div><div class="otl"><b>${DA(o.total)}</b><small>${o.order_items.reduce((a,i)=>a+i.quantity,0)} قطعة</small></div></div>
+ <div class="ob"><span class="ois">${o.order_items.slice(0,3).map(i=>iImg(i)).join("")}${o.order_items.length>3?`<span class="it more">+${o.order_items.length-3}</span>`:""}</span><div class="fx"><div class="onm">${esc(o.customer_name)} <span class="mu" dir="ltr" style="font-weight:700;font-size:13px">${esc(o.phone)}</span></div><div class="oloc">📍 ${esc((WM[o.wilaya_code]||{}).name_ar||"")} — ${esc(o.commune)} · ${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"}</div></div><div class="otl"><b>${DA(o.total)}</b><small>${o.order_items.reduce((a,i)=>a+i.quantity,0)} قطعة</small>${o.discount>0?`<small style="display:block;color:#16a34a;font-weight:800">🎟️ ${esc(o.promo_code||"")}</small>`:""}</div></div>
  <div class="oit">${oItems(o)}</div>${psBadges(o)}${oActs(o)}</div>`;
 /* ---------- سجل الزبون + القائمة السوداء ---------- */
 let PS={};const tail=p=>String(p||"").replace(/\D/g,"").slice(-9);
@@ -296,7 +296,7 @@ function ordM(id){
  <div class="tb"><div><span>الزبون</span><b>${esc(o.customer_name)}</b></div><div><span>الهاتف</span><b dir="ltr"><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <a href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a></b></div>${o.phone2?`<div><span>هاتف 2</span><b dir="ltr">${esc(o.phone2)}</b></div>`:""}${o.instagram?`<div><span>انستغرام</span><b dir="ltr">${esc(o.instagram)}</b></div>`:""}<div><span>الولاية / البلدية</span><b>${esc(w.name_ar||"")} / ${esc(o.commune)}</b></div><div><span>العنوان</span><b>${esc(o.address)}</b></div><div><span>التوصيل</span><b>${o.delivery_type=="desk"?"🏢 مكتب":"🏠 منزل"}</b></div></div>
  <h4>🛡️ سجل الزبون</h4>${psBox(o)}
  ${o.customer_note?`<div class="warn">📝 ملاحظة الزبون: ${esc(o.customer_note)}</div>`:""}
- <h4>المنتجات</h4><div class="tb">${o.order_items.map(i=>`<div class="oi">${iImg(i,"it big")}<span class="fx"><b>${esc(i.product_name)}</b><small>اللون: ${esc(i.color_name)} · المقاس: <b>${esc(i.size)}</b> · الكمية: ${i.quantity}</small></span><b>${DA(i.unit_price*i.quantity)}</b></div>`).join("")}<div><span>سعر التوصيل (للزبون)</span><b>${DA(o.delivery_price)}</b></div><div class="t"><span>المجموع</span><b>${DA(o.total)}</b></div><div><span>تكلفة المنتجات</span><b>${DA(o.products_cost)}</b></div><div><span>تكلفة التوصيل (للشركة)</span><b>${DA(o.delivery_cost)}</b></div></div>
+ <h4>المنتجات</h4><div class="tb">${o.order_items.map(i=>`<div class="oi">${iImg(i,"it big")}<span class="fx"><b>${esc(i.product_name)}</b><small>اللون: ${esc(i.color_name)} · المقاس: <b>${esc(i.size)}</b> · الكمية: ${i.quantity}</small></span><b>${DA(i.unit_price*i.quantity)}</b></div>`).join("")}${o.discount>0?`<div><span>🎟️ برومو <b dir="ltr">${esc(o.promo_code||"")}</b></span><b style="color:#16a34a">-${DA(o.discount)}</b></div>`:""}<div><span>سعر التوصيل (للزبون)</span><b>${DA(o.delivery_price)}</b></div><div class="t"><span>المجموع</span><b>${DA(o.total)}</b></div><div><span>تكلفة المنتجات</span><b>${DA(o.products_cost)}</b></div><div><span>تكلفة التوصيل (للشركة)</span><b>${DA(o.delivery_cost)}</b></div></div>
  <h4>الحالة</h4><div class="chips">${Object.keys(ST).map(s=>`<button class="sc s-${s} ${o.status==s?"on":""}" ${final||o.status==s?"disabled":""} onclick="setSt(${o.id},'${s}')">${ST[s]}</button>`).join("")}</div>${final?'<p class="mu" style="font-size:12px">الحالة نهائية (المخزون أُعيد تلقائيًا).</p>':""}
  <h4>🚚 الشحن — شركة التوصيل</h4><div id="shp">${shipH(o)}</div>
  <label class="fl">رقم التتبع${o.ship_state=="sent"?" (من شركة التوصيل)":""}<input id="tn" value="${esc(o.tracking_number)}" ${o.ship_state=="sent"?"readonly":""}></label><label class="fl">ملاحظاتي الداخلية<textarea id="on">${esc(o.notes)}</textarea></label>
@@ -763,4 +763,55 @@ function pqDraw(){const L=PRODS.filter(p=>PQF=="all"||(PQF=="low"?pqLow(p):!p.is
   <div class="pc"><input class="pr_" type="number" inputmode="numeric" value="${p.sale_price}" aria-label="السعر" onchange="pqPrice(${p.id},this)"><button class="tgl ${p.is_active?"":"off"}" title="${p.is_active?"ظاهر":"مخفي"}" onclick="pqVis(${p.id})"></button></div></div>`}).join("")||'<p class="mu" style="text-align:center;padding:24px">ما كاين والو هنا</p>'}</div>`)}
 const pqPrice=guard(async(id,el)=>{const v=Math.round(+el.value);if(!(v>0)){toast("السعر غير صحيح");return}const{error}=await sb.from("products").update({sale_price:v}).eq("id",id);if(error)throw error;const p=PRODS.find(x=>x.id==id);if(p)p.sale_price=v;toast("✓ السعر تحفظ: "+v.toLocaleString("fr-FR")+" دج")});
 const pqVis=guard(async id=>{const p=PRODS.find(x=>x.id==id);const v=!p.is_active;const{error}=await sb.from("products").update({is_active:v}).eq("id",id);if(error)throw error;p.is_active=v;toast(v?"✓ المنتج ظاهر":"✓ المنتج مخفي");pqDraw()});
+
+/* ---------- 🎟️ أكواد البرومو ---------- */
+let PROMOS=[];
+const prSt=p=>{const n=Date.now();return !p.is_active?["⏸ موقّف","#6b7280"]:n<new Date(p.starts_at)?["🕒 مجدول","#d97706"]:n>=new Date(p.ends_at)?["⌛ انتهى","#dc2626"]:p.max_uses&&p.used>=p.max_uses?["🔒 كمل العدد","#7c3aed"]:["✅ نشط","#16a34a"]};
+const fdt=d=>new Date(d).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+R.promo=async()=>{
+ const[a,b]=await Promise.all([sb.from("promo_codes").select("*").order("created_at",{ascending:false}),sb.from("orders").select("promo_code,discount,status").not("promo_code","is",null).limit(5000)]);
+ if(a.error)throw new Error(/promo_codes|relation|schema/i.test(a.error.message)?"شغّل ملف hmzone16_promo.sql في Supabase أولًا":a.error.message);
+ PROMOS=a.data||[];const S={};(b.data||[]).forEach(o=>{const k=String(o.promo_code).toUpperCase();S[k]=S[k]||{n:0,d:0};if(!["cancelled","store_cancelled"].includes(o.status)){S[k].n++;S[k].d+=o.discount||0}});
+ main(`<div class="r1" style="margin-bottom:8px"><b class="fx" style="font-size:18px">🎟️ أكواد البرومو</b><button class="bt" onclick="promoM()">+ كود جديد</button></div>
+ <p class="mu" style="font-size:13px;margin:0 0 12px">الزبون يكتب الكود في خانة «كود البرومو» كي يطلب، والنسبة تنقص من <b>سعر المنتجات</b> (التوصيل ما يتمسّش). الكود يخدم غير بين وقت البداية والنهاية.</p>
+ ${PROMOS.length?`<div class="prl">${PROMOS.map(p=>{const[t,c]=prSt(p),u=S[p.code.toUpperCase()]||{n:0,d:0};return`<div class="prc" style="--c:${c}">
+  <div class="r1"><b class="pcode" dir="ltr">${esc(p.code)}</b><span class="ppct" dir="ltr">-${p.percent}%</span><span class="pill" style="background:${c}1f;color:${c};margin-inline-start:auto">${t}</span></div>
+  <div class="pdt">🟢 من <b dir="ltr">${fdt(p.starts_at)}</b><br>🔴 إلى <b dir="ltr">${fdt(p.ends_at)}</b></div>
+  <div class="pst"><span>استعمل <b>${p.used}</b>${p.max_uses?` / ${p.max_uses}`:" / ∞"}</span><span>طلبات <b>${u.n}</b></span><span>مجموع التخفيض <b>${DA(u.d)}</b></span></div>
+  <div class="oa" style="margin-top:8px"><button onclick="promoM(${p.id})">✏️ تعديل</button><button onclick="promoTog(${p.id})">${p.is_active?"⏸ توقيف":"▶ تشغيل"}</button><button onclick="promoCopy('${esc(p.code)}')">📋 نسخ</button><button class="cx_" onclick="promoDel(${p.id})">🗑️</button></div></div>`}).join("")}</div>`:`<div class="oemp"><b>🎟️</b>ما كاين حتى كود. اضغط «+ كود جديد».</div>`}`)};
+if(!document.getElementById("pcss"))document.head.insertAdjacentHTML("beforeend",`<style id="pcss">
+.prl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.prc{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}.prc::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c)}
+.pcode{font-size:20px;letter-spacing:1.5px;font-weight:900;background:var(--soft);border:1.5px dashed var(--line);border-radius:10px;padding:2px 10px}
+.ppct{font-size:18px;font-weight:900;color:#16a34a}
+.pdt{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.7}.pdt b{color:var(--ink)}
+.pst{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:6px}.pst b{color:var(--ink)}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.qk button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);font-weight:800;font-size:13px}.qk button.on{background:var(--b);color:#fff;border-color:var(--b)}
+</style>`);
+let PF=null;
+function promoM(id){const p=PROMOS.find(x=>x.id==id),now=new Date(),wk=new Date(Date.now()+7*864e5);
+ PF=p?{id:p.id,code:p.code,pct:p.percent,st:isoLocal(p.starts_at),en:isoLocal(p.ends_at),max:p.max_uses||"",on:p.is_active}:{code:"",pct:10,st:isoLocal(now.toISOString()),en:isoLocal(wk.toISOString()),max:"",on:true};pfDraw()}
+function pfDraw(){const f=PF;openM(`<h3>${f.id?"تعديل الكود":"كود برومو جديد"}</h3>
+ <label class="fl">الكود (حروف لاتينية وأرقام، مثال: HM10)<input id="pfc" dir="ltr" maxlength="20" value="${esc(f.code)}" style="text-transform:uppercase;font-weight:900;letter-spacing:1.5px" oninput="PF.code=this.value.toUpperCase().replace(/[^A-Z0-9_-]/g,'');this.value=PF.code"></label>
+ <label class="fl">نسبة التخفيض (%)<input type="number" inputmode="numeric" min="1" max="90" value="${f.pct}" oninput="PF.pct=+this.value"></label>
+ <div class="qk">${[5,10,15,20,25,30].map(v=>`<button class="${f.pct==v?"on":""}" onclick="PF.pct=${v};pfDraw()">${v}%</button>`).join("")}</div>
+ <label class="fl">🟢 يبدا من<input type="datetime-local" value="${esc(f.st)}" oninput="PF.st=this.value"></label>
+ <label class="fl">🔴 يخلص في<input type="datetime-local" value="${esc(f.en)}" oninput="PF.en=this.value"></label>
+ <div class="qk"><span class="mu" style="font-size:13px;align-self:center">المدة:</span>${[["24 ساعة",1],["3 أيام",3],["أسبوع",7],["شهر",30]].map(([n,d])=>`<button onclick="pfDur(${d})">${n}</button>`).join("")}</div>
+ <label class="fl">أقصى عدد استعمالات (فارغ = بلا حد)<input type="number" inputmode="numeric" min="1" value="${esc(f.max)}" placeholder="∞" oninput="PF.max=this.value"></label>
+ <label class="ck"><input type="checkbox" ${f.on?"checked":""} onchange="PF.on=this.checked"> مفعّل</label>
+ <button class="bt" id="pfs" style="width:100%;margin-top:10px" onclick="promoSave()">💾 حفظ</button>`)}
+function pfDur(d){const s=new Date(PF.st||Date.now());PF.en=isoLocal(new Date(s.getTime()+d*864e5).toISOString());pfDraw()}
+const promoSave=guard(async()=>{const f=PF,code=String(f.code||"").trim().toUpperCase();
+ if(!/^[A-Z0-9_-]{3,20}$/.test(code))return toast("الكود: من 3 لـ 20 حرف لاتيني ولا رقم");
+ if(!(f.pct>=1&&f.pct<=90))return toast("النسبة لازم تكون بين 1 و 90");
+ const st=new Date(f.st),en=new Date(f.en);if(isNaN(st)||isNaN(en))return toast("حدد وقت البداية والنهاية");if(en<=st)return toast("وقت النهاية لازم يكون بعد البداية");
+ const max=f.max===""||f.max==null?null:Math.round(+f.max);if(max!==null&&!(max>0))return toast("عدد الاستعمالات غير صحيح");
+ const row={code,percent:Math.round(f.pct),starts_at:st.toISOString(),ends_at:en.toISOString(),max_uses:max,is_active:!!f.on};
+ const r=f.id?await sb.from("promo_codes").update(row).eq("id",f.id):await sb.from("promo_codes").insert(row);
+ if(r.error)throw new Error(r.error.code=="23505"?"هذا الكود موجود من قبل":r.error.message);
+ toast("تم حفظ الكود ✅");closeM();R.promo()});
+const promoTog=guard(async id=>{const p=PROMOS.find(x=>x.id==id);const r=await sb.from("promo_codes").update({is_active:!p.is_active}).eq("id",id);if(r.error)throw r.error;toast(p.is_active?"⏸ الكود توقف":"▶ الكود يخدم");R.promo()});
+const promoDel=guard(async id=>{const p=PROMOS.find(x=>x.id==id);if(!confirm("حذف الكود "+p.code+"؟ الطلبات القديمة تبقى كيما هي."))return;const r=await sb.from("promo_codes").delete().eq("id",id);if(r.error)throw r.error;toast("تم الحذف");R.promo()});
+function promoCopy(c){try{navigator.clipboard.writeText(c);toast("📋 تم نسخ "+c)}catch(e){toast(c)}}
 boot();
