@@ -8,12 +8,12 @@ ar:{h1:"ملابس *Streetwear*\nصنعناها في الجزائر",hp:"تصا�
  m_home:"الرئيسية",m_shop:"المتجر",m_fav:"المفضلة",m_track:"تتبع طلبك",m_contact:"تواصل معنا",srch:"ابحث عن منتجات…",cth:"تسوّق حسب التصنيف",noRes:"لا توجد نتائج",favE:"لم تضف أي منتج إلى المفضلة بعد",favA:"أضيف إلى المفضلة ❤️",favR:"أزيل من المفضلة",details:"التفاصيل",addS:"أضف",added:"أضيف إلى السلة ✅",
  trT:"تتبع طلبك",trN:"رقم الطلب",trP:"رقم الهاتف المستعمل في الطلب",trB:"تتبّع",trNo:"لم نجد طلبًا بهذا الرقم وهذا الهاتف",trErr:"خدمة التتبع غير متاحة حاليًا",trk:"رقم الشحنة",ordOn:"بتاريخ",
  s_new:"تم استلام الطلب",s_confirming:"قيد التأكيد",s_preparing:"قيد التحضير",s_shipped:"تم تأكيد طلبك ✅",s_store_cancelled:"ملغى",s_delivered:"تم التسليم",s_cancelled:"ملغى",s_returned:"مرتجع",
- ctT:"تواصل معنا",ctPh:"اتصل بنا",ctWa:"راسلنا على واتساب",ctIg:"تابعنا على انستغرام",ctS:"نرد عليك في أقرب وقت",pickCs:"ابحث عن البلدية…",badC:"اختر البلدية من القائمة",results:"نتيجة",lpCall:"نتصلو بيك للتأكيد",lpBuild:"اختار تاعك",lpEnds:"العرض ينتهي بعد",lpStudio:"ركّب الـ Pack تاعك",lpChoose:"اختار اللون والمقاس",lpStudioS:"اختار اللون والمقاس لكل قطعة، ولا اسحب الصورة.",lpWhy:"علاش هذا العرض أحسن؟",lpPrice:"السعر",lpBefore:"السعر العادي",lpDeskD:"التوصيل للمكتب",lpHomeD:"التوصيل للمنزل",lpPackP:"سعر الـ Pack",lpPriceNow:"السعر دُرك",lpWin:"تربح",lpDeskFee:"ثمن التوصيل للمكتب",lpTrust:"شري وانت مرتاح",lpQty:"الكمية",lpPick:"اختار",lpEdit:"بدّل اختيار",lpPrev:"السابقة",lpNext:"التالية",lpSee:"شوف الاختيار",lpReady:"اختيارك جاهز",lpReadyN:"قطع جاهزة",lpEnded:"انتهى العرض",lpD:"يوم",lpH:"ساعة",lpM:"دقيقة",lpS:"ثانية",prPh:"كود البرومو (اختياري)",prBtn:"تطبيق",prOk:"تخفيض",prDisc:"التخفيض",prBad:"الكود غير صحيح",slow:"لحظة… تأكد من معلوماتك وأعد الضغط على تأكيد الطلب",netErr:"لا يوجد اتصال بالإنترنت. أعد الضغط على تأكيد الطلب — لن يتكرر طلبك.",swipeH:"اسحب الصورة لتشاهد التالية",zoomH:"اضغط على الصورة لتكبيرها",save:"وفّر",sizeG:"دليل المقاسات",buyNow:"اطلب الآن",trust2:"توصيل 58 ولاية",trust3:"توصيل سريع",descT:"تفاصيل المنتج",orderT:"اطلب الآن — الدفع عند الاستلام",orderS:"املأ معلوماتك وسنتصل بك لتأكيد الطلب",relT:"قد يعجبك أيضًا",again:"طلب آخر"},
+ ctT:"تواصل معنا",ctPh:"اتصل بنا",ctWa:"راسلنا على واتساب",ctIg:"تابعنا على انستغرام",ctS:"نرد عليك في أقرب وقت",pickCs:"ابحث عن البلدية…",badC:"اختر البلدية من القائمة",results:"نتيجة",lpCall:"نتصلو بيك للتأكيد",lpBuild:"اختار تاعك",lpEnds:"العرض ينتهي بعد",lpStudio:"ركّب الـ Pack تاعك",lpChoose:"اختار اللون والمقاس",lpStudioS:"اختار اللون والمقاس لكل قطعة، ولا اسحب الصورة.",lpWhy:"علاش هذا العرض أحسن؟",lpPrice:"السعر",lpBefore:"السعر العادي",lpDeskD:"التوصيل للمكتب",lpHomeD:"التوصيل للمنزل",lpPackP:"سعر الـ Pack",lpPriceNow:"السعر دُرك",lpWin:"تربح",lpDeskFee:"ثمن التوصيل للمكتب",lpTrust:"شري وانت مرتاح",lpQty:"الكمية",lpPick:"اختار",lpEdit:"بدّل اختيار",lpPrev:"السابقة",lpNext:"التالية",lpSee:"شوف الاختيار",lpReady:"اختيارك جاهز",lpReadyN:"قطع جاهزة",lpEnded:"انتهى العرض",lpD:"يوم",lpH:"ساعة",lpM:"دقيقة",lpS:"ثانية",rvRoll:"نشوفو حظك…",rvYour:"التخفيض تاعك",rvGo:"كمّل الطلب ←",rvLock:"التخفيض مربوط بهذا الهاتف وبرقمك، ما يتبدّلش",rvKept:"هذا هو التخفيض تاعك، محفوظ من قبل 🔒",rv3:"🔥 جاكبوت! تخفيض خرافي، مبروك!",rv2:"🤩 مبروك! تخفيض قوي",rv1:"🎉 مبروك! ربحت تخفيض",rvSave:"توفّر على طلبك",rvPhone:"هذا الرقم عندو تخفيض محفوظ: -{p}%. شوف المجموع وأعد الضغط على تأكيد",pbSoon:"⏳ البرومو يبدا بعد",pbLive:"🔥 البرومو شغّال! يخلص بعد",pbRnd:"🎲 تخفيض عشوائي من -{a}% حتى -{b}% — حظك يقرر!",pbFix:"🎁 تخفيض -{a}% على طلبك",pb_d:"يوم",pb_h:"ساعة",pb_m:"دقيقة",pb_s:"ثانية",prPh:"كود البرومو (اختياري)",prBtn:"تطبيق",prOk:"تخفيض",prDisc:"التخفيض",prBad:"الكود غير صحيح",slow:"لحظة… تأكد من معلوماتك وأعد الضغط على تأكيد الطلب",netErr:"لا يوجد اتصال بالإنترنت. أعد الضغط على تأكيد الطلب — لن يتكرر طلبك.",swipeH:"اسحب الصورة لتشاهد التالية",zoomH:"اضغط على الصورة لتكبيرها",save:"وفّر",sizeG:"دليل المقاسات",buyNow:"اطلب الآن",trust2:"توصيل 58 ولاية",trust3:"توصيل سريع",descT:"تفاصيل المنتج",orderT:"اطلب الآن — الدفع عند الاستلام",orderS:"املأ معلوماتك وسنتصل بك لتأكيد الطلب",relT:"قد يعجبك أيضًا",again:"طلب آخر"},
 fr:{h1:"Streetwear\n*fait en Algérie*",hp:"Des pièces audacieuses, livraison dans 58 wilayas",cta:"Acheter",u1:"Paiement à la livraison",u2:"Livraison partout",u3:"Fabrication locale",h2:"Nouveautés",ft:"HM_ZONE 16 — Streetwear fait en Algérie",all:"Tout",prod:"produits",col:"Couleur",size:"Taille",add:"Ajouter au panier",inS:"En stock",out:"Rupture de stock",pick:"Choisir la taille",left:"Derniers",sold:"Épuisé",cart:"Panier",empty:"Panier vide",order:"Commander",name:"Nom complet",ph:"Téléphone",ph2:"Téléphone 2 (optionnel)",wil:"Wilaya",com:"Commune",addr:"Adresse complète",ig:"Compte Instagram (optionnel)",note:"Note pour la commande (optionnel)",home:"À domicile",desk:"Stop desk",sub:"Articles",dl:"Livraison",tot:"Total",free:"Gratuite",send:"Confirmer (paiement à la livraison)",sending:"Envoi…",back:"Retour",pickW:"Choisir la wilaya",pickC:"Choisir la commune",hasD:"Bureau dispo",cur:"DA",fd:"Livraison gratuite au bureau",fh:"Livraison gratuite à domicile",req:"Remplissez tous les champs obligatoires",badph:"Numéro de téléphone invalide",okT:"Commande reçue ✅",okP:"Numéro de commande",okS:"Nous vous appellerons bientôt pour confirmer. Paiement à la livraison.",wa:"Contacter sur WhatsApp",nodesk:"Aucun bureau de livraison dans cette wilaya pour le moment",err:"Impossible de charger la boutique, réessayez plus tard",none:"Aucun produit dans cette catégorie",loading:"Chargement…",close:"Fermer",
  m_home:"Accueil",m_shop:"Boutique",m_fav:"Favoris",m_track:"Suivre ma commande",m_contact:"Contact",srch:"Rechercher des produits…",cth:"Acheter par catégorie",noRes:"Aucun résultat",favE:"Aucun produit en favori pour l'instant",favA:"Ajouté aux favoris ❤️",favR:"Retiré des favoris",details:"Détails",addS:"Ajouter",added:"Ajouté au panier ✅",
  trT:"Suivre ma commande",trN:"Numéro de commande",trP:"Téléphone utilisé pour la commande",trB:"Suivre",trNo:"Aucune commande trouvée avec ce numéro et ce téléphone",trErr:"Le suivi n'est pas disponible pour le moment",trk:"N° de suivi",ordOn:"le",
  s_new:"Commande reçue",s_confirming:"En confirmation",s_preparing:"En préparation",s_shipped:"Commande confirmée ✅",s_store_cancelled:"Annulée",s_delivered:"Livrée",s_cancelled:"Annulée",s_returned:"Retournée",
- ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)",lpCall:"Appel de confirmation",lpBuild:"Composer le mien",lpEnds:"L'offre se termine dans",lpStudio:"Composez votre pack",lpChoose:"Couleur et taille",lpStudioS:"Choisissez la couleur et la taille de chaque pièce, ou glissez l'image.",lpWhy:"Pourquoi cette offre ?",lpPrice:"Prix",lpBefore:"Prix normal",lpDeskD:"Livraison au bureau",lpHomeD:"Livraison à domicile",lpPackP:"Prix du pack",lpPriceNow:"Prix actuel",lpWin:"Vous gagnez",lpDeskFee:"les frais de livraison au bureau",lpTrust:"Achetez en toute confiance",lpQty:"Quantité",lpPick:"Choisir",lpEdit:"Modifier",lpPrev:"Précédente",lpNext:"Suivante",lpSee:"Voir ma sélection",lpReady:"Votre sélection est prête",lpReadyN:"pièces prêtes",lpEnded:"Offre terminée",lpD:"jours",lpH:"heures",lpM:"min",lpS:"sec",prPh:"Code promo (facultatif)",prBtn:"Appliquer",prOk:"Réduction",prDisc:"Réduction",prBad:"Code invalide",slow:"Un instant… vérifiez vos infos et appuyez à nouveau sur confirmer",netErr:"Pas de connexion. Réessayez — votre commande ne sera pas dupliquée.",swipeH:"Glissez pour voir la suivante",zoomH:"Touchez l'image pour zoomer",save:"Économisez",sizeG:"Guide des tailles",buyNow:"Commander",trust2:"Livraison 58 wilayas",trust3:"Livraison rapide",descT:"Détails du produit",orderT:"Commander — paiement à la livraison",orderS:"Remplissez vos infos, nous vous appellerons pour confirmer",relT:"Vous aimerez aussi",again:"Nouvelle commande"}};
+ ctT:"Contactez-nous",ctPh:"Appelez-nous",ctWa:"Écrivez-nous sur WhatsApp",ctIg:"Suivez-nous sur Instagram",ctS:"Nous répondons au plus vite",pickCs:"Rechercher la commune…",badC:"Choisissez la commune dans la liste",results:"résultat(s)",lpCall:"Appel de confirmation",lpBuild:"Composer le mien",lpEnds:"L'offre se termine dans",lpStudio:"Composez votre pack",lpChoose:"Couleur et taille",lpStudioS:"Choisissez la couleur et la taille de chaque pièce, ou glissez l'image.",lpWhy:"Pourquoi cette offre ?",lpPrice:"Prix",lpBefore:"Prix normal",lpDeskD:"Livraison au bureau",lpHomeD:"Livraison à domicile",lpPackP:"Prix du pack",lpPriceNow:"Prix actuel",lpWin:"Vous gagnez",lpDeskFee:"les frais de livraison au bureau",lpTrust:"Achetez en toute confiance",lpQty:"Quantité",lpPick:"Choisir",lpEdit:"Modifier",lpPrev:"Précédente",lpNext:"Suivante",lpSee:"Voir ma sélection",lpReady:"Votre sélection est prête",lpReadyN:"pièces prêtes",lpEnded:"Offre terminée",lpD:"jours",lpH:"heures",lpM:"min",lpS:"sec",rvRoll:"Voyons votre chance…",rvYour:"Votre réduction",rvGo:"Continuer la commande →",rvLock:"Réduction liée à ce téléphone et à votre numéro",rvKept:"C'est votre réduction, déjà enregistrée 🔒",rv3:"🔥 JACKPOT ! Réduction énorme, bravo !",rv2:"🤩 Bravo ! Belle réduction",rv1:"🎉 Bravo ! Vous gagnez une réduction",rvSave:"Vous économisez",rvPhone:"Ce numéro a déjà une réduction : -{p}%. Vérifiez le total et confirmez à nouveau",pbSoon:"⏳ La promo commence dans",pbLive:"🔥 Promo en cours ! Fin dans",pbRnd:"🎲 Réduction aléatoire de -{a}% à -{b}% — tentez votre chance !",pbFix:"🎁 -{a}% sur votre commande",pb_d:"jours",pb_h:"h",pb_m:"min",pb_s:"sec",prPh:"Code promo (facultatif)",prBtn:"Appliquer",prOk:"Réduction",prDisc:"Réduction",prBad:"Code invalide",slow:"Un instant… vérifiez vos infos et appuyez à nouveau sur confirmer",netErr:"Pas de connexion. Réessayez — votre commande ne sera pas dupliquée.",swipeH:"Glissez pour voir la suivante",zoomH:"Touchez l'image pour zoomer",save:"Économisez",sizeG:"Guide des tailles",buyNow:"Commander",trust2:"Livraison 58 wilayas",trust3:"Livraison rapide",descT:"Détails du produit",orderT:"Commander — paiement à la livraison",orderS:"Remplissez vos infos, nous vous appellerons pour confirmer",relT:"Vous aimerez aussi",again:"Nouvelle commande"}};
 let L=localStorage.getItem("hm_lang")||"ar",cat="all",D={cats:[],prods:[],wil:[],set:{},txt:{},hero:[]},cart=[],fav=[],cur=null,sel={col:null,s:null,i:0},step=0,ck={w:"",t:"home"},fv={},COM={},busy=false,done=null,tileLang=null,loaded=false,gsMode=null,trk={n:"",p:"",r:null,busy:false};
 try{cart=JSON.parse(localStorage.getItem("hm_cart")||"[]")}catch(e){cart=[]}
 try{fav=JSON.parse(localStorage.getItem("hm_fav")||"[]")}catch(e){fav=[]}
@@ -84,7 +84,7 @@ async function load(){
   D.cats=c.data||[];D.prods=p.data||[];D.wil=w.data||[];
   (s.data||[]).forEach(r=>D.set[r.key]=r.value);
   (x.data||[]).forEach(r=>D.txt[r.key]=r);
-  D.hero=hi&&!hi.error?(hi.data||[]):[];neoInit();D.packItems=pk&&!pk.error?(pk.data||[]):[];lpPrep();pxInit();
+  D.hero=hi&&!hi.error?(hi.data||[]):[];neoInit();pbLoad();D.packItems=pk&&!pk.error?(pk.data||[]):[];lpPrep();pxInit();
   welcomeSync();
   cart=cart.filter(i=>{const q=prod(i.pid);return q&&q.product_variants.some(v=>v.id==i.v)});save();
   loaded=true;
@@ -497,10 +497,57 @@ function pickC(n){fv.commune=n;fv.cq="";cOpen=false;rck()}
 function openC(){cOpen=true;rck();setTimeout(()=>{const e=$("cq");if(e){e.focus();e.scrollIntoView({block:"center",behavior:"smooth"})}},50)}
 /* ---------- كود البرومو ---------- */
 let PRM=null;const prD=sub=>PRM?Math.round(sub*PRM.pct/100):0;
+/* جهاز الزبون: رقم عشوائي يتحفظ في الهاتف (القرعة تتربط بيه وبرقم الهاتف في الخادم) */
+const DEV=(()=>{let d="";try{d=localStorage.getItem("hm_dev")||""}catch(e){}if(!/^[A-Za-z0-9-]{16,64}$/.test(d)){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from({length:32},()=>"abcdef0123456789"[Math.random()*16|0]).join("");try{localStorage.setItem("hm_dev",d)}catch(e){}}return d})();
 async function prApply(){const c=String(fv.promo||"").trim().toUpperCase();if(!c)return toast(t("prPh"));const b=$("prb");if(b){b.disabled=true;b.textContent="…"}
- try{const{data,error}=await sb.rpc("check_promo",{p_code:c});if(error)throw error;
-  if(data&&data.ok){PRM={code:data.code,pct:data.percent};fv.promo="";toast("🎟️ "+t("prOk")+" -"+data.percent+"%");px("AddPaymentInfo",{})}else toast("❌ "+((data&&data.msg)||t("prBad")))}
- catch(e){toast("❌ "+t("prBad"))}rck();if(CKM=="page")pvRe()}
+ let data=null;
+ try{let r=await sb.rpc("draw_promo",{p_code:c,p_device:DEV});
+  if(r.error&&/PGRST202|Could not find the function/i.test((r.error.code||"")+" "+(r.error.message||"")))r=await sb.rpc("check_promo",{p_code:c});
+  if(r.error)throw r.error;data=r.data}
+ catch(e){toast("❌ "+t("prBad"));rck();if(CKM=="page")pvRe();return}
+ if(data&&data.ok){PRM={code:data.code,pct:data.percent,rnd:!!data.random};fv.promo="";px("AddPaymentInfo",{});rck();if(CKM=="page")pvRe();prReveal(data)}
+ else{toast("❌ "+((data&&data.msg)||t("prBad")));rck();if(CKM=="page")pvRe()}}
+/* ---------- كشف التخفيض بشكل سينمائي ---------- */
+function prReveal(d){const pct=+d.percent,fresh=!!d.new,rnd=!!d.random,tier=pct>=20?3:pct>=10?2:1,sv=Math.round(ckSub()*pct/100);
+ const old=$("rvl");if(old)old.remove();
+ const el=document.createElement("div");el.className="rvl t"+tier;el.id="rvl";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+ el.innerHTML=`<div class="rv-bg"></div><div class="rv-rays"></div><canvas id="rvc"></canvas><div class="rv-flash"></div>
+ <div class="rv-in"><div class="rv-chip">🎟️ <b dir="ltr">${esc(d.code)}</b></div>
+ <div class="rv-t" id="rvt">${rnd&&fresh?t("rvRoll"):t("rvYour")}</div>
+ <div class="rv-num" dir="ltr"><span class="rv-m">-</span><span id="rvn">${rnd&&fresh?(d.min||2):pct}</span><span class="rv-p">%</span><i class="rv-ring"></i></div>
+ <div class="rv-msg" id="rvm"></div><div class="rv-sv" id="rvs"></div>
+ <button class="rv-go" id="rvg" type="button">${t("rvGo")}</button>
+ ${rnd?`<p class="rv-lock">🔒 ${t("rvLock")}</p>`:""}</div>`;
+ document.body.appendChild(el);document.body.style.overflow="hidden";requestAnimationFrame(()=>el.classList.add("on"));
+ const close=()=>{el.classList.add("out");setTimeout(()=>{el.remove();document.body.style.overflow="";const n=document.querySelector('#po [autocomplete="name"],.sheet [autocomplete="name"]');if(n&&!n.value){n.focus({preventScroll:false})}},350)};
+ $("rvg").onclick=close;
+ const land=()=>{$("rvn").textContent=pct;el.classList.add("hit");
+  $("rvm").textContent=rnd&&!fresh?t("rvKept"):tier==3?t("rv3"):tier==2?t("rv2"):t("rv1");
+  if(sv>0)$("rvs").innerHTML=t("rvSave")+` <b dir="ltr">${m(sv)}</b>`;
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)rvConfetti($("rvc"),tier);if(navigator.vibrate)try{navigator.vibrate(tier==3?[60,40,120]:60)}catch(e){}};
+ if(!(rnd&&fresh)||matchMedia("(prefers-reduced-motion:reduce)").matches){setTimeout(land,rnd?450:250);return}
+ /* عجلة الأرقام: تدور بسرعة وتتباطأ حتى تحبس على النسبة */
+ const lo=d.min||2,hi=d.max||30,steps=26;let k=0;
+ const tick=()=>{k++;const n=$("rvn");if(!n)return;if(k>=steps){land();return}
+  let v;do{v=lo+Math.floor(Math.random()*(hi-lo+1))}while(v==+n.textContent&&hi>lo);n.textContent=v;n.parentElement.classList.remove("bp");void n.offsetWidth;n.parentElement.classList.add("bp");
+  setTimeout(tick,40+Math.pow(k/steps,3)*380)};setTimeout(tick,500)}
+function rvConfetti(c,tier){if(!c)return;const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d");
+ const C=tier==3?["#ffd54a","#ffb300","#fff3b0","#ff8f00","#ffffff"]:tier==2?["#b388ff","#7c4dff","#e1bee7","#5fb4ff","#ffffff"]:["#5fb4ff","#1e90ff","#bde3ff","#ffffff","#7cc4ff"];
+ const P=Array.from({length:tier==3?220:150},()=>{const a=Math.random()*Math.PI*2,v=6+Math.random()*(tier==3?14:10);return{x:W/2,y:H*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:3+Math.random()*5,c:C[Math.random()*C.length|0],s:Math.random()*6.28,w:.1+Math.random()*.3,l:0}});
+ const t0=performance.now();const f=now=>{const el=now-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.s+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.s);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-el/3200);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(el<3300&&document.body.contains(c))requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* ---------- عدّاد البرومو في الواجهة ---------- */
+let PB=null,PBT=null;
+async function pbLoad(){try{const{data,error}=await sb.rpc("promo_banner",{});if(error||!Array.isArray(data)||!data.length){PB=null;pbDraw();return}
+ const now=Date.now(),live=data.filter(p=>new Date(p.starts_at)<=now&&new Date(p.ends_at)>now),up=data.filter(p=>new Date(p.starts_at)>now);PB=live[0]||up[0]||null;pbDraw()}catch(e){}}
+function pbDraw(){const el=$("pbn");if(!el)return;clearInterval(PBT);if(!PB){el.hidden=true;return}
+ const st=new Date(PB.starts_at).getTime(),en=new Date(PB.ends_at).getTime(),live=Date.now()>=st;
+ const iso=x=>"\u2066"+x+"\u2069",off=PB.mode=="random"?t("pbRnd").replace("-{a}%",iso("-"+PB.min+"%")).replace("-{b}%",iso("-"+PB.max+"%")):t("pbFix").replace("-{a}%",iso("-"+PB.percent+"%"));
+ el.hidden=false;el.className="pbn "+(live?"live":"soon");
+ el.innerHTML=`<div class="pb-h">${live?t("pbLive"):t("pbSoon")}</div><div class="pb-c" dir="ltr">${["d","h","m","s"].map(k=>`<div class="pb-u"><b id="pb_${k}">00</b><small>${t("pb_"+k)}</small></div>`).join('<i class="pb-sep">:</i>')}</div><div class="pb-o">${esc(off)}</div>${PB.title?`<div class="pb-x">${esc(PB.title)}</div>`:""}`;
+ const tick=()=>{let ms=(live?en:st)-Date.now();if(ms<=0){clearInterval(PBT);setTimeout(pbLoad,1200);return}const z=n=>String(n).padStart(2,"0"),s_=Math.floor(ms/1e3);
+  const v={d:Math.floor(s_/86400),h:Math.floor(s_%86400/3600),m:Math.floor(s_%3600/60),s:s_%60};for(const k in v){const b=$("pb_"+k);if(b&&b.textContent!=z(v[k])){b.textContent=z(v[k]);b.classList.remove("fl");void b.offsetWidth;b.classList.add("fl")}}
+  const du=$("pb_d");if(du)du.parentElement.style.display=v.d?"":"none",du.parentElement.nextElementSibling&&(du.parentElement.nextElementSibling.style.display=v.d?"":"none")};
+ tick();PBT=setInterval(tick,1000)}
 function prRm(){PRM=null;rck();if(CKM=="page")pvRe()}
 function ckForm(){
  if(!CKT)CKT=Date.now();
@@ -540,10 +587,14 @@ async function send(){
  busy=true;const b=$("sb");b.disabled=true;b.textContent=t("sending");
  const key=JSON.stringify(items)+"|"+ph+"|"+ck.w+"|"+ck.t+"|"+(PRM?PRM.code:"");if(key!=ORDKEY){ORDKEY=key;ORDREF="hm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)}
  const args={p_ref:ORDREF,p_name:fv.name,p_phone:ph,p_wilaya:+ck.w,p_commune:fv.commune,p_address:fv.addr,p_delivery_type:ck.t,p_items:items.map(i=>i.lp?{lp_id:i.lp,variants:i.vs,qty:i.q}:i.pack?{pack_id:i.pack,variants:i.vs,qty:i.q}:{variant_id:i.v,qty:i.q}),p_phone2:fv.ph2||null,p_instagram:fv.ig||null,p_note:fv.note||null};
- if(PRM)args.p_promo=PRM.code;
+ if(PRM){args.p_promo=PRM.code;args.p_device=DEV;
+  /* الكود العشوائي: نتأكد بالرقم (إذا هذا الرقم سحب من قبل، يرجع نفس التخفيض الأول) */
+  if(PRM.rnd){const r=await sb.rpc("draw_promo",{p_code:PRM.code,p_device:DEV,p_phone:ph});const dd=r.data;
+   if(!r.error&&dd&&!dd.ok){busy=false;PRM=null;toast("❌ "+dd.msg);rck();if(CKM=="page")pvRe();return}
+   if(!r.error&&dd&&dd.ok&&+dd.percent!==PRM.pct){busy=false;PRM.pct=+dd.percent;rck();if(CKM=="page")pvRe();toast("🔒 "+t("rvPhone").replace("-{p}%","\u2066-"+dd.percent+"%\u2069"));return}}}
  let {data,error}=await sb.rpc("place_order",args);
  /* if the database was not updated yet (old place_order without p_ref), send the order the old way */
- if(error&&/PGRST202|p_ref|Could not find the function/i.test((error.code||"")+" "+(error.message||""))){delete args.p_ref;({data,error}=await sb.rpc("place_order",args))}
+ if(error&&/PGRST202|p_ref|Could not find the function/i.test((error.code||"")+" "+(error.message||""))){delete args.p_ref;delete args.p_device;({data,error}=await sb.rpc("place_order",args))}
  busy=false;
  if(error){const net=/Failed to fetch|NetworkError|Load failed|network/i.test(error.message||"");toast(net?t("netErr"):(error.message||t("err")));b.disabled=false;b.textContent=t("send");if(/البرومو/.test(error.message||"")){PRM=null;busy=false;rck()}return}
  ORDREF=null;ORDKEY=null;CKT=0;PRM=null;
