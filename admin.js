@@ -765,11 +765,12 @@ const pqPrice=guard(async(id,el)=>{const v=Math.round(+el.value);if(!(v>0)){toas
 const pqVis=guard(async id=>{const p=PRODS.find(x=>x.id==id);const v=!p.is_active;const{error}=await sb.from("products").update({is_active:v}).eq("id",id);if(error)throw error;p.is_active=v;toast(v?"✓ المنتج ظاهر":"✓ المنتج مخفي");pqDraw()});
 
 /* ---------- 🎟️ أكواد البرومو ---------- */
-let PROMOS=[];
+let PROMOS=[],PPL=[];
 const prSt=p=>{const n=Date.now();return !p.is_active?["⏸ موقّف","#6b7280"]:n<new Date(p.starts_at)?["🕒 مجدول","#d97706"]:n>=new Date(p.ends_at)?["⌛ انتهى","#dc2626"]:p.max_uses&&p.used>=p.max_uses?["🔒 كمل العدد","#7c3aed"]:["✅ نشط","#16a34a"]};
 const fdt=d=>new Date(d).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 R.promo=async()=>{
- const[a,b,dr]=await Promise.all([sb.from("promo_codes").select("*").order("created_at",{ascending:false}),sb.from("orders").select("promo_code,discount,status").not("promo_code","is",null).limit(5000),sb.from("promo_draws").select("promo_id,percent,order_id").limit(20000)]);
+ const[a,b,dr,pl]=await Promise.all([sb.from("promo_codes").select("*").order("created_at",{ascending:false}),sb.from("orders").select("promo_code,discount,status").not("promo_code","is",null).limit(5000),sb.from("promo_draws").select("promo_id,percent,order_id").limit(20000),sb.from("products").select("id,name,is_active,landing,landing_on,product_images(url,position)").order("name")]);
+ PPL=(pl&&pl.data)||[];const pnm=id=>(PPL.find(x=>x.id==id)||{}).name||("#"+id);
  const DR={};((dr&&dr.data)||[]).forEach(x=>{const k=x.promo_id;DR[k]=DR[k]||{n:0,s:0,o:0,b:{}};DR[k].n++;DR[k].s+=x.percent;if(x.order_id)DR[k].o++;DR[k].b[x.percent]=(DR[k].b[x.percent]||0)+1});
  if(a.error)throw new Error(/promo_codes|relation|schema/i.test(a.error.message)?"شغّل ملف hmzone16_promo.sql في Supabase أولًا":a.error.message);
  PROMOS=a.data||[];const S={};(b.data||[]).forEach(o=>{const k=String(o.promo_code).toUpperCase();S[k]=S[k]||{n:0,d:0};if(!["cancelled","store_cancelled"].includes(o.status)){S[k].n++;S[k].d+=o.discount||0}});
@@ -777,7 +778,7 @@ R.promo=async()=>{
  <p class="mu" style="font-size:13px;margin:0 0 12px">الزبون يكتب الكود في خانة «كود البرومو» كي يطلب، والنسبة تنقص من <b>سعر المنتجات</b> (التوصيل ما يتمسّش). الكود يخدم غير بين وقت البداية والنهاية.</p>
  ${PROMOS.length?`<div class="prl">${PROMOS.map(p=>{const[t,c]=prSt(p),u=S[p.code.toUpperCase()]||{n:0,d:0};return`<div class="prc" style="--c:${c}">
   <div class="r1"><b class="pcode" dir="ltr">${esc(p.code)}</b><span class="ppct" dir="ltr">${p.mode=="random"?`🎲 ${p.min_pct}%–${p.max_pct}%`:`-${p.percent}%`}</span>${p.show_timer?'<span title="العدّاد ظاهر في الواجهة">⏳</span>':""}<span class="pill" style="background:${c}1f;color:${c};margin-inline-start:auto">${t}</span></div>
-  <div class="pdt">🟢 من <b dir="ltr">${fdt(p.starts_at)}</b><br>🔴 إلى <b dir="ltr">${fdt(p.ends_at)}</b></div>
+  <div class="pdt">🟢 من <b dir="ltr">${fdt(p.starts_at)}</b><br>🔴 إلى <b dir="ltr">${fdt(p.ends_at)}</b><br>🛍️ ${p.product_ids&&p.product_ids.length?`على: <b>${esc(p.product_ids.map(pnm).join("، "))}</b>`:"<b>كل المنتجات</b>"}</div>
   <div class="pst"><span>استعمل <b>${p.used}</b>${p.max_uses?` / ${p.max_uses}`:" / ∞"}</span><span>طلبات <b>${u.n}</b></span><span>مجموع التخفيض <b>${DA(u.d)}</b></span></div>
   ${p.mode=="random"&&DR[p.id]?(()=>{const d=DR[p.id],mx=Math.max(...Object.values(d.b));return`<div class="pst"><span>🎲 قرعات <b>${d.n}</b></span><span>طلبوا <b>${d.o}</b></span><span>المعدّل <b>${(d.s/d.n).toFixed(1)}%</b></span></div><div class="pdist" dir="ltr">${Array.from({length:p.max_pct-p.min_pct+1},(_,i)=>p.min_pct+i).map(v=>`<i title="${v}%: ${d.b[v]||0}" style="height:${Math.round((d.b[v]||0)/mx*100)}%"></i>`).join("")}</div>`})():""}
   <div class="oa" style="margin-top:8px"><button onclick="promoM(${p.id})">✏️ تعديل</button><button onclick="promoTog(${p.id})">${p.is_active?"⏸ توقيف":"▶ تشغيل"}</button><button onclick="promoCopy('${esc(p.code)}')">📋 نسخ</button><button class="cx_" onclick="promoDel(${p.id})">🗑️</button></div></div>`}).join("")}</div>`:`<div class="oemp"><b>🎟️</b>ما كاين حتى كود. اضغط «+ كود جديد».</div>`}`)};
@@ -789,11 +790,12 @@ if(!document.getElementById("pcss"))document.head.insertAdjacentHTML("beforeend"
 .pdt{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.7}.pdt b{color:var(--ink)}
 .pst{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:6px}.pst b{color:var(--ink)}
 .pdist{display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:6px;background:var(--soft);border-radius:8px;padding:3px}.pdist i{flex:1;background:var(--b);border-radius:2px 2px 0 0;min-height:1px}
+.ppk{display:grid;gap:6px;max-height:300px;overflow:auto;padding:2px}.ppk button{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:start;font-weight:800;font-size:14px}.ppk button.on{border-color:var(--b);background:rgba(30,144,255,.08)}.ppk img,.ppk i{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none;background:var(--soft);display:grid;place-items:center;font-style:normal}.ppk span{flex:1}.ppk b{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;flex:none}.ppk button.on b{background:var(--b);border-color:var(--b)}
 .qk{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.qk button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);font-weight:800;font-size:13px}.qk button.on{background:var(--b);color:#fff;border-color:var(--b)}
 </style>`);
 let PF=null;
 function promoM(id){const p=PROMOS.find(x=>x.id==id),now=new Date(),wk=new Date(Date.now()+7*864e5);
- PF=p?{id:p.id,code:p.code,pct:p.percent,st:isoLocal(p.starts_at),en:isoLocal(p.ends_at),max:p.max_uses||"",on:p.is_active,mode:p.mode||"fixed",min:p.min_pct||2,mx:p.max_pct||30,rare:p.rare_big!==false,tm:!!p.show_timer,ti:p.title||""}:{code:"",pct:10,st:isoLocal(now.toISOString()),en:isoLocal(wk.toISOString()),max:"",on:true,mode:"random",min:2,mx:30,rare:true,tm:true,ti:""};pfDraw()}
+ PF=p?{id:p.id,code:p.code,pct:p.percent,st:isoLocal(p.starts_at),en:isoLocal(p.ends_at),max:p.max_uses||"",on:p.is_active,pids:(p.product_ids||[]).map(Number),pq:"",mode:p.mode||"fixed",min:p.min_pct||2,mx:p.max_pct||30,rare:p.rare_big!==false,tm:!!p.show_timer,ti:p.title||""}:{code:"",pct:10,st:isoLocal(now.toISOString()),en:isoLocal(wk.toISOString()),max:"",on:true,pids:[],pq:"",mode:"random",min:2,mx:30,rare:true,tm:true,ti:""};pfDraw()}
 function pfDraw(){const f=PF;openM(`<h3>${f.id?"تعديل الكود":"كود برومو جديد"}</h3>
  <label class="fl">الكود (حروف لاتينية وأرقام، مثال: HM10)<input id="pfc" dir="ltr" maxlength="20" value="${esc(f.code)}" style="text-transform:uppercase;font-weight:900;letter-spacing:1.5px" oninput="PF.code=this.value.toUpperCase().replace(/[^A-Z0-9_-]/g,'');this.value=PF.code"></label>
  <div class="oseg" style="margin:4px 0 10px;width:100%"><button style="flex:1" class="${f.mode=="random"?"on":""}" onclick="PF.mode='random';pfDraw()">🎲 عشوائي</button><button style="flex:1" class="${f.mode!="random"?"on":""}" onclick="PF.mode='fixed';pfDraw()">🎯 نسبة ثابتة</button></div>
@@ -802,6 +804,9 @@ function pfDraw(){const f=PF;openM(`<h3>${f.id?"تعديل الكود":"كود �
  <label class="ck"><input type="checkbox" ${f.rare?"checked":""} onchange="PF.rare=this.checked"> الخصومات الكبيرة نادرة (أغلب الزبائن يطيحلهم بين ${f.min}% و${Math.round(f.min+(f.mx-f.min)*.35)}%)</label>`:
  `<label class="fl">نسبة التخفيض (%)<input type="number" inputmode="numeric" min="1" max="90" value="${f.pct}" oninput="PF.pct=+this.value"></label>
  <div class="qk">${[5,10,15,20,25,30].map(v=>`<button class="${f.pct==v?"on":""}" onclick="PF.pct=${v};pfDraw()">${v}%</button>`).join("")}</div>`}
+ <h4 style="margin:14px 0 6px">🛍️ المنتجات اللي فيها البرومو</h4>
+ <div class="oseg" style="width:100%;margin-bottom:8px"><button style="flex:1" class="${f.pids.length?"":"on"}" onclick="PF.pids=[];PF.pick=false;pfDraw()">كل المنتجات</button><button style="flex:1" class="${f.pids.length||f.pick?"on":""}" onclick="PF.pick=true;pfDraw()">نختار المنتجات</button></div>
+ ${f.pids.length||f.pick?`<input placeholder="🔍 بحث على منتج…" value="${esc(f.pq)}" oninput="PF.pq=this.value;pfList()" style="margin-bottom:6px"><div id="pfl" class="ppk"></div><p class="mu" style="font-size:12.5px;margin:4px 0 0" id="pfn"></p>`:'<p class="mu" style="font-size:12.5px;margin:0">الكود يخدم على كل المنتجات اللي في المتجر.</p>'}
  <label class="fl">🟢 يبدا من<input type="datetime-local" value="${esc(f.st)}" oninput="PF.st=this.value"></label>
  <label class="fl">🔴 يخلص في<input type="datetime-local" value="${esc(f.en)}" oninput="PF.en=this.value"></label>
  <div class="qk"><span class="mu" style="font-size:13px;align-self:center">المدة:</span>${[["24 ساعة",1],["3 أيام",3],["أسبوع",7],["شهر",30]].map(([n,d])=>`<button onclick="pfDur(${d})">${n}</button>`).join("")}</div>
@@ -809,7 +814,12 @@ function pfDraw(){const f=PF;openM(`<h3>${f.id?"تعديل الكود":"كود �
  <label class="ck"><input type="checkbox" ${f.tm?"checked":""} onchange="PF.tm=this.checked"> ⏳ عرض العدّاد في واجهة المتجر (قبل ما يبدا، ومن بعد حتى يخلص)</label>
  <label class="fl">جملة تحت العدّاد (اختياري)<input value="${esc(f.ti)}" maxlength="80" placeholder="مثال: الكود في الستوري تاع انستغرام 👀" oninput="PF.ti=this.value"></label>
  <label class="ck"><input type="checkbox" ${f.on?"checked":""} onchange="PF.on=this.checked"> مفعّل</label>
- <button class="bt" id="pfs" style="width:100%;margin-top:10px" onclick="promoSave()">💾 حفظ</button>`)}
+ <button class="bt" id="pfs" style="width:100%;margin-top:10px" onclick="promoSave()">💾 حفظ</button>`);pfList()}
+function pfList(){const el=$("pfl");if(!el)return;const q=String(PF.pq||"").trim().toLowerCase(),L=PPL.filter(p=>!q||String(p.name).toLowerCase().includes(q));
+ el.innerHTML=L.map(p=>{const on=PF.pids.includes(p.id),im=(p.landing_on&&p.landing&&p.landing.cover)?p.landing.cover:((p.product_images||[]).slice().sort((a,b)=>a.position-b.position)[0]||{}).url;
+  return`<button type="button" class="${on?"on":""}" onclick="pfTog(${p.id})">${im?`<img src="${esc(im)}" alt="">`:"<i>👕</i>"}<span>${esc(p.name)}${p.is_active?"":" <small>(مخفي)</small>"}</span><b>${on?"✓":""}</b></button>`}).join("")||'<p class="mu">ما كاين حتى منتج</p>';
+ const n=$("pfn");if(n)n.textContent=PF.pids.length?`محددين: ${PF.pids.length} منتج — التخفيض ينقص غير من سعر هذو.`:"اختار منتج واحد على الأقل."}
+function pfTog(id){const i=PF.pids.indexOf(id);i<0?PF.pids.push(id):PF.pids.splice(i,1);pfList()}
 function pfDur(d){const s=new Date(PF.st||Date.now());PF.en=isoLocal(new Date(s.getTime()+d*864e5).toISOString());pfDraw()}
 const promoSave=guard(async()=>{const f=PF,code=String(f.code||"").trim().toUpperCase();
  if(!/^[A-Z0-9_-]{3,20}$/.test(code))return toast("الكود: من 3 لـ 20 حرف لاتيني ولا رقم");
@@ -817,9 +827,10 @@ const promoSave=guard(async()=>{const f=PF,code=String(f.code||"").trim().toUppe
  if(rnd){if(!(f.min>=1&&f.mx<=90&&f.min<=f.mx))return toast("النسب لازم تكون بين 1 و 90، والأقل ≤ الأكثر")}else if(!(f.pct>=1&&f.pct<=90))return toast("النسبة لازم تكون بين 1 و 90");
  const st=new Date(f.st),en=new Date(f.en);if(isNaN(st)||isNaN(en))return toast("حدد وقت البداية والنهاية");if(en<=st)return toast("وقت النهاية لازم يكون بعد البداية");
  const max=f.max===""||f.max==null?null:Math.round(+f.max);if(max!==null&&!(max>0))return toast("عدد الاستعمالات غير صحيح");
- const row={code,percent:Math.round(rnd?f.mx:f.pct),starts_at:st.toISOString(),ends_at:en.toISOString(),max_uses:max,is_active:!!f.on,mode:rnd?"random":"fixed",min_pct:Math.round(rnd?f.min:2),max_pct:Math.round(rnd?f.mx:30),rare_big:!!f.rare,show_timer:!!f.tm,title:String(f.ti||"").trim()||null};
+ if(f.pick&&!f.pids.length)return toast("اختار منتج واحد على الأقل، ولا اختار «كل المنتجات»");
+ const row={product_ids:f.pids.length?f.pids.slice():null,code,percent:Math.round(rnd?f.mx:f.pct),starts_at:st.toISOString(),ends_at:en.toISOString(),max_uses:max,is_active:!!f.on,mode:rnd?"random":"fixed",min_pct:Math.round(rnd?f.min:2),max_pct:Math.round(rnd?f.mx:30),rare_big:!!f.rare,show_timer:!!f.tm,title:String(f.ti||"").trim()||null};
  const r=f.id?await sb.from("promo_codes").update(row).eq("id",f.id):await sb.from("promo_codes").insert(row);
- if(r.error)throw new Error(r.error.code=="23505"?"هذا الكود موجود من قبل":/mode|min_pct|show_timer|column/i.test(r.error.message)?"شغّل ملف hmzone16_promo_random.sql في Supabase أولًا":r.error.message);
+ if(r.error)throw new Error(r.error.code=="23505"?"هذا الكود موجود من قبل":/product_ids/i.test(r.error.message)?"شغّل ملف hmzone16_promo_products.sql في Supabase أولًا":/mode|min_pct|show_timer|column/i.test(r.error.message)?"شغّل ملف hmzone16_promo_random.sql في Supabase أولًا":r.error.message);
  toast("تم حفظ الكود ✅");closeM();R.promo()});
 const promoTog=guard(async id=>{const p=PROMOS.find(x=>x.id==id);const r=await sb.from("promo_codes").update({is_active:!p.is_active}).eq("id",id);if(r.error)throw r.error;toast(p.is_active?"⏸ الكود توقف":"▶ الكود يخدم");R.promo()});
 const promoDel=guard(async id=>{const p=PROMOS.find(x=>x.id==id);if(!confirm("حذف الكود "+p.code+"؟ الطلبات القديمة تبقى كيما هي."))return;const r=await sb.from("promo_codes").delete().eq("id",id);if(r.error)throw r.error;toast("تم الحذف");R.promo()});
